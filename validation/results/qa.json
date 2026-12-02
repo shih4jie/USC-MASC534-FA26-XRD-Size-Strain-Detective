@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-16",
+  "test_command": "MPLCONFIGDIR=\"$PWD/.mplconfig\" TF_CPP_MIN_LOG_LEVEL=2 .venv/bin/python -m pytest -q",
+  "passed": 63,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 43.47,
+  "pip_check": "No broken requirements found.",
+  "broken_local_documentation_links": 0,
+  "status": "English UI: criteria 1-7 passed; human usability pending; scientific ML gate preserved",
+  "follow_up": "Three-step guided analysis, actionable recovery, result focus, invalidation, two viewport audits and warm five-run timings",
+  "live_csv_upload_verified": true,
+  "live_metadata_checks": "tensor, plotting axis, wavelength, phases, instrument identity match; incomplete validation still blocks prediction",
+  "screenshot": "validation/results/ui_desktop_result.jpg",
+  "runtime_note": "Existing Streamlit process restarted to clear stale imported classes; refreshed app verified without error",
+  "live_cu_fixture_upload_analysis_verified": true,
+  "unknown_geometry_rejection_verified": true,
+  "synthetic_fixture_result_nm": 40.05199040696582,
+  "ui_acceptance": "validation/results/ui_acceptance_criteria.json",
+  "mobile_screenshot": "validation/results/ui_mobile_result.jpg"
+}

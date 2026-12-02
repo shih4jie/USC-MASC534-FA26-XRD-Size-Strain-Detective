@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.mplconfig/
+tmp/
+third_party/LPA-NN/
+third_party/papers/
+data/
+checkpoints/
+*.hdf5
+*.keras
+*.class
+*.npz
+!examples/*.npz

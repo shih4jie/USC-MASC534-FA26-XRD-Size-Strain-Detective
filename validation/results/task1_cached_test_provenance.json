@@ -1,0 +1,141 @@
+{
+  "reason": "Cloud source reads block checked-hash pycs. Run Python --check-hash-based-pycs never plus pytest --assert=plain using original assertion bytecode; no assertion is disabled or rewritten. Resident sources checked against their original cached hash, unchanged legacy metadata recorded for evicted sources.",
+  "modules": [
+    {
+      "file": "test_analysis.py",
+      "source_size": 2588,
+      "source_mtime": 1794860766.887834,
+      "cached_source_hash": "48c8b3cb698192d4",
+      "cached_assertions_sha256": "29947800cc17f5bfe4838b8bab87ccd92572808792e3f37729b8ce2bd7bcce65",
+      "verification": "unchanged legacy source metadata predates original cached assertions; raw source currently cloud-evicted"
+    },
+    {
+      "file": "test_app.py",
+      "source_size": 698,
+      "source_mtime": 1794874117.4254966,
+      "cached_source_hash": "083609f87f9b62c1",
+      "cached_assertions_sha256": "db73058a6dc61e0ef6b4d68b250c9a9568d293a11a21479382ab5aba12905bf9",
+      "verification": "unchanged legacy source metadata predates original cached assertions; raw source currently cloud-evicted"
+    },
+    {
+      "file": "test_automatic_workflow.py",
+      "source_size": 6407,
+      "source_mtime": 1795037854.9993248,
+      "cached_source_hash": "b9e7799877034308",
+      "cached_assertions_sha256": "210e62991abfa587209ded132179b4696408e9de447217a0d0ab6a03dd1c71df",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_batch_analysis.py",
+      "source_size": 8838,
+      "source_mtime": 1795036984.9463565,
+      "cached_source_hash": "ee82e747e7c931a4",
+      "cached_assertions_sha256": "8407671e12058f18aeb076c1944dbba9d2418c9593fa39773117b594663a4107",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_comparison.py",
+      "source_size": 8840,
+      "source_mtime": 1795037168.0027606,
+      "cached_source_hash": "d0412c8d3c57dc56",
+      "cached_assertions_sha256": "00e643fa61e05782ad4ab6b2d3dcbc818b9e2ca9ab4164f4608ff1d9263c5e6a",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_input_detection.py",
+      "source_size": 6476,
+      "source_mtime": 1795036920.8575392,
+      "cached_source_hash": "c8c036e3b1cb115f",
+      "cached_assertions_sha256": "70986ef1107ce0520d02a4716144faedcda35dcdb998180e9630f12726ad2d37",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_measurement_workflow.py",
+      "source_size": 4405,
+      "source_mtime": 1795037590.5440054,
+      "cached_source_hash": "5efae1857c23d5ea",
+      "cached_assertions_sha256": "b1579965fb095f7260c2cfb2635df5b5951d4512f62584e4fb5fb56b9b5eb5e5",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_method_comparison.py",
+      "source_size": 1830,
+      "source_mtime": 1795036447.7194412,
+      "cached_source_hash": "eefadee00bec11e7",
+      "cached_assertions_sha256": "c3aa130f5726951702f002789038f1e2dbcbacf744538a601b2f34ffe04a63f4",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_ml.py",
+      "source_size": 2247,
+      "source_mtime": 1794860766.9151402,
+      "cached_source_hash": "769244c5e0696caf",
+      "cached_assertions_sha256": "9eb4f36f67f9c640f8b4e9504733e800af38cd9b000c7a2398d31fe08b054c76",
+      "verification": "unchanged legacy source metadata predates original cached assertions; raw source currently cloud-evicted"
+    },
+    {
+      "file": "test_ml_compatibility.py",
+      "source_size": 3952,
+      "source_mtime": 1794867640.6013398,
+      "cached_source_hash": "de0296123a3dd5f0",
+      "cached_assertions_sha256": "b15a6cdbe381d0644e64355720a8085203fccdabb1d178791110085ade1e52f6",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_ml_explorer.py",
+      "source_size": 3094,
+      "source_mtime": 1795036496.0436447,
+      "cached_source_hash": "ea29a276e3e88c17",
+      "cached_assertions_sha256": "f13701bffa07656a0213a06b98d871a069898e2122bb38549b7f35f34bbb08d8",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_nist_experimental.py",
+      "source_size": 5429,
+      "source_mtime": 1795037590.572618,
+      "cached_source_hash": "3d988a4c10a647b8",
+      "cached_assertions_sha256": "3064c90aa6eddc755f50854b7b094d7215fd7f5c30820c82904f8b9a1e974db1",
+      "verification": "source hash matches current source bytes"
+    },
+    {
+      "file": "test_physics.py",
+      "source_size": 2127,
+      "source_mtime": 1794860766.860709,
+      "cached_source_hash": "548eb8ad81af37ed",
+      "cached_assertions_sha256": "fe224e0e608d85631c29927e683c1a78d7544d2595a5ec33de27e15c379bf1c9",
+      "verification": "unchanged legacy source metadata predates original cached assertions; raw source currently cloud-evicted"
+    },
+    {
+      "file": "test_ui_workflow.py",
+      "source_size": 6421,
+      "source_mtime": 1795037590.5163338,
+      "cached_source_hash": "d3058ca7e0d6983a",
+      "cached_assertions_sha256": "5a2c3a7595d9d42e91fe83a232e848080c061e9fa175f36899eb4b9ca37ba4ec",
+      "verification": "source hash matches current source bytes"
+    }
+  ],
+  "execution": {
+    "status": "passed",
+    "test_count": 129,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_reported_seconds": 95.37,
+    "environment": "/private/tmp/xrd-physics-venv; original pinned requirements; Python3.12.4; PYTHONPYCACHEPREFIX=/private/tmp/xrd-task-pycache; MPLCONFIGDIR=/private/tmp/xrd-task-mpl; OPENBLAS_NUM_THREADS=1",
+    "test_assertions": "Original assertions retained; four cloud-evicted legacy test sources executed from original cached pytest assertion bytecode; Python --check-hash-based-pycs never and pytest --assert=plain. No assertion removed or disabled.",
+    "working_directory": "/private/tmp/xrd-task1-verified-run; project entries symlink to existing workspace except stable pinned Spinel assets",
+    "resource_relocations": {
+      "ml.predictor.SPINEL": "/private/tmp/xrd-task1-verified-run/third_party/LPA-NN/Spinel",
+      "validation.nist_experimental.EXAMPLE": "/private/tmp/xrd-task3-workcopy/examples/nist_srm1979_5866_experimental.csv",
+      "validation.nist_experimental.MANIFEST": "/private/tmp/xrd-task3-workcopy/examples/nist_srm1979_5866_experimental.json"
+    },
+    "limitation": "This successful suite does not establish a fully offline or fully source-readable project; cloud placeholders remain. Application source and inference equations were not replaced.",
+    "resource_sha256": {
+      "CNN.hdf5": "6efd1ed8a8e28861195c0b59de1c3986db60f808055049762682b6ddcad93edc",
+      "normL.class": "2295185620e3ccbb977636af23c2fdaad8f2769f3139e7b4f8bf5c7a7bb7bb62",
+      "data.npz": "80684b441b253fd80b7c115c8213e7084eb6c7575d3d41a7c32094e715d15d26",
+      "nist_srm1979_5866_experimental.csv": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+      "nist_srm1979_5866_experimental.json": "4397dd59dd2c1948104854171d8399e3f31a80eb8bd29e2cab9b1a09d73b85b3"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "date_local": "2026-11-18",
+  "completed_full_suite": {
+    "passed": 105,
+    "failed": 11,
+    "seconds": 76.7
+  },
+  "new_ml_tests_passed": 5,
+  "original_patterns_reproduced": 126,
+  "normalized_repeat_max_difference": 0.0,
+  "original_measurement_0": {
+    "size_nm": 97.65610159527711,
+    "microstrain_percent": 0.4355445374562872,
+    "accuracy_validated": false
+  },
+  "matched_held_out": {
+    "sample_count": 0,
+    "mae_nm": null,
+    "rmse_nm": null,
+    "relative_error": null
+  },
+  "later_regression_runs": "Blocked by iCloud dataless project files; no clean full-suite pass claimed",
+  "scientific_acceptance": "Incomplete",
+  "new_training_performed": false
+}

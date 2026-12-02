@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/xrd-task4-env/bin/python
+rootdir: .
+configfile: ../../../../../private/tmp/xrd-task4-pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 105 items / 1 error
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_batch_analysis.py _________________
+tests/test_batch_analysis.py:7: in <module>
+    from physics.williamson_hall import williamson_hall
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:991: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1128: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1187: in get_data
+    ???
+E   TimeoutError: [Errno 60] Operation timed out
+=========================== short test summary info ============================
+ERROR tests/test_batch_analysis.py - TimeoutError: [Errno 60] Operation timed out
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 error in 3772.96s (1:02:52) =========================

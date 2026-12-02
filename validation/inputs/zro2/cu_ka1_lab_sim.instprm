@@ -1,0 +1,4 @@
+#GSAS-II instrument parameter file for lab Cu Kalpha1 simulation
+Type:PXC;Bank:1;Diff-type:Bragg-Brentano
+Lam:1.54059;Zero:0.0;Polariz.:0.7;Azimuth:0.0
+U:2.0;V:-2.0;W:5.0;X:0.0;Y:0.0;Z:0.0;SH/L:0.002

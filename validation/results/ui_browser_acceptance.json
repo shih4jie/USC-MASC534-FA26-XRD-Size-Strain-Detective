@@ -1,0 +1,627 @@
+{
+  "date": "2026-11-16",
+  "method": "Visible DOM dimensions and native browser interactions via CUA; fixed target viewports; no human usability participants",
+  "warmup_excluded": true,
+  "warm_runs": [
+    {
+      "run": 1,
+      "feedback_visible_upper_bound_ms": 301,
+      "result_positioned_ms": 695,
+      "metric_top_px": 279.28125,
+      "position_ok": true
+    },
+    {
+      "run": 2,
+      "feedback_visible_upper_bound_ms": 411,
+      "result_positioned_ms": 820,
+      "metric_top_px": 279.28125,
+      "position_ok": true
+    },
+    {
+      "run": 3,
+      "feedback_visible_upper_bound_ms": 529,
+      "result_positioned_ms": 894,
+      "metric_top_px": 279.28125,
+      "position_ok": true
+    },
+    {
+      "run": 4,
+      "feedback_visible_upper_bound_ms": 285,
+      "result_positioned_ms": 719,
+      "metric_top_px": 279.28125,
+      "position_ok": true
+    },
+    {
+      "run": 5,
+      "feedback_visible_upper_bound_ms": 541,
+      "result_positioned_ms": 849,
+      "metric_top_px": 279.28125,
+      "position_ok": true
+    }
+  ],
+  "median_result_positioned_ms": 820,
+  "max_feedback_visible_upper_bound_ms": 541,
+  "tab_layouts": [
+    {
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "selected": "Analyze My XRD",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "selected": "Physics Explorer",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "selected": "ML vs. Physics",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "selected": "Validation",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "documentWidth": 1280,
+      "main": [
+        {
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "selected": "Analyze My XRD",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "documentWidth": 1280,
+      "main": [
+        {
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "selected": "Physics Explorer",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "documentWidth": 1280,
+      "main": [
+        {
+          "scrollWidth": 1280,
+          "width": 1280
+        }
+      ],
+      "selected": "ML vs. Physics",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "documentWidth": 1280,
+      "main": [
+        {
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "selected": "Validation",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "case": "desktop-load",
+      "documentWidth": 1280,
+      "main": [
+        {
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "viewport": [
+        1280,
+        800
+      ],
+      "visibleControls": 10
+    },
+    {
+      "case": "mobile-load",
+      "buttons": [
+        {
+          "text": "Deploy",
+          "width": 56.984375
+        },
+        {
+          "text": "",
+          "width": 28
+        },
+        {
+          "text": "Load synthetic example",
+          "width": 164.140625
+        },
+        {
+          "text": "upload\n\nUpload",
+          "width": 92.6015625
+        },
+        {
+          "text": "",
+          "width": 32
+        },
+        {
+          "text": "Load uploaded data",
+          "width": 142.484375
+        },
+        {
+          "text": "",
+          "width": 20
+        }
+      ],
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "mobile-conditions",
+      "documentWidth": 390,
+      "fields": [
+        {
+          "label": "Material / sample description",
+          "left": 17,
+          "right": 362,
+          "width": 345
+        },
+        {
+          "label": "Wavelength",
+          "left": 17,
+          "right": 298,
+          "width": 281
+        },
+        {
+          "label": "Wavelength unit",
+          "left": 17,
+          "right": 330,
+          "width": 313
+        },
+        {
+          "label": "I verified the wavelength and angular units for this measurement",
+          "left": 15,
+          "right": 28,
+          "width": 13
+        },
+        {
+          "label": "Pure peak profile",
+          "left": 17,
+          "right": 330,
+          "width": 313
+        },
+        {
+          "label": "Instrument broadening information",
+          "left": 17,
+          "right": 330,
+          "width": 313
+        },
+        {
+          "label": "Instrument FWHM at this reflection (2theta degrees)",
+          "left": 17,
+          "right": 298,
+          "width": 281
+        },
+        {
+          "label": "Assume corrected sample broadening is size dominated (negligible strain/defects)",
+          "left": 15,
+          "right": 28,
+          "width": 13
+        },
+        {
+          "label": "FWHM Scherrer shape factor K",
+          "left": 34,
+          "right": 281,
+          "width": 247
+        }
+      ],
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "desktop-result",
+      "documentWidth": 1280,
+      "main": [
+        {
+          "height": 800,
+          "scrollTop": 615.5,
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "summary": [
+        {
+          "bottom": 8.78125,
+          "left": 80,
+          "right": 1189,
+          "text": "40.05 nm",
+          "top": -42.71875
+        },
+        {
+          "bottom": 4.78125,
+          "left": 80,
+          "right": 217.265625,
+          "text": "40.05 nm",
+          "top": -42.71875
+        },
+        {
+          "bottom": 50.375,
+          "left": 80,
+          "right": 1189,
+          "text": "Method: Scherrer · Gaussian FWHM",
+          "top": 24.78125
+        },
+        {
+          "bottom": 127.96875,
+          "left": 80,
+          "right": 1189,
+          "text": "Preliminary estimate",
+          "top": 66.375
+        },
+        {
+          "bottom": 206.3671875,
+          "left": 96,
+          "right": 1173,
+          "text": "Important limit: instrument width is an assumed constant, not a measured calibration.",
+          "top": 182.3671875
+        },
+        {
+          "bottom": 260.765625,
+          "left": 80,
+          "right": 1189,
+          "text": "Size assumes negligible strain/defect broadening, an isolated reflection, and the selected profile/K convention.",
+          "top": 238.3671875
+        }
+      ],
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "case": "desktop-result-final",
+      "documentWidth": 1280,
+      "main": [
+        {
+          "height": 800,
+          "scrollTop": 293.5,
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "summary": [
+        {
+          "bottom": 330.78125,
+          "left": 80,
+          "right": 1189,
+          "text": "40.05 nm",
+          "top": 279.28125
+        },
+        {
+          "bottom": 326.78125,
+          "left": 80,
+          "right": 217.265625,
+          "text": "40.05 nm",
+          "top": 279.28125
+        },
+        {
+          "bottom": 372.375,
+          "left": 80,
+          "right": 1189,
+          "text": "Method: Scherrer · Gaussian FWHM",
+          "top": 346.78125
+        },
+        {
+          "bottom": 449.96875,
+          "left": 80,
+          "right": 1189,
+          "text": "Preliminary estimate",
+          "top": 388.375
+        },
+        {
+          "bottom": 528.3671875,
+          "left": 96,
+          "right": 1173,
+          "text": "Important limit: instrument width is an assumed constant, not a measured calibration.",
+          "top": 504.3671875
+        },
+        {
+          "bottom": 582.765625,
+          "left": 80,
+          "right": 1189,
+          "text": "Size assumes negligible strain/defect broadening, an isolated reflection, and the selected profile/K convention.",
+          "top": 560.3671875
+        }
+      ],
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "case": "desktop-result-accepted",
+      "documentWidth": 1280,
+      "main": [
+        {
+          "height": 800,
+          "scrollTop": 293.5,
+          "scrollWidth": 1269,
+          "width": 1269
+        }
+      ],
+      "summary": [
+        {
+          "bottom": 330.78125,
+          "left": 80,
+          "right": 1189,
+          "text": "40.05 nm",
+          "top": 279.28125
+        },
+        {
+          "bottom": 326.78125,
+          "left": 80,
+          "right": 217.265625,
+          "text": "40.05 nm",
+          "top": 279.28125
+        },
+        {
+          "bottom": 372.375,
+          "left": 80,
+          "right": 1189,
+          "text": "Method: Scherrer · Gaussian FWHM",
+          "top": 346.78125
+        },
+        {
+          "bottom": 449.96875,
+          "left": 80,
+          "right": 1189,
+          "text": "Preliminary estimate",
+          "top": 388.375
+        },
+        {
+          "bottom": 528.3671875,
+          "left": 96,
+          "right": 1173,
+          "text": "Important limit: instrument width is an assumed constant, not a measured calibration.",
+          "top": 504.3671875
+        },
+        {
+          "bottom": 582.765625,
+          "left": 80,
+          "right": 1189,
+          "text": "Size assumes negligible strain/defect broadening, an isolated reflection, and the selected profile/K convention.",
+          "top": 560.3671875
+        }
+      ],
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "case": "mobile-result-before-scroll",
+      "documentWidth": 390,
+      "main": [
+        {
+          "height": 844,
+          "scrollTop": 346.5,
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "summary": [
+        {
+          "bottom": 356.171875,
+          "left": 16,
+          "right": 363,
+          "text": "40.05 nm",
+          "top": 304.671875
+        },
+        {
+          "bottom": 352.171875,
+          "left": 16,
+          "right": 153.265625,
+          "text": "40.05 nm",
+          "top": 304.671875
+        },
+        {
+          "bottom": 397.765625,
+          "left": 16,
+          "right": 363,
+          "text": "Method: Scherrer · Gaussian FWHM",
+          "top": 372.171875
+        },
+        {
+          "bottom": 475.359375,
+          "left": 16,
+          "right": 363,
+          "text": "Preliminary estimate",
+          "top": 413.765625
+        },
+        {
+          "bottom": 577.7578125,
+          "left": 32,
+          "right": 347,
+          "text": "Important limit: instrument width is an assumed constant, not a measured calibration.",
+          "top": 529.7578125
+        },
+        {
+          "bottom": 654.5546875,
+          "left": 16,
+          "right": 363,
+          "text": "Size assumes negligible strain/defect broadening, an isolated reflection, and the selected profile/K convention.",
+          "top": 609.7578125
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "mobile-expanded-details",
+      "documentWidth": 390,
+      "images": [
+        {
+          "right": 346,
+          "width": 313
+        },
+        {
+          "right": 346,
+          "width": 313
+        }
+      ],
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "tables": [
+        {
+          "right": 346,
+          "width": 313
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "case": "mobile-table-internal-scroll",
+      "containers": [
+        {
+          "clientWidth": 311,
+          "overflowX": "visible",
+          "scrollWidth": 321
+        },
+        {
+          "clientWidth": 311,
+          "overflowX": "auto",
+          "scrollWidth": 803
+        },
+        {
+          "clientWidth": 311,
+          "overflowX": "visible",
+          "scrollWidth": 803
+        }
+      ]
+    },
+    {
+      "case": "mobile-final",
+      "documentWidth": 390,
+      "main": [
+        {
+          "scrollWidth": 379,
+          "width": 379
+        }
+      ],
+      "summary": [
+        {
+          "bottom": 409.171875,
+          "text": "40.05 nm",
+          "top": 357.671875
+        },
+        {
+          "bottom": 405.171875,
+          "text": "40.05 nm",
+          "top": 357.671875
+        },
+        {
+          "bottom": 450.765625,
+          "text": "Method: Scherrer · Gaussian FWHM",
+          "top": 425.171875
+        },
+        {
+          "bottom": 528.359375,
+          "text": "Preliminary estimate",
+          "top": 466.765625
+        },
+        {
+          "bottom": 630.7578125,
+          "text": "Important limit: instrument width is an assumed constant, not a measured calibration.",
+          "top": 582.7578125
+        },
+        {
+          "bottom": 707.5546875,
+          "text": "Size assumes negligible strain/defect broadening, an isolated reflection, and the selected profile/K convention.",
+          "top": 662.7578125
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "human_participants": 0,
+  "human_usability": "Pending validation / 待驗證"
+}

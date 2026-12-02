@@ -1,0 +1,100 @@
+{
+  "source": "Synthetic known 40 nm Gaussian fixture; not experimental data",
+  "metadata": {
+    "material": "Synthetic isolated peak; no crystalline material assigned",
+    "geometry": "Powder \u03b8\u20132\u03b8 scan",
+    "wavelength_nm": 0.15406,
+    "entered_wavelength": 1.5406,
+    "entered_wavelength_unit": "angstrom",
+    "wavelength_verified": true
+  },
+  "unknown_geometry": {
+    "metadata": {
+      "material": null,
+      "geometry": "Unknown / not declared",
+      "wavelength_nm": 0.15400000000000003,
+      "entered_wavelength": 1.54,
+      "entered_wavelength_unit": "angstrom",
+      "wavelength_verified": true
+    },
+    "rejected": true,
+    "reason": "Declare a supported powder measurement geometry before size analysis. Geometry is not inferred from the Cu source or material."
+  },
+  "physics": {
+    "size_nm": 40.05199040696582,
+    "known_size_nm": 40,
+    "relative_error": 0.0012997601741455255,
+    "category": "Preliminary estimate",
+    "fit": {
+      "center_deg": 39.99988362401314,
+      "fwhm_deg": 0.233568682072349,
+      "amplitude": 1000.8413425754179,
+      "r_squared": 0.9996173254256548,
+      "normalized_rmse": 0.00489234151755322,
+      "profile": "Gaussian",
+      "usable": true,
+      "warnings": []
+    },
+    "warnings": [
+      "Instrument width is an assumed constant, not established by a calibration.",
+      "Conditional coherent-domain size, not grain size; K and pure-profile assumptions require physical justification."
+    ]
+  },
+  "ml": {
+    "predicted_size_nm": null,
+    "status": "Unsupported by current model",
+    "checks": [
+      {
+        "name": "input_tensor",
+        "status": "fail",
+        "detail": "Original LPA-NN input requires (N,10501) intensities."
+      },
+      {
+        "name": "angular_axis",
+        "status": "fail",
+        "detail": "Expected the notebook's 10501-point plotting grid (5.8438 to 27.0778777 degrees); arbitrary cropping, shifting or interpolation is not approved."
+      },
+      {
+        "name": "wavelength",
+        "status": "fail",
+        "detail": "Measurement 0.15406 nm; published Spinel experiment used 0.071724 nm (0.71724 angstrom). Matching wavelength alone is insufficient."
+      },
+      {
+        "name": "phase_context",
+        "status": "unverified",
+        "detail": "Declare the crystalline phases. This checkpoint targets MgAl2O4 in the MgO / alpha-Al2O3 reaction mixture, not arbitrary materials."
+      },
+      {
+        "name": "instrument_identity",
+        "status": "unverified",
+        "detail": "Declare the instrument. A laboratory instrument or another beamline is not interchangeable with the fixed BM01 response."
+      },
+      {
+        "name": "geometry",
+        "status": "fail",
+        "detail": "Reflection laboratory geometry does not match the published capillary experiment."
+      },
+      {
+        "name": "training_grid",
+        "status": "unverified",
+        "detail": "The exact 2theta training grid is not certified: the released notebook defines its grid for plotting only."
+      },
+      {
+        "name": "instrument_response_and_intensity_envelope",
+        "status": "unverified",
+        "detail": "Exact checkpoint-linked instrument U,V,W,X,Y,Z coefficients, integration settings and intensity-scale envelope are unavailable."
+      },
+      {
+        "name": "held_out_accuracy",
+        "status": "unverified",
+        "detail": "No held-out dataset with known size labels matched to this Spinel checkpoint is publicly supplied; MAE/RMSE are unavailable."
+      },
+      {
+        "name": "checkpoint_to_publication_identity",
+        "status": "unverified",
+        "detail": "The published five-output Spinel network is not the released two-output checkpoint; published accuracy cannot certify this asset."
+      }
+    ]
+  },
+  "user_measurement": "Cu source approximately 1.54 angstrom; material, geometry and file unknown. No result for that unprovided measurement is claimed."
+}

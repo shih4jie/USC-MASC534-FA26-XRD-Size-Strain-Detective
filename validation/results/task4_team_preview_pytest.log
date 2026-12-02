@@ -1,0 +1,16 @@
+Using verified local asset copies and original cached assertions.
+......................................................................F. [ 55%]
+.........................................................                [100%]
+=================================== FAILURES ===================================
+____ test_validation_dashboard_separates_experimental_and_synthetic_results ____
+./tests/test_method_comparison.py:32: in test_validation_dashboard_separates_experimental_and_synthetic_results
+    assert not app.exception
+E   assert False
+E    +  where False = any(<generator object test_validation_dashboard_separates_experimental_and_synthetic_results.<locals>.<genexpr> at 0x122f8f780>)
+----------------------------- Captured stderr call -----------------------------
+2026-11-18 18:08:37.710 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ============================
+FAILED ../../.../tests/test_method_comparison.py::test_validation_dashboard_separates_experimental_and_synthetic_results
+1 failed, 128 passed in 115.41s (0:01:55)

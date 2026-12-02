@@ -1,0 +1,67 @@
+{
+  "recorded_at_utc": "2026-11-17T07:21:12.932749+00:00",
+  "baseline": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_s": 57.67
+  },
+  "final": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_s": 60.62
+  },
+  "human_usability": {
+    "participants": 0,
+    "status": "pending"
+  },
+  "browser": {
+    "status": "completed",
+    "actual_file_picker": true,
+    "declared_wavelength_angstrom": 0.41419,
+    "declared_geometry": "Powder capillary scan (analyzer detector)",
+    "window_deg": [
+      8.85,
+      9.4
+    ],
+    "profile": "Lorentzian",
+    "size_dominated_confirmed": false,
+    "isolated_confirmed": true,
+    "size_nm": null,
+    "category": "Insufficient information",
+    "fit_fwhm_deg": 0.05603231438805302,
+    "fit_r_squared": 0.9962887076140039,
+    "displayed_computation_s": 0.057,
+    "ml_disabled": true,
+    "status_observed": true,
+    "status_latency_measured": false,
+    "desktop": {
+      "viewport": [
+        1280,
+        800
+      ],
+      "document_client": 1280,
+      "document_scroll": 1280,
+      "main_client": 1269,
+      "main_scroll": 1269,
+      "screenshot": "nist_desktop_result.jpg"
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "document_client": 390,
+      "document_scroll": 390,
+      "main_client": 379,
+      "main_scroll": 379,
+      "scrolls_down_from_top_for_core_result": 1,
+      "scroll_top": 337.5,
+      "result_heading_y": 88.890625,
+      "screenshot": "nist_mobile_result.jpg"
+    }
+  }
+}

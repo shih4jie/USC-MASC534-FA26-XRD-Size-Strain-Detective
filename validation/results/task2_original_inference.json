@@ -1,0 +1,14 @@
+{
+  "predicted_size_nm": 97.65610159527711,
+  "predicted_microstrain_percent": 0.4355445374562872,
+  "model_identifier": "LPA-NN/Spinel@87f54292:6efd1ed8a8e2",
+  "measurement_index": 0,
+  "input_compatibility_status": "Original-data reproduction only",
+  "accuracy_validated": false,
+  "independent_ground_truth": false,
+  "diagnostic_warnings": [
+    "Unvalidated research output; not an experimentally established size.",
+    "No matched labeled held-out set; MAE/RMSE unavailable.",
+    "Notebook angular coordinates are for plotting only; do not reuse them as certified upload metadata."
+  ]
+}

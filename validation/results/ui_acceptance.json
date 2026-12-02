@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-16",
+  "environment": {
+    "python": "3.12.4 (v3.12.4:8e8a4baf65, Jun  6 2024, 17:33:18) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "streamlit": "1.67.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "protocol": "Same computer/process; one warm-up excluded; five full Analyze event -> Streamlit script completion runs; other tabs remain part of each rerun",
+  "source": "examples/synthetic_40nm_gaussian.csv; explicit Gaussian/.1 degree instrument/size-dominance assumptions",
+  "initial_main_controls_including_collapsed_optional_controls": {
+    "button": 2,
+    "file_uploader": 1,
+    "selectbox": 1,
+    "checkbox": 1,
+    "number_input": 0,
+    "text_input": 0,
+    "radio": 1,
+    "slider": 0
+  },
+  "initial_main_control_count": 6,
+  "initial_primary_button_count": 1,
+  "runs": [
+    {
+      "run": 1,
+      "script_round_trip_s": 0.8339409169275314,
+      "analysis_with_status_s": 0.0564324997831136,
+      "backend_status_requested_ms": 52.45079193264246,
+      "size_nm": 40.051528331077954
+    },
+    {
+      "run": 2,
+      "script_round_trip_s": 0.8369571669027209,
+      "analysis_with_status_s": 0.05866995803080499,
+      "backend_status_requested_ms": 55.15420809388161,
+      "size_nm": 40.051528331077954
+    },
+    {
+      "run": 3,
+      "script_round_trip_s": 0.8615699168294668,
+      "analysis_with_status_s": 0.05594816687516868,
+      "backend_status_requested_ms": 52.49570892192423,
+      "size_nm": 40.051528331077954
+    },
+    {
+      "run": 4,
+      "script_round_trip_s": 0.8162634579930454,
+      "analysis_with_status_s": 0.05812070798128843,
+      "backend_status_requested_ms": 51.39154102653265,
+      "size_nm": 40.051528331077954
+    },
+    {
+      "run": 5,
+      "script_round_trip_s": 0.7939215411897749,
+      "analysis_with_status_s": 0.05838887486606836,
+      "backend_status_requested_ms": 55.11924996972084,
+      "size_nm": 40.051528331077954
+    }
+  ],
+  "median_script_round_trip_s": 0.8339409169275314,
+  "median_limit_s": 10,
+  "passes_median_limit": true,
+  "browser_feedback": "Measured separately; backend status-call time is not browser paint latency",
+  "human_first_time_usability": {
+    "status": "pending validation / \u5f85\u9a57\u8b49",
+    "participants": 0,
+    "target": "At least 4 of 5 first-time users finish example in <=180 s and identify method plus one limitation"
+  }
+}

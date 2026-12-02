@@ -1,0 +1,39 @@
+Using the verified local Spinel/NIST asset copies and original cached pytest assertions.
+........................................................................ [ 55%]
+....Timeout (0:00:30)!
+Thread 0x00000001fd54ff80 (most recent call first):
+  File "./ml/lpa_nn_adapter.py", line 18 in <lambda>
+  File "./ml/lpa_nn_adapter.py", line 18 in file_sha256
+  File "./ml/lpa_nn_adapter.py", line 29 in verify_spinel_assets
+  File "./ml/lpa_nn_adapter.py", line 50 in load_spinel_normalization
+  File "./tests/test_ml.py", line 48 in test_original_checkpoint_loading_and_repeatability
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/python.py", line 187 in pytest_pyfunc_call
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/python.py", line 1798 in runtest
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/main.py", line 411 in pytest_runtestloop
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/main.py", line 387 in _main
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/main.py", line 333 in wrap_session
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/main.py", line 380 in pytest_cmdline_main
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262 in _main
+  File "/private/tmp/xrd-physics-venv/lib/python3.12/site-packages/_pytest/config/__init__.py", line 231 in main
+  File "<stdin>", line 10 in <module>

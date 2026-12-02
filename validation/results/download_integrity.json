@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "project_root": ".",
+  "python_executable": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+  "scope": "Six pinned Spinel/NIST assets; three unpinned synthetic examples; recursive project metadata excluding caches, .git, .venv and generated tmp intermediates; five .venv source-file metadata samples. Not an entire filesystem audit or ML accuracy validation.",
+  "content_read_timeout_s": 20,
+  "metadata_inventory_timeout_s": 30,
+  "previous_report_checked_at_local": "2026-11-18T14:28:49.190912-08:00",
+  "current_snapshot": {
+    "checked_at_local": "2026-11-18T14:30:56.663458-08:00",
+    "finished_at_local": "2026-11-18T14:30:57.214291-08:00",
+    "critical_assets": [
+      {
+        "path": "third_party/LPA-NN/Spinel/CNN.hdf5",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 96413984,
+        "expected_sha256": "6efd1ed8a8e28861195c0b59de1c3986db60f808055049762682b6ddcad93edc",
+        "bytes": 96413984,
+        "cloud_only": false,
+        "sha256": "6efd1ed8a8e28861195c0b59de1c3986db60f808055049762682b6ddcad93edc",
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:56.765037-08:00"
+      },
+      {
+        "path": "third_party/LPA-NN/Spinel/normL.class",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 381,
+        "expected_sha256": "2295185620e3ccbb977636af23c2fdaad8f2769f3139e7b4f8bf5c7a7bb7bb62",
+        "bytes": 381,
+        "cloud_only": false,
+        "sha256": "2295185620e3ccbb977636af23c2fdaad8f2769f3139e7b4f8bf5c7a7bb7bb62",
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:56.807758-08:00"
+      },
+      {
+        "path": "third_party/LPA-NN/Spinel/data.npz",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 10585278,
+        "expected_sha256": "80684b441b253fd80b7c115c8213e7084eb6c7575d3d41a7c32094e715d15d26",
+        "bytes": 10585278,
+        "cloud_only": false,
+        "sha256": "80684b441b253fd80b7c115c8213e7084eb6c7575d3d41a7c32094e715d15d26",
+        "zip_crc_valid": true,
+        "archive_members": 1,
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:56.858107-08:00"
+      },
+      {
+        "path": "data/nist_srm1979/srm_1979_cifs_20201110a.zip",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 9538231,
+        "expected_sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+        "bytes": 9538231,
+        "cloud_only": false,
+        "sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+        "zip_crc_valid": true,
+        "archive_members": 18,
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:56.949025-08:00"
+      },
+      {
+        "path": "data/nist_srm1979/5866_15_nm_022.cif",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 5466502,
+        "expected_sha256": "f8d5bea980a8f0b8d3bf0bc6a3b1617eb4d88d50980b81f7bf731f797d1d6f4b",
+        "bytes": 5466502,
+        "cloud_only": false,
+        "sha256": "f8d5bea980a8f0b8d3bf0bc6a3b1617eb4d88d50980b81f7bf731f797d1d6f4b",
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:56.995574-08:00"
+      },
+      {
+        "path": "examples/nist_srm1979_5866_experimental.csv",
+        "data_kind": "pinned_reference",
+        "expected_bytes": 1390997,
+        "expected_sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+        "bytes": 1390997,
+        "cloud_only": false,
+        "sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+        "status": "verified",
+        "checked_at_local": "2026-11-18T14:30:57.038710-08:00"
+      }
+    ],
+    "teaching_examples": [
+      {
+        "path": "examples/synthetic_40nm_gaussian.csv",
+        "data_kind": "synthetic",
+        "bytes": 100071,
+        "cloud_only": false,
+        "sha256": "ea774befe5ddcca01b42b4492719dd7a16a553855692f964a964ade1d4eec3eb",
+        "status": "readable_unpinned",
+        "checked_at_local": "2026-11-18T14:30:57.090445-08:00"
+      },
+      {
+        "path": "examples/multi_peak_gaussian_synthetic.csv",
+        "data_kind": "synthetic",
+        "bytes": 604311,
+        "cloud_only": false,
+        "sha256": "0872b8e6459a5ea5f89c4dd47cb397fc84f59af9b27248913fc54f4d1c6dcee0",
+        "status": "readable_unpinned",
+        "checked_at_local": "2026-11-18T14:30:57.134072-08:00"
+      },
+      {
+        "path": "examples/multi_peak_lorentzian_synthetic.csv",
+        "data_kind": "synthetic",
+        "bytes": 604717,
+        "cloud_only": false,
+        "sha256": "c52694ce91b74b792ec9b2367c6bd4a0b03b3903fb774f3e1213ff2c222bae7a",
+        "status": "readable_unpinned",
+        "checked_at_local": "2026-11-18T14:30:57.176372-08:00"
+      }
+    ],
+    "all_pinned_assets_verified": true,
+    "metadata_inventory": {
+      "status": "completed",
+      "regular_file_count": 189,
+      "total_logical_bytes": 165555311,
+      "cloud_only_file_count": 0,
+      "cloud_only_logical_bytes": 0,
+      "cloud_only_files": [],
+      "symlinks_not_followed": [],
+      "metadata_errors": [],
+      "excluded_directory_names": [
+        ".cache",
+        ".git",
+        ".mplconfig",
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".venv",
+        "__pycache__",
+        "node_modules",
+        "tmp"
+      ],
+      "project_venv_sample": [
+        {
+          "path": "numpy/__init__.py",
+          "exists": true,
+          "logical_bytes": 25220,
+          "cloud_only": false
+        },
+        {
+          "path": "scipy/stats/__init__.py",
+          "exists": true,
+          "logical_bytes": 18567,
+          "cloud_only": false
+        },
+        {
+          "path": "streamlit/__init__.py",
+          "exists": true,
+          "logical_bytes": 12795,
+          "cloud_only": false
+        },
+        {
+          "path": "pytest/__init__.py",
+          "exists": true,
+          "logical_bytes": 5859,
+          "cloud_only": false
+        },
+        {
+          "path": "tensorflow/__init__.py",
+          "exists": true,
+          "logical_bytes": 28541,
+          "cloud_only": false
+        }
+      ],
+      "interpretation": "Logical size is not downloaded bytes. Unflagged files are not thereby content-verified. Symlinks are not followed."
+    }
+  },
+  "verification_history": [
+    {
+      "checked_at_local": "2026-11-18T13:59:28.648063-08:00",
+      "all_pinned_assets_verified": true,
+      "pinned_assets": [
+        {
+          "path": "third_party/LPA-NN/Spinel/CNN.hdf5",
+          "expected_bytes": 96413984,
+          "expected_sha256": "6efd1ed8a8e28861195c0b59de1c3986db60f808055049762682b6ddcad93edc",
+          "bytes": 96413984,
+          "cloud_only": false,
+          "sha256": "6efd1ed8a8e28861195c0b59de1c3986db60f808055049762682b6ddcad93edc",
+          "status": "verified"
+        },
+        {
+          "path": "third_party/LPA-NN/Spinel/normL.class",
+          "expected_bytes": 381,
+          "expected_sha256": "2295185620e3ccbb977636af23c2fdaad8f2769f3139e7b4f8bf5c7a7bb7bb62",
+          "bytes": 381,
+          "cloud_only": false,
+          "sha256": "2295185620e3ccbb977636af23c2fdaad8f2769f3139e7b4f8bf5c7a7bb7bb62",
+          "status": "verified"
+        },
+        {
+          "path": "third_party/LPA-NN/Spinel/data.npz",
+          "expected_bytes": 10585278,
+          "expected_sha256": "80684b441b253fd80b7c115c8213e7084eb6c7575d3d41a7c32094e715d15d26",
+          "bytes": 10585278,
+          "cloud_only": false,
+          "sha256": "80684b441b253fd80b7c115c8213e7084eb6c7575d3d41a7c32094e715d15d26",
+          "zip_crc_valid": true,
+          "archive_members": 1,
+          "status": "verified"
+        },
+        {
+          "path": "data/nist_srm1979/srm_1979_cifs_20201110a.zip",
+          "expected_bytes": 9538231,
+          "expected_sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+          "bytes": 9538231,
+          "cloud_only": false,
+          "sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+          "zip_crc_valid": true,
+          "archive_members": 18,
+          "status": "verified"
+        },
+        {
+          "path": "data/nist_srm1979/5866_15_nm_022.cif",
+          "expected_bytes": 5466502,
+          "expected_sha256": "f8d5bea980a8f0b8d3bf0bc6a3b1617eb4d88d50980b81f7bf731f797d1d6f4b",
+          "bytes": 5466502,
+          "cloud_only": false,
+          "sha256": "f8d5bea980a8f0b8d3bf0bc6a3b1617eb4d88d50980b81f7bf731f797d1d6f4b",
+          "status": "verified"
+        },
+        {
+          "path": "examples/nist_srm1979_5866_experimental.csv",
+          "expected_bytes": 1390997,
+          "expected_sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+          "bytes": 1390997,
+          "cloud_only": false,
+          "sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+          "status": "verified"
+        }
+      ],
+      "meaning": "Historical SHA-256/ZIP-CRC verification; not a claim of current local residency or ML accuracy."
+    }
+  ],
+  "interpretation": "Historical verified downloads may subsequently be evicted to cloud-only placeholders. Current pending_download means local content is not verified available, not that an active transfer or progress percentage is known. Logical sizes never represent downloaded-byte progress."
+}

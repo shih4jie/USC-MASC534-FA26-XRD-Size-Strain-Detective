@@ -1,0 +1,266 @@
+{
+  "_schema": "https://data.nist.gov/od/dm/nerdm-schema/v0.7#",
+  "@context": [
+    "https://data.nist.gov/od/dm/nerdm-pub-context.jsonld",
+    {
+      "@base": "ark:/88434/mds2-2269"
+    }
+  ],
+  "@type": [
+    "nrdp:DataPublication",
+    "nrdp:PublicDataResource",
+    "dcat:Dataset"
+  ],
+  "_extensionSchemas": [
+    "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/PublicDataResource"
+  ],
+  "@id": "ark:/88434/mds2-2269",
+  "title": "Diffraction data for SRM 1979",
+  "contactPoint": {
+    "fn": "James Cline",
+    "hasEmail": "mailto:james.cline@nist.gov"
+  },
+  "modified": "2020-11-10 00:00:00",
+  "ediid": "ark:/88434/mds2-2269",
+  "landingPage": "https://data.nist.gov/od/id/mds2-2269",
+  "description": [
+    "These datasets are the high-resolution data collected at the APS 11-BM synchrotron beamline, and used to certify the microstructural characteristics of the two components (15 nm and 60 nm nominal microscrystallites) of SRM 1979. They are presented as CIF files containing the data as collected and processed by the 11BM software to make uniformly-spaced angle step data files.  Each CIF contains the 'raw' data from 11BM, the same data with an angular scale corrected by refinement of SRM660c data collected in the same run, and finally a computed data set from a Rietveld structural fit to the results. There are 9 CIF files in the ZIP archive.  Each file is names xxxx_yy_nm_zzz.cif where xxxx is the run number at APS under which the data were collected, yy is either 15 or 60 for the nominal crystallite size, and zzz is the bottle number form the random sampling of the SRM used to take this measurement."
+  ],
+  "keyword": [
+    "Xray Power Diffraction; Diverging Beam Diffractometer; Power Diffraction SRM"
+  ],
+  "topic": [
+    {
+      "@type": "Concept",
+      "scheme": "https://data.nist.gov/od/dm/nist-themes/v1.1",
+      "tag": "Materials: Materials characterization"
+    }
+  ],
+  "accessLevel": "public",
+  "license": "https://www.nist.gov/open/license",
+  "publisher": {
+    "name": "National Institute of Standards and Technology",
+    "@type": "org:Organization"
+  },
+  "language": [
+    "en"
+  ],
+  "bureauCode": [
+    "006:55"
+  ],
+  "programCode": [
+    "006:052"
+  ],
+  "doi": "doi:10.18434/M32269",
+  "theme": [
+    "Materials: Materials characterization"
+  ],
+  "components": [
+    {
+      "accessURL": "https://doi.org/10.18434/M32269",
+      "title": "DOI Access for Diffraction data for SRM 1979",
+      "@type": [
+        "nrd:Hidden",
+        "dcat:Distribution"
+      ],
+      "@id": "#doi:10.18434/M32269"
+    },
+    {
+      "@id": "cmps/srm_1979_cifs_20201110a.zip.sha256",
+      "@type": [
+        "nrdp:ChecksumFile",
+        "nrdp:DownloadableFile",
+        "dcat:Distribution"
+      ],
+      "filepath": "srm_1979_cifs_20201110a.zip.sha256",
+      "downloadURL": "https://data.nist.gov/od/ds/mds2-2269/srm_1979_cifs_20201110a.zip.sha256",
+      "algorithm": {
+        "tag": "sha256",
+        "@type": "Thing"
+      },
+      "describes": "cmps/srm_1979_cifs_20201110a.zip",
+      "description": "SHA-256 checksum value for srm_1979_cifs_20201110a.zip",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/ChecksumFile"
+      ],
+      "mediaType": "text/plain",
+      "size": 64,
+      "checksum": {
+        "hash": "1039931d19bb4553d923a09ebf3daaba60285c2ff7b56392291756f5e0c14636",
+        "algorithm": {
+          "tag": "sha256",
+          "@type": "Thing"
+        }
+      },
+      "valid": true,
+      "title": "SHA256 File for Zip file containing CIF datasets for SRM 1979 from synchrotron "
+    },
+    {
+      "@id": "cmps/srm_1979_cifs_20201110a.zip",
+      "@type": [
+        "nrdp:DataFile",
+        "nrdp:DownloadableFile",
+        "dcat:Distribution"
+      ],
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/pub/v0.7#/definitions/DataFile"
+      ],
+      "filepath": "srm_1979_cifs_20201110a.zip",
+      "downloadURL": "https://data.nist.gov/od/ds/mds2-2269/srm_1979_cifs_20201110a.zip",
+      "mediaType": "application/zip",
+      "format": {
+        "description": "ZIP file"
+      },
+      "description": "Each CIF file contains the data for a specific sample, presented 3 ways. The first set is the data, as measured and converted to a continuous scan by the 11BM software.  The second set is the measured data, but with a corrected angular scale.  The third is a computed pattern from Topas, on the corrected angular scale, based on a Rietveld fit.",
+      "size": 9538231,
+      "checksum": {
+        "hash": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+        "algorithm": {
+          "tag": "sha256",
+          "@type": "Thing"
+        }
+      },
+      "title": "Zip file containing CIF datasets for SRM 1979 from synchrotron "
+    }
+  ],
+  "references": [
+    {
+      "@type": [
+        "deo:BibliographicReference"
+      ],
+      "@id": "#ref:/www-s.nist.gov/srmors/view_detail.cfm?srm=1979",
+      "refType": "IsReferencedBy",
+      "location": "https://www-s.nist.gov/srmors/view_detail.cfm?srm=1979",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/bib/v0.7#/definitions/DCiteReference"
+      ]
+    },
+    {
+      "@type": [
+        "schema:Article"
+      ],
+      "@id": "#ref:10.6028/jres.125.020",
+      "refType": "IsReferencedBy",
+      "location": "https://doi.org/10.6028/jres.125.020",
+      "_extensionSchemas": [
+        "https://data.nist.gov/od/dm/nerdm-schema/bib/v0.7#/definitions/DCiteReference"
+      ],
+      "title": "The Certification of Standard Reference Material 1979: Powder Diffraction\n                Line Profile Standard for Crystallite Size Analysis",
+      "issued": "2020-07-31",
+      "citation": "Cline, J. P., Mendenhall, M. H., Ritter, J. J., Black, D., Henins, A., Bonevich, J. E., â¦ Filliben, J. J. (2020). The Certification of Standard Reference Material 1979: Powder Diffraction\n                Line Profile Standard for Crystallite Size Analysis. Journal of Research of the National Institute of Standards and Technology, 125. doi:10.6028/jres.125.020\n"
+    }
+  ],
+  "version": "1.1.2",
+  "_editStatus": "done",
+  "versionHistory": [
+    {
+      "version": "1.0.0",
+      "issued": "2020-07-17 00:00:00",
+      "@id": "ark:/88434/mds2-2269",
+      "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269",
+      "description": "initial release"
+    },
+    {
+      "version": "1.1.0",
+      "issued": "2020-11-10",
+      "@id": "ark:/88434/mds2-2269",
+      "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269",
+      "description": "data update"
+    }
+  ],
+  "authors": [
+    {
+      "familyName": "Mendenhall",
+      "fn": "Marcus H. Mendenhall",
+      "givenName": "Marcus",
+      "middleName": "H.",
+      "affiliation": [
+        {
+          "title": "National Institute of Standards and Technology",
+          "subunits": [
+            "MML / 643"
+          ],
+          "@type": "org:Organization",
+          "@id": "ror:05xpvk416"
+        }
+      ],
+      "orcid": "0000-0001-6236-8212",
+      "@type": "foaf:Person"
+    },
+    {
+      "familyName": "Cline",
+      "fn": "James P. Cline",
+      "givenName": "James",
+      "middleName": "P.",
+      "affiliation": [
+        {
+          "title": "National Institute of Standards and Technology",
+          "subunits": [
+            "MML / 643"
+          ],
+          "@type": "org:Organization",
+          "@id": "ror:05xpvk416"
+        }
+      ],
+      "orcid": "",
+      "@type": "foaf:Person"
+    },
+    {
+      "familyName": "Black",
+      "fn": "David  Black",
+      "givenName": "David",
+      "middleName": "",
+      "affiliation": [
+        {
+          "title": "National Institute of Standards and Technology",
+          "subunits": [
+            "MML / 643"
+          ],
+          "@type": "org:Organization",
+          "@id": "ror:05xpvk416"
+        }
+      ],
+      "orcid": "",
+      "@type": "foaf:Person"
+    }
+  ],
+  "releaseHistory": {
+    "@id": "ark:/88434/mds2-2269.rel",
+    "@type": [
+      "nrdr:ReleaseHistory"
+    ],
+    "hasRelease": [
+      {
+        "version": "1.0.0",
+        "issued": "2020-07-17 00:00:00",
+        "@id": "ark:/88434/mds2-2269/pdr:v/1.0.0",
+        "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269/pdr:v/1.0.0",
+        "description": "initial release"
+      },
+      {
+        "version": "1.1.0",
+        "issued": "2020-11-10",
+        "@id": "ark:/88434/mds2-2269/pdr:v/1.1.0",
+        "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269/pdr:v/1.1.0",
+        "description": "data update"
+      },
+      {
+        "version": "1.1.1",
+        "issued": "2020-11-10 00:00:00",
+        "@id": "ark:/88434/mds2-2269/pdr:v/1.1.1",
+        "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269/pdr:v/1.1.1",
+        "description": "metadata update"
+      },
+      {
+        "version": "1.1.2",
+        "issued": "2020-11-10 00:00:00",
+        "@id": "ark:/88434/mds2-2269/pdr:v/1.1.2",
+        "location": "https://data.nist.gov/od/id/ark:/88434/mds2-2269/pdr:v/1.1.2",
+        "description": "metadata update"
+      }
+    ]
+  },
+  "status": "available",
+  "annotated": "2025-07-21T17:15:23.071261",
+  "issued": null
+}

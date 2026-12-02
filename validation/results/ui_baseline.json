@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-16",
+  "passed": 53,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 14.35,
+  "python": "3.12.4 (v3.12.4:8e8a4baf65, Jun  6 2024, 17:33:18) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "command": "MPLCONFIGDIR=\"$PWD/.mplconfig\" TF_CPP_MIN_LOG_LEVEL=2 .venv/bin/python -m pytest -q"
+}

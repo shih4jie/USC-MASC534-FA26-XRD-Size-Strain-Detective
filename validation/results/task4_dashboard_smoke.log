@@ -1,0 +1,2 @@
+2026-11-18 13:23:09.617 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Validation component: synthetic metrics, failed example, and ML applicability routes passed.

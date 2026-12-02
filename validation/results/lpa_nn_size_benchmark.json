@@ -1,0 +1,123 @@
+{
+  "sample_count": 7997,
+  "mae": 1.2843758097449156,
+  "rmse": 1.976670574259162,
+  "units": "nm",
+  "bias_nm": -0.5292113504753857,
+  "truth_range_nm": [
+    5.010364532804237,
+    99.9814821752714
+  ],
+  "mean_absolute_relative_error": 0.02965272430954569,
+  "mean_absolute_relative_error_percent": 2.965272430954569,
+  "nonpositive_prediction_count": 0,
+  "size_bins": [
+    {
+      "lower_nm": 0.0,
+      "upper_nm": 20.0,
+      "sample_count": 1204,
+      "mae": 0.5621438133405651,
+      "rmse": 0.7847063357733925,
+      "mean_absolute_relative_error": 0.048421162592294384
+    },
+    {
+      "lower_nm": 20.0,
+      "upper_nm": 50.0,
+      "sample_count": 2454,
+      "mae": 1.1962470180386953,
+      "rmse": 1.7441294153260725,
+      "mean_absolute_relative_error": 0.03714085582915604
+    },
+    {
+      "lower_nm": 50.0,
+      "upper_nm": 100.0,
+      "sample_count": 4339,
+      "mae": 1.5346259545980852,
+      "rmse": 2.304322909989554,
+      "mean_absolute_relative_error": 0.020209747945970382
+    },
+    {
+      "lower_nm": 100.0,
+      "upper_nm": 200.0,
+      "sample_count": 0,
+      "mae": null,
+      "rmse": null,
+      "mean_absolute_relative_error": null
+    },
+    {
+      "lower_nm": 200.0,
+      "upper_nm": 500.0,
+      "sample_count": 0,
+      "mae": null,
+      "rmse": null,
+      "mean_absolute_relative_error": null
+    },
+    {
+      "lower_nm": 500.0,
+      "upper_nm": null,
+      "sample_count": 0,
+      "mae": null,
+      "rmse": null,
+      "mean_absolute_relative_error": null
+    }
+  ],
+  "residual_sample_std_nm": 1.9046300238417162,
+  "dataset_doi": "https://doi.org/10.57745/SVQART",
+  "dataset_citation": "A. Boulle and A. Souesme (2025), SVQART V1, Recherche Data Gouv",
+  "scope": "Held-out synthetic monoclinic ZrO\u2082 sizes. Experimental accuracy remains unverified.",
+  "provenance": {
+    "source": "Recherche Data Gouv SVQART V1, monoclinic ZrO2 label column 20",
+    "test_split": "All 7997 published test_size.npz rows, evaluated after checkpoint selection",
+    "checkpoint_sha256": "7700739aa2b24caf8cb1f08cc0b524e42029a55e4f7fbb913d0e15baab7f1c26",
+    "preprocessing": "Positive float32 with two singleton dimensions; log10 inside CNN",
+    "notebook_commit": "87f54292b29ae8b2ff40b00b6b9fb549d36ea23f",
+    "notebook_sha256": "b32dc51b0fabc457547621b25a8ad4cfc69ab4ddb3b6c99fce1ddc5602ef1a81",
+    "checkpoint_format": "Keras 3 native .keras format",
+    "archives": {
+      "train_size.npz": {
+        "bytes": 6059958836,
+        "md5": "0cd31ac9458eb33d94b6022769761c95"
+      },
+      "test_size.npz": {
+        "bytes": 673347924,
+        "md5": "3474bd2510058d26d80e4f368a051a3f"
+      }
+    },
+    "seed": 534,
+    "batch_size": 32,
+    "epochs": 5,
+    "learning_rate": 0.0001,
+    "validation_count": 7197,
+    "optimization_count": 64774,
+    "best_epoch": 5,
+    "versions": {
+      "python": "3.12.4",
+      "tensorflow": "2.20.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.5"
+    }
+  },
+  "training_history": {
+    "loss": [
+      0.006942653562873602,
+      0.001378594315610826,
+      0.0009760934626683593,
+      0.0007244930020533502,
+      0.0005837422213517129
+    ],
+    "val_loss": [
+      0.0012379506370052695,
+      0.000754617212805897,
+      0.0006509384838864207,
+      0.0004482273361645639,
+      0.00040938964230008423
+    ],
+    "learning_rate": [
+      9.999999747378752e-05,
+      9.999999747378752e-05,
+      9.999999747378752e-05,
+      9.999999747378752e-05,
+      9.999999747378752e-05
+    ]
+  }
+}

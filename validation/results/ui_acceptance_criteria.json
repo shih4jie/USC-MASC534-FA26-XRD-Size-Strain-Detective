@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-16",
+  "baseline_tests": {
+    "passed": 53,
+    "duration_s": 14.35
+  },
+  "final_tests": {
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 43.47
+  },
+  "criteria": {
+    "1_three_steps": {
+      "status": "pass",
+      "evidence": "Load data -> Confirm conditions -> Analyze; result is state of step 3"
+    },
+    "2_initial_controls": {
+      "status": "pass",
+      "default_count": 6,
+      "expanded_column_selection_count": 8,
+      "evidence": "AppTest inventory and regression assertion"
+    },
+    "3_one_primary_per_step": {
+      "status": "pass",
+      "evidence": "Regression checks all workflow states"
+    },
+    "4_result_visibility": {
+      "status": "pass",
+      "additional_manual_scrolls": 0,
+      "evidence": "Final desktop/mobile DOM rectangles and screenshots; one-time result focus"
+    },
+    "5_six_actionable_errors": {
+      "status": "pass",
+      "evidence": "Full negative workflow tests plus plain-language cause/Next messages; ML physics fallback"
+    },
+    "6_feedback_and_performance": {
+      "status": "pass",
+      "max_browser_feedback_upper_bound_s": 0.541,
+      "median_browser_result_positioned_s": 0.82,
+      "median_app_test_s": 0.8339409169275314
+    },
+    "7_viewports": {
+      "status": "pass",
+      "viewports": [
+        [
+          1280,
+          800
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "tab_cases": 8,
+      "page_horizontal_overflow": false
+    },
+    "8_human_first_use": {
+      "status": "pending validation / \u5f85\u9a57\u8b49",
+      "participants": 0,
+      "required": "4 of 5 first-time humans finish in 180 s and identify method + one limitation"
+    }
+  },
+  "screenshots": {
+    "ui_desktop_load.jpg": {
+      "size": [
+        1280,
+        800
+      ],
+      "format": "JPEG"
+    },
+    "ui_mobile_load.jpg": {
+      "size": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    },
+    "ui_desktop_result.jpg": {
+      "size": [
+        1280,
+        800
+      ],
+      "format": "JPEG"
+    },
+    "ui_mobile_result.jpg": {
+      "size": [
+        390,
+        844
+      ],
+      "format": "JPEG"
+    }
+  }
+}

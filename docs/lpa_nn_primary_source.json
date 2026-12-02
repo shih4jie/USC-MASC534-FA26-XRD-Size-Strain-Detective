@@ -1,0 +1,19 @@
+{
+  "title": "High-throughput determination of crystallite size and microstrain from x-ray diffraction data with deep neural networks",
+  "doi": "10.1088/2632-2153/ae55f9",
+  "url": "https://iopscience.iop.org/article/10.1088/2632-2153/ae55f9/pdf",
+  "retrieved": "2026-11-16",
+  "license": "CC BY 4.0",
+  "sha256": "f3206c9f26b5a8fd6b44ce873660ebb15066ee93d69f666f575b5b0959066a41",
+  "local_reference": "third_party/papers/lpa_nn_2026.pdf (ignored)",
+  "examined_sections": [
+    "2.1",
+    "2.2",
+    "3.2",
+    "5",
+    "Fig. 11"
+  ],
+  "code_checkpoint_relation": "publication describes five outputs; released HDF5 has two",
+  "dataverse_current_version": "V1; same five files checked 2026-11-16",
+  "github_current_head": "87f54292b29ae8b2ff40b00b6b9fb549d36ea23f"
+}

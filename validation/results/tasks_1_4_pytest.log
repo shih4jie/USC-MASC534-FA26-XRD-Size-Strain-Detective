@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/xrd-task3-workcopy
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collected 129 items
+
+tests/test_analysis.py .........                                         [  6%]
+tests/test_app.py .                                                      [  7%]
+tests/test_automatic_workflow.py ......                                  [ 12%]
+tests/test_batch_analysis.py ..................                          [ 26%]
+tests/test_comparison.py ......                                          [ 31%]
+tests/test_input_detection.py ........................                   [ 49%]
+tests/test_measurement_workflow.py ....                                  [ 52%]
+tests/test_method_comparison.py ...                                      [ 55%]
+tests/test_ml.py ......                                                  [ 59%]
+tests/test_ml_compatibility.py ..................                        [ 73%]
+tests/test_ml_explorer.py .....                                          [ 77%]
+tests/test_nist_experimental.py ....                                     [ 80%]
+tests/test_physics.py ...............                                    [ 92%]
+tests/test_ui_workflow.py ..........                                     [100%]
+
+======================= 129 passed in 108.81s (0:01:48) ========================

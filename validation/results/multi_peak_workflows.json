@@ -1,0 +1,1565 @@
+{
+  "run_at_utc": "2026-11-18T21:29:00.230745+00:00",
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.4",
+    "numpy": "2.5.5"
+  },
+  "synthetic_protocol": {
+    "source": "Independent scalar equations in validation/multi_peak_workflows.py",
+    "data_kind": "synthetic",
+    "material": null,
+    "note": "Six analytical independent reflections share a declared isotropic size/strain law; not a real identified phase.",
+    "size_nm": 80.0,
+    "wavelength_nm": 0.15406,
+    "K": 0.9,
+    "centers_deg": [
+      25.0,
+      35.0,
+      47.0,
+      61.0,
+      77.0,
+      95.0
+    ],
+    "instrument_fwhm_deg": 0.07,
+    "step_deg": 0.005,
+    "noise": "none; Lorentzian cross-peak tails remain"
+  },
+  "synthetic": {
+    "Gaussian": {
+      "fixture_file": "multi_peak_gaussian_synthetic.csv",
+      "oracle": [
+        {
+          "center_deg": 25.0,
+          "sample_fwhm_deg": 0.1017146561425888,
+          "observed_fwhm_deg": 0.12347417249856375,
+          "apparent_scherrer_nm": 80.0
+        },
+        {
+          "center_deg": 35.0,
+          "sample_fwhm_deg": 0.10412273010318106,
+          "observed_fwhm_deg": 0.12546530565913386,
+          "apparent_scherrer_nm": 79.99999999999999
+        },
+        {
+          "center_deg": 47.0,
+          "sample_fwhm_deg": 0.10828474102328371,
+          "observed_fwhm_deg": 0.12894023863200976,
+          "apparent_scherrer_nm": 80.0
+        },
+        {
+          "center_deg": 61.0,
+          "sample_fwhm_deg": 0.11525098872779581,
+          "observed_fwhm_deg": 0.13484357753610113,
+          "apparent_scherrer_nm": 80.0
+        },
+        {
+          "center_deg": 77.0,
+          "sample_fwhm_deg": 0.1268880368650609,
+          "observed_fwhm_deg": 0.14491574758965656,
+          "apparent_scherrer_nm": 80.0
+        },
+        {
+          "center_deg": 95.0,
+          "sample_fwhm_deg": 0.14698793963881693,
+          "observed_fwhm_deg": 0.16280495815319782,
+          "apparent_scherrer_nm": 79.99999999999999
+        }
+      ],
+      "detected_count": 6,
+      "analysis": {
+        "peaks": [
+          {
+            "candidate_deg": 24.999999999999005,
+            "bounds_deg": [
+              23.799999999999006,
+              26.199999999999005
+            ],
+            "fit": {
+              "center_deg": 25.0,
+              "fwhm_deg": 0.12347417249856388,
+              "amplitude": 999.9999999999978,
+              "r_squared": 1.0,
+              "normalized_rmse": 3.4290956562245574e-16,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 25.0,
+            "observed_fwhm_deg": 0.12347417249856388,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.10171465614258894,
+            "size_nm": 79.99999999999989,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 34.999999999997016,
+            "bounds_deg": [
+              33.79999999999701,
+              36.19999999999702
+            ],
+            "fit": {
+              "center_deg": 35.0,
+              "fwhm_deg": 0.12546530565913386,
+              "amplitude": 950.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 8.154496430486936e-18,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 35.0,
+            "observed_fwhm_deg": 0.12546530565913386,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.10412273010318104,
+            "size_nm": 80.00000000000001,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 46.99999999999463,
+            "bounds_deg": [
+              45.799999999994625,
+              48.19999999999463
+            ],
+            "fit": {
+              "center_deg": 47.0,
+              "fwhm_deg": 0.12894023863200976,
+              "amplitude": 900.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 6.8608506837239835e-18,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 47.0,
+            "observed_fwhm_deg": 0.12894023863200976,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.1082847410232837,
+            "size_nm": 80.00000000000001,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 60.99999999999184,
+            "bounds_deg": [
+              59.79999999999184,
+              62.199999999991846
+            ],
+            "fit": {
+              "center_deg": 61.0,
+              "fwhm_deg": 0.13484357753610113,
+              "amplitude": 850.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 1.0082545567664745e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 61.0,
+            "observed_fwhm_deg": 0.13484357753610113,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.11525098872779581,
+            "size_nm": 80.0,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 76.99999999998866,
+            "bounds_deg": [
+              75.79999999998866,
+              78.19999999998866
+            ],
+            "fit": {
+              "center_deg": 77.0,
+              "fwhm_deg": 0.14491574758965742,
+              "amplitude": 799.9999999999935,
+              "r_squared": 1.0,
+              "normalized_rmse": 1.408426892380566e-15,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 77.0,
+            "observed_fwhm_deg": 0.14491574758965742,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.12688803686506187,
+            "size_nm": 79.99999999999939,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 94.99999999998508,
+            "bounds_deg": [
+              93.79999999998508,
+              96.19999999998508
+            ],
+            "fit": {
+              "center_deg": 95.0,
+              "fwhm_deg": 0.16280495815319782,
+              "amplitude": 749.9999999999999,
+              "r_squared": 1.0,
+              "normalized_rmse": 3.789868999021884e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 95.0,
+            "observed_fwhm_deg": 0.16280495815319782,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.14698793963881693,
+            "size_nm": 79.99999999999999,
+            "status": "conditional Scherrer",
+            "warnings": []
+          }
+        ],
+        "summary": {
+          "count": 6,
+          "median_nm": 80.0,
+          "mean_nm": 79.99999999999987,
+          "std_nm": 2.463032620118303e-13,
+          "min_nm": 79.99999999999939,
+          "max_nm": 80.00000000000001,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "wh": {
+          "status": "withheld",
+          "reason": "The simplified linear Williamson\u2013Hall equation requires additive Lorentzian FWHM. Gaussian quadrature cannot be inserted into that equation.",
+          "result": null,
+          "category": "Insufficient information"
+        },
+        "warnings": [
+          "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+        ],
+        "category": "Supported under stated assumptions",
+        "profile": "Gaussian",
+        "wavelength_nm": 0.15406,
+        "shape_factor": 0.9,
+        "instrument": {
+          "mode": "constant",
+          "fwhm_deg": 0.07,
+          "profile": "Gaussian",
+          "calibrated": true,
+          "reference": "Analytical synthetic fixture: exactly known pure-profile instrument width; not experimental calibration"
+        },
+        "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+        "instrument_corrected": true
+      },
+      "scherrer_error_nm": {
+        "MAE": 1.2789769243681803e-13,
+        "RMSE": 2.5394655558709115e-13,
+        "sample_count": 6
+      },
+      "automatic_window_analysis": {
+        "peaks": [
+          {
+            "candidate_deg": 24.999999999999005,
+            "bounds_deg": [
+              24.5199999999991,
+              25.47999999999891
+            ],
+            "fit": {
+              "center_deg": 25.0,
+              "fwhm_deg": 0.12347417249856375,
+              "amplitude": 1000.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 2.0579507332504414e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 25.0,
+            "observed_fwhm_deg": 0.12347417249856375,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.1017146561425888,
+            "size_nm": 80.0,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 34.999999999997016,
+            "bounds_deg": [
+              34.51999999999711,
+              35.47999999999692
+            ],
+            "fit": {
+              "center_deg": 35.0,
+              "fwhm_deg": 0.12546530565913386,
+              "amplitude": 950.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 1.2898639061428666e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 35.0,
+            "observed_fwhm_deg": 0.12546530565913386,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.10412273010318104,
+            "size_nm": 80.00000000000001,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 46.99999999999463,
+            "bounds_deg": [
+              46.519999999994724,
+              47.47999999999453
+            ],
+            "fit": {
+              "center_deg": 47.0,
+              "fwhm_deg": 0.12894023863200976,
+              "amplitude": 900.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 1.0816163334713849e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 47.0,
+            "observed_fwhm_deg": 0.12894023863200976,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.1082847410232837,
+            "size_nm": 80.00000000000001,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 60.99999999999184,
+            "bounds_deg": [
+              60.479999999991975,
+              61.51999999999171
+            ],
+            "fit": {
+              "center_deg": 61.0,
+              "fwhm_deg": 0.13484357753610113,
+              "amplitude": 850.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 1.5325431555610003e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 61.0,
+            "observed_fwhm_deg": 0.13484357753610113,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.11525098872779581,
+            "size_nm": 80.0,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 76.99999999998866,
+            "bounds_deg": [
+              76.43999999998871,
+              77.5599999999886
+            ],
+            "fit": {
+              "center_deg": 77.0,
+              "fwhm_deg": 0.14491574758965656,
+              "amplitude": 800.0,
+              "r_squared": 1.0,
+              "normalized_rmse": 2.0696653631324302e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 77.0,
+            "observed_fwhm_deg": 0.14491574758965656,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.12688803686506087,
+            "size_nm": 80.00000000000001,
+            "status": "conditional Scherrer",
+            "warnings": []
+          },
+          {
+            "candidate_deg": 94.99999999998508,
+            "bounds_deg": [
+              94.3599999999852,
+              95.63999999998495
+            ],
+            "fit": {
+              "center_deg": 95.0,
+              "fwhm_deg": 0.16280495815319782,
+              "amplitude": 749.9999999999998,
+              "r_squared": 1.0,
+              "normalized_rmse": 8.838842002224619e-17,
+              "profile": "Gaussian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 95.0,
+            "observed_fwhm_deg": 0.16280495815319782,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.14698793963881693,
+            "size_nm": 79.99999999999999,
+            "status": "conditional Scherrer",
+            "warnings": []
+          }
+        ],
+        "summary": {
+          "count": 6,
+          "median_nm": 80.0,
+          "mean_nm": 80.0,
+          "std_nm": 1.2710574864626037e-14,
+          "min_nm": 79.99999999999999,
+          "max_nm": 80.00000000000001,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "wh": {
+          "status": "withheld",
+          "reason": "The simplified linear Williamson\u2013Hall equation requires additive Lorentzian FWHM. Gaussian quadrature cannot be inserted into that equation.",
+          "result": null,
+          "category": "Insufficient information"
+        },
+        "warnings": [
+          "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+        ],
+        "category": "Supported under stated assumptions",
+        "profile": "Gaussian",
+        "wavelength_nm": 0.15406,
+        "shape_factor": 0.9,
+        "instrument": {
+          "mode": "constant",
+          "fwhm_deg": 0.07,
+          "profile": "Gaussian",
+          "calibrated": true,
+          "reference": "Analytical synthetic fixture: exactly known pure-profile instrument width; not experimental calibration"
+        },
+        "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+        "instrument_corrected": true
+      }
+    },
+    "Lorentzian": {
+      "fixture_file": "multi_peak_lorentzian_synthetic.csv",
+      "oracle": [
+        {
+          "center_deg": 25.0,
+          "sample_fwhm_deg": 0.12203812575861607,
+          "observed_fwhm_deg": 0.19203812575861606,
+          "apparent_scherrer_nm": 66.67729810519978
+        },
+        {
+          "center_deg": 35.0,
+          "sample_fwhm_deg": 0.13302719392454446,
+          "observed_fwhm_deg": 0.20302719392454446,
+          "apparent_scherrer_nm": 62.61741048961249
+        },
+        {
+          "center_deg": 47.0,
+          "sample_fwhm_deg": 0.14814540336779786,
+          "observed_fwhm_deg": 0.21814540336779786,
+          "apparent_scherrer_nm": 58.47484353163341
+        },
+        {
+          "center_deg": 61.0,
+          "sample_fwhm_deg": 0.16925065814237475,
+          "observed_fwhm_deg": 0.23925065814237476,
+          "apparent_scherrer_nm": 54.475883281160854
+        },
+        {
+          "center_deg": 77.0,
+          "sample_fwhm_deg": 0.1998082303021592,
+          "observed_fwhm_deg": 0.26980823030215917,
+          "apparent_scherrer_nm": 50.80392801564779
+        },
+        {
+          "center_deg": 95.0,
+          "sample_fwhm_deg": 0.24703173365164463,
+          "observed_fwhm_deg": 0.3170317336516446,
+          "apparent_scherrer_nm": 47.601314200739594
+        }
+      ],
+      "detected_count": 6,
+      "analysis": {
+        "peaks": [
+          {
+            "candidate_deg": 24.999999999999005,
+            "bounds_deg": [
+              23.799999999999006,
+              26.199999999999005
+            ],
+            "fit": {
+              "center_deg": 24.99999999002894,
+              "fwhm_deg": 0.19203706679320268,
+              "amplitude": 999.9988375274714,
+              "r_squared": 0.9999999999791245,
+              "normalized_rmse": 1.0064575165089811e-06,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 24.99999999002894,
+            "observed_fwhm_deg": 0.19203706679320268,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.12203706679320267,
+            "size_nm": 66.67787669003009,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 34.999999999997016,
+            "bounds_deg": [
+              33.79999999999701,
+              36.19999999999702
+            ],
+            "fit": {
+              "center_deg": 35.000000005567784,
+              "fwhm_deg": 0.20302552889523406,
+              "amplitude": 949.9982592446719,
+              "r_squared": 0.9999999999572705,
+              "normalized_rmse": 1.4694857762683978e-06,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 35.000000005567784,
+            "observed_fwhm_deg": 0.20302552889523406,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.13302552889523406,
+            "size_nm": 62.61819424858179,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 46.99999999999463,
+            "bounds_deg": [
+              45.799999999994625,
+              48.19999999999463
+            ],
+            "fit": {
+              "center_deg": 47.00000000245588,
+              "fwhm_deg": 0.218144325297901,
+              "amplitude": 899.9989275597542,
+              "r_squared": 0.999999999985845,
+              "normalized_rmse": 8.676800241347366e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 47.00000000245588,
+            "observed_fwhm_deg": 0.218144325297901,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.148144325297901,
+            "size_nm": 58.47526906294643,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 60.99999999999184,
+            "bounds_deg": [
+              59.79999999999184,
+              62.199999999991846
+            ],
+            "fit": {
+              "center_deg": 61.000000001120114,
+              "fwhm_deg": 0.23924986909436383,
+              "amplitude": 849.9992551944993,
+              "r_squared": 0.9999999999943887,
+              "normalized_rmse": 5.638903781955206e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 61.000000001120114,
+            "observed_fwhm_deg": 0.23924986909436383,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.16924986909436382,
+            "size_nm": 54.47613724969073,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 76.99999999998866,
+            "bounds_deg": [
+              75.79999999998866,
+              78.19999999998866
+            ],
+            "fit": {
+              "center_deg": 77.00000000047888,
+              "fwhm_deg": 0.26980757210046047,
+              "amplitude": 799.9994118038315,
+              "r_squared": 0.9999999999973661,
+              "normalized_rmse": 4.0170243950693954e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 77.00000000047888,
+            "observed_fwhm_deg": 0.26980757210046047,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.19980757210046046,
+            "size_nm": 50.80409537299624,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 94.99999999998508,
+            "bounds_deg": [
+              93.79999999998508,
+              96.19999999998508
+            ],
+            "fit": {
+              "center_deg": 95.0000000024451,
+              "fwhm_deg": 0.3170314146190142,
+              "amplitude": 749.999730538829,
+              "r_squared": 0.9999999999996358,
+              "normalized_rmse": 1.5669219020101144e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 95.0000000024451,
+            "observed_fwhm_deg": 0.3170314146190142,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.24703141461901418,
+            "size_nm": 47.60137567731869,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          }
+        ],
+        "summary": {
+          "count": 6,
+          "median_nm": 56.47570315631858,
+          "mean_nm": 56.775491383593994,
+          "std_nm": 7.213773692395553,
+          "min_nm": 47.60137567731869,
+          "max_nm": 66.67787669003009,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "wh": {
+          "status": "available",
+          "reason": "Conditional isotropic uniform-deformation fit under additive Lorentzian FWHM assumptions.",
+          "result": {
+            "size_nm": 80.00146230971002,
+            "conditional_size_nm": 80.00146230971002,
+            "size_justified": true,
+            "microstrain": 0.00040000920212211565,
+            "intercept": 0.001733143320096177,
+            "r_squared": 0.9999999998295694,
+            "x": [
+              0.8657584554126061,
+              1.2028231982024495,
+              1.594996275779601,
+              2.030153451876506,
+              2.4900585465635605,
+              2.9491093472981578
+            ],
+            "y": [
+              0.002079460338015413,
+              0.002214276563925992,
+              0.0023711562549758288,
+              0.002545224514808769,
+              0.002729189428175477,
+              0.0029128149770273645
+            ],
+            "fitted": [
+              0.002079454669076249,
+              0.00221428366790311,
+              0.002371156507758521,
+              0.002545223382566757,
+              0.0027291896525444216,
+              0.002912814197079786
+            ],
+            "residuals": [
+              5.668939164014258e-09,
+              -7.1039771179330635e-09,
+              -2.527826923476306e-10,
+              1.1322420119530552e-09,
+              -2.243689444306196e-10,
+              7.799475783103194e-10
+            ],
+            "n_reflections": 6,
+            "diagnostics": {
+              "intercept_stderr": 5.195851115378443e-09,
+              "slope_stderr": 2.611041173847094e-09,
+              "residual_rmse": 3.755171830261351e-09,
+              "degrees_of_freedom": 4,
+              "angular_span_deg": 70.00000001241617,
+              "x_span": 2.0833508918855514,
+              "max_leverage": 0.5521572285186089,
+              "intercept_extrapolation_ratio": 0.41556055621002247,
+              "uncertainty_scope": "Regression diagnostics only; not calibrated measurement uncertainty.",
+              "weak_intercept": false,
+              "dominant_leverage": false,
+              "distant_extrapolation": false
+            },
+            "warnings": [
+              "Microstrain is dimensionless heterogeneous lattice-spacing broadening in this model, not residual stress."
+            ]
+          },
+          "category": "Preliminary estimate"
+        },
+        "warnings": [
+          "Strain/defect broadening has not been separated: each Scherrer value attributes all remaining width to finite size and is an apparent estimate.",
+          "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+        ],
+        "category": "Preliminary estimate",
+        "profile": "Lorentzian",
+        "wavelength_nm": 0.15406,
+        "shape_factor": 0.9,
+        "instrument": {
+          "mode": "constant",
+          "fwhm_deg": 0.07,
+          "profile": "Lorentzian",
+          "calibrated": true,
+          "reference": "Analytical synthetic fixture: exactly known pure-profile instrument width; not experimental calibration"
+        },
+        "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+        "instrument_corrected": true
+      },
+      "wh_error": {
+        "size_absolute_nm": 0.001462309710021259,
+        "microstrain_absolute": 9.202122115627327e-09
+      },
+      "scherrer_interpretation": "Apparent sizes retain the known strain contribution; not a true-size benchmark.",
+      "automatic_window_analysis": {
+        "peaks": [
+          {
+            "candidate_deg": 24.999999999999005,
+            "bounds_deg": [
+              24.239999999999156,
+              25.759999999998854
+            ],
+            "fit": {
+              "center_deg": 24.999999996560447,
+              "fwhm_deg": 0.19203772344145537,
+              "amplitude": 999.9992875043966,
+              "r_squared": 0.9999999999983176,
+              "normalized_rmse": 3.324361502660611e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 24.999999996560447,
+            "observed_fwhm_deg": 0.19203772344145537,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.12203772344145536,
+            "size_nm": 66.6775179172903,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 34.999999999997016,
+            "bounds_deg": [
+              34.199999999997175,
+              35.79999999999686
+            ],
+            "fit": {
+              "center_deg": 35.00000000215057,
+              "fwhm_deg": 0.20302648912620078,
+              "amplitude": 949.9988731079837,
+              "r_squared": 0.999999999995432,
+              "normalized_rmse": 5.484860066323433e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 35.00000000215057,
+            "observed_fwhm_deg": 0.20302648912620078,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.13302648912620077,
+            "size_nm": 62.61774224832295,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 46.99999999999463,
+            "bounds_deg": [
+              46.159999999994824,
+              47.83999999999443
+            ],
+            "fit": {
+              "center_deg": 47.00000000104684,
+              "fwhm_deg": 0.21814490325777391,
+              "amplitude": 899.9992726306267,
+              "r_squared": 0.9999999999980875,
+              "normalized_rmse": 3.578553989406744e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 47.00000000104684,
+            "observed_fwhm_deg": 0.21814490325777391,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.1481449032577739,
+            "size_nm": 58.47504093221329,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 60.99999999999184,
+            "bounds_deg": [
+              60.079999999992,
+              61.91999999999169
+            ],
+            "fit": {
+              "center_deg": 61.00000000059816,
+              "fwhm_deg": 0.23925020875835093,
+              "amplitude": 849.9994396164944,
+              "r_squared": 0.9999999999987097,
+              "normalized_rmse": 2.935776162207156e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 61.00000000059816,
+            "observed_fwhm_deg": 0.23925020875835093,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.16925020875835092,
+            "size_nm": 54.47602792275487,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 76.99999999998866,
+            "bounds_deg": [
+              75.95999999998892,
+              78.0399999999884
+            ],
+            "fit": {
+              "center_deg": 77.0000000003368,
+              "fwhm_deg": 0.2698077494209399,
+              "amplitude": 799.99949809845,
+              "r_squared": 0.9999999999988426,
+              "normalized_rmse": 2.7826455245601967e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 77.0000000003368,
+            "observed_fwhm_deg": 0.2698077494209399,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.19980774942093987,
+            "size_nm": 50.80405028657398,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          },
+          {
+            "candidate_deg": 94.99999999998508,
+            "bounds_deg": [
+              93.7599999999853,
+              96.23999999998486
+            ],
+            "fit": {
+              "center_deg": 95.0000000026444,
+              "fwhm_deg": 0.31703139156701804,
+              "amplitude": 749.9997208626079,
+              "r_squared": 0.9999999999995624,
+              "normalized_rmse": 1.7018859960102148e-07,
+              "profile": "Lorentzian",
+              "usable": true,
+              "warnings": []
+            },
+            "center_deg": 95.0000000026444,
+            "observed_fwhm_deg": 0.31703139156701804,
+            "instrument_fwhm_deg": 0.07,
+            "sample_fwhm_deg": 0.24703139156701803,
+            "size_nm": 47.60138011938187,
+            "status": "apparent Scherrer",
+            "warnings": [
+              "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+            ]
+          }
+        ],
+        "summary": {
+          "count": 6,
+          "median_nm": 56.47553442748408,
+          "mean_nm": 56.77529323775621,
+          "std_nm": 7.213604529555955,
+          "min_nm": 47.60138011938187,
+          "max_nm": 66.6775179172903,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "wh": {
+          "status": "available",
+          "reason": "Conditional isotropic uniform-deformation fit under additive Lorentzian FWHM assumptions.",
+          "result": {
+            "size_nm": 80.00052492008888,
+            "conditional_size_nm": 80.00052492008888,
+            "size_justified": true,
+            "microstrain": 0.0004000021810290983,
+            "intercept": 0.0017331636278449304,
+            "r_squared": 0.9999999999656135,
+            "x": [
+              0.8657584556351944,
+              1.2028231980886872,
+              1.5949962757344958,
+              2.0301534518608073,
+              2.490058546559679,
+              2.9491093473028576
+            ],
+            "y": [
+              0.0020794715269994374,
+              0.002214292547472254,
+              0.002371165505651095,
+              0.002545229622772912,
+              0.0027291918502143947,
+              0.002912814705209444
+            ],
+            "fitted": [
+              0.002079468898343392,
+              0.0022142955304728005,
+              0.0023711656168720176,
+              0.002545229436413006,
+              0.0027291924773589485,
+              0.002912813798859374
+            ],
+            "residuals": [
+              2.6286560454377716e-09,
+              -2.9830005466614795e-09,
+              -1.112209226626637e-10,
+              1.863599062394694e-10,
+              -6.271445537366083e-10,
+              9.063500700824678e-10
+            ],
+            "n_reflections": 6,
+            "diagnostics": {
+              "intercept_stderr": 2.3338303767683204e-09,
+              "slope_stderr": 1.172806354764948e-09,
+              "residual_rmse": 1.6867130617323313e-09,
+              "degrees_of_freedom": 4,
+              "angular_span_deg": 70.00000000608395,
+              "x_span": 2.083350891667663,
+              "max_leverage": 0.5521572285495737,
+              "intercept_extrapolation_ratio": 0.4155605563603256,
+              "uncertainty_scope": "Regression diagnostics only; not calibrated measurement uncertainty.",
+              "weak_intercept": false,
+              "dominant_leverage": false,
+              "distant_extrapolation": false
+            },
+            "warnings": [
+              "Microstrain is dimensionless heterogeneous lattice-spacing broadening in this model, not residual stress."
+            ]
+          },
+          "category": "Preliminary estimate"
+        },
+        "warnings": [
+          "Strain/defect broadening has not been separated: each Scherrer value attributes all remaining width to finite size and is an apparent estimate.",
+          "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+        ],
+        "category": "Preliminary estimate",
+        "profile": "Lorentzian",
+        "wavelength_nm": 0.15406,
+        "shape_factor": 0.9,
+        "instrument": {
+          "mode": "constant",
+          "fwhm_deg": 0.07,
+          "profile": "Lorentzian",
+          "calibrated": true,
+          "reference": "Analytical synthetic fixture: exactly known pure-profile instrument width; not experimental calibration"
+        },
+        "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+        "instrument_corrected": true
+      }
+    }
+  },
+  "invalid_cases": {
+    "observed_not_wider_than_instrument": {
+      "peaks": [
+        {
+          "candidate_deg": 24.999999999999005,
+          "bounds_deg": [
+            23.799999999999006,
+            26.199999999999005
+          ],
+          "fit": {
+            "center_deg": 24.99999999002894,
+            "fwhm_deg": 0.19203706679320268,
+            "amplitude": 999.9988375274714,
+            "r_squared": 0.9999999999791245,
+            "normalized_rmse": 1.0064575165089811e-06,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 24.99999999002894,
+          "observed_fwhm_deg": 0.19203706679320268,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        },
+        {
+          "candidate_deg": 34.999999999997016,
+          "bounds_deg": [
+            33.79999999999701,
+            36.19999999999702
+          ],
+          "fit": {
+            "center_deg": 35.000000005567784,
+            "fwhm_deg": 0.20302552889523406,
+            "amplitude": 949.9982592446719,
+            "r_squared": 0.9999999999572705,
+            "normalized_rmse": 1.4694857762683978e-06,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 35.000000005567784,
+          "observed_fwhm_deg": 0.20302552889523406,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        },
+        {
+          "candidate_deg": 46.99999999999463,
+          "bounds_deg": [
+            45.799999999994625,
+            48.19999999999463
+          ],
+          "fit": {
+            "center_deg": 47.00000000245588,
+            "fwhm_deg": 0.218144325297901,
+            "amplitude": 899.9989275597542,
+            "r_squared": 0.999999999985845,
+            "normalized_rmse": 8.676800241347366e-07,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 47.00000000245588,
+          "observed_fwhm_deg": 0.218144325297901,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        },
+        {
+          "candidate_deg": 60.99999999999184,
+          "bounds_deg": [
+            59.79999999999184,
+            62.199999999991846
+          ],
+          "fit": {
+            "center_deg": 61.000000001120114,
+            "fwhm_deg": 0.23924986909436383,
+            "amplitude": 849.9992551944993,
+            "r_squared": 0.9999999999943887,
+            "normalized_rmse": 5.638903781955206e-07,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 61.000000001120114,
+          "observed_fwhm_deg": 0.23924986909436383,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        },
+        {
+          "candidate_deg": 76.99999999998866,
+          "bounds_deg": [
+            75.79999999998866,
+            78.19999999998866
+          ],
+          "fit": {
+            "center_deg": 77.00000000047888,
+            "fwhm_deg": 0.26980757210046047,
+            "amplitude": 799.9994118038315,
+            "r_squared": 0.9999999999973661,
+            "normalized_rmse": 4.0170243950693954e-07,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 77.00000000047888,
+          "observed_fwhm_deg": 0.26980757210046047,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        },
+        {
+          "candidate_deg": 94.99999999998508,
+          "bounds_deg": [
+            93.79999999998508,
+            96.19999999998508
+          ],
+          "fit": {
+            "center_deg": 95.0000000024451,
+            "fwhm_deg": 0.3170314146190142,
+            "amplitude": 749.999730538829,
+            "r_squared": 0.9999999999996358,
+            "normalized_rmse": 1.5669219020101144e-07,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 95.0000000024451,
+          "observed_fwhm_deg": 0.3170314146190142,
+          "instrument_fwhm_deg": 2.0,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Observed FWHM must exceed instrumental FWHM; size is unresolved."
+          ]
+        }
+      ],
+      "summary": {
+        "count": 0,
+        "median_nm": null,
+        "mean_nm": null,
+        "std_nm": null,
+        "min_nm": null,
+        "max_nm": null,
+        "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+      },
+      "wh": {
+        "status": "withheld",
+        "reason": "At least three independent, usable, instrument-corrected reflections with a broad angular distribution are required.",
+        "result": null,
+        "category": "Insufficient information"
+      },
+      "warnings": [
+        "Strain/defect broadening has not been separated: each Scherrer value attributes all remaining width to finite size and is an apparent estimate.",
+        "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+      ],
+      "category": "Insufficient information",
+      "profile": "Lorentzian",
+      "wavelength_nm": 0.15406,
+      "shape_factor": 0.9,
+      "instrument": {
+        "mode": "constant",
+        "fwhm_deg": 2.0,
+        "profile": "Lorentzian",
+        "calibrated": true,
+        "reference": "Analytical synthetic fixture: exactly known pure-profile instrument width; not experimental calibration"
+      },
+      "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+      "instrument_corrected": false
+    },
+    "only_two_reflections": {
+      "status": "withheld",
+      "reason": "At least three independent, usable, instrument-corrected reflections with a broad angular distribution are required.",
+      "result": null,
+      "category": "Insufficient information"
+    },
+    "nonpositive_wh_intercept": {
+      "rejected": true,
+      "reason": "Nonpositive or numerically unresolved W-H intercept: no finite positive size justified."
+    }
+  },
+  "experimental": {
+    "source": "10.18434/M32269",
+    "csv_sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+    "metadata": {
+      "data_kind": "experimental",
+      "dataset_doi": "10.18434/M32269",
+      "authors": "Mendenhall, Marcus H.; Cline, James P.; Black, David R. (2020), NIST",
+      "download_url": "https://data.nist.gov/od/ds/mds2-2269/srm_1979_cifs_20201110a.zip",
+      "license_url": "https://www.nist.gov/open/license",
+      "archive_sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+      "cif_member": "5866_15_nm_022.cif",
+      "cif_sha256": "f8d5bea980a8f0b8d3bf0bc6a3b1617eb4d88d50980b81f7bf731f797d1d6f4b",
+      "csv_sha256": "be2a29afa3d5438d26ddeb7b9366ec59997fb74b952901315c8046396c9a65c3",
+      "point_count": 45504,
+      "source_block": "data_data_pd_proc_str_wppm_11bmb_5866_corrected_angles_meas",
+      "not_used": "Topas calculated intensity block is not experimental data and was not exported.",
+      "material": "ZnO SRM1979, nominal 15 nm component, run5866 bottle22",
+      "wavelength_angstrom": 0.41419,
+      "wavelength_nm": 0.041419,
+      "wavelength_provenance": "Released CIF refined value; paper section4.3 gives earlier 0.414217 angstrom. Do not combine versions.",
+      "geometry": "Powder capillary scan (analyzer detector)",
+      "instrument": "APS 11-BM",
+      "geometry_provenance": "Certification paper section4.3 and CIF 11BM analyzer-system citation; not inferred from wavelength.",
+      "specimen": "0.8 mm Kapton capillary, spun >90 Hz (certification paper section4.3)",
+      "temperature_K": 295,
+      "angle_range_deg": [
+        1.999,
+        47.4879
+      ],
+      "axis_note": "Released 4-decimal corrected coordinates; preserve their nonuniform rounding. No interpolation.",
+      "processing": "Select corrected measured block; retain every angle/intensity, omit weights from two-column export. Local existing fitter is unweighted.",
+      "calibration": "Angle calibration already applied by NIST; no numerical IPF/local pure-profile instrument width supplied in this archive. Calculated sample pattern is not an IPF.",
+      "size_dominated_established": false,
+      "instrument_fwhm_deg": null,
+      "fit_window_deg": [
+        8.85,
+        9.4
+      ],
+      "reflection": "ZnO 002 (c-axis); assignment checked against released cell c=5.20875 angstrom",
+      "shape_factor": 0.9,
+      "ground_truth_for_scherrer_nm": null,
+      "reference_note": "15 nm is a nominal component label, not a Scherrer ground truth. Certified Fourier mean column lengths are different measurands.",
+      "source_paper": "https://doi.org/10.6028/jres.125.020",
+      "export_date_utc": "2026-11-17",
+      "user_measurement": false
+    },
+    "detected_count": 9,
+    "analysis": {
+      "peaks": [
+        {
+          "candidate_deg": 8.4384,
+          "bounds_deg": [
+            8.182400000000007,
+            8.694399999999993
+          ],
+          "fit": {
+            "center_deg": 8.439399496553246,
+            "fwhm_deg": 0.06224238590285633,
+            "amplitude": 13136.737263775252,
+            "r_squared": 0.9967623878839731,
+            "normalized_rmse": 0.014458015148906952,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 8.439399496553246,
+          "observed_fwhm_deg": 0.06224238590285633,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.06224238590285633,
+          "size_nm": 34.4078381882963,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 9.1184,
+          "bounds_deg": [
+            8.8684,
+            9.35535
+          ],
+          "fit": {
+            "center_deg": 9.120362099794953,
+            "fwhm_deg": 0.05669322450799934,
+            "amplitude": 10995.587283573353,
+            "r_squared": 0.997030379987087,
+            "normalized_rmse": 0.013675994450444042,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 9.120362099794953,
+          "observed_fwhm_deg": 0.05669322450799934,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.05669322450799934,
+          "size_nm": 37.792932083381615,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 9.5923,
+          "bounds_deg": [
+            9.35535,
+            9.8759
+          ],
+          "fit": {
+            "center_deg": 9.59403096667383,
+            "fwhm_deg": 0.06995660130957362,
+            "amplitude": 21902.6539149753,
+            "r_squared": 0.9986606929248406,
+            "normalized_rmse": 0.009563240498435356,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 9.59403096667383,
+          "observed_fwhm_deg": 0.06995660130957362,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.06995660130957362,
+          "size_nm": 30.637968060369925,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 12.4399,
+          "bounds_deg": [
+            12.059899999999997,
+            12.819900000000002
+          ],
+          "fit": {
+            "center_deg": 12.439432117015038,
+            "fwhm_deg": 0.09638408168218242,
+            "amplitude": 3605.7059096737053,
+            "r_squared": 0.9995499240277628,
+            "normalized_rmse": 0.005447526314708589,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 12.439432117015038,
+          "observed_fwhm_deg": 0.09638408168218242,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.09638408168218242,
+          "size_nm": 22.290682204701525,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 14.6396,
+          "bounds_deg": [
+            14.371599999999999,
+            14.9076
+          ],
+          "fit": {
+            "center_deg": 14.643251615605038,
+            "fwhm_deg": 0.06473578798301005,
+            "amplitude": 9922.587699069232,
+            "r_squared": 0.9969700403654342,
+            "normalized_rmse": 0.013949193432535568,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 14.643251615605038,
+          "observed_fwhm_deg": 0.06473578798301005,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.06473578798301005,
+          "size_nm": 33.26410827308098,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 16.1143,
+          "bounds_deg": [
+            15.802300000000002,
+            16.426299999999998
+          ],
+          "fit": {
+            "center_deg": 16.11250687045686,
+            "fwhm_deg": 0.07982919000602592,
+            "amplitude": 7146.180119940591,
+            "r_squared": 0.9994614776578656,
+            "normalized_rmse": 0.005976321464661539,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 16.11250687045686,
+          "observed_fwhm_deg": 0.07982919000602592,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.07982919000602592,
+          "size_nm": 27.021558398771763,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        },
+        {
+          "candidate_deg": 17.2771,
+          "bounds_deg": [
+            17.005099999999995,
+            17.405549999999998
+          ],
+          "fit": {
+            "center_deg": 17.278450575853206,
+            "fwhm_deg": 0.06819238888462717,
+            "amplitude": 8153.466742974387,
+            "r_squared": 0.9979199963560154,
+            "normalized_rmse": 0.012605947694281052,
+            "profile": "Lorentzian",
+            "usable": false,
+            "warnings": [
+              "Truncated fit window: include at least two FWHM on each side."
+            ]
+          },
+          "center_deg": 17.278450575853206,
+          "observed_fwhm_deg": 0.06819238888462717,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Truncated fit window: include at least two FWHM on each side."
+          ]
+        },
+        {
+          "candidate_deg": 17.534,
+          "bounds_deg": [
+            17.405549999999998,
+            17.82999999999999
+          ],
+          "fit": {
+            "center_deg": 17.534943663748102,
+            "fwhm_deg": 0.07197857464959376,
+            "amplitude": 3774.990841645497,
+            "r_squared": 0.9973348779682741,
+            "normalized_rmse": 0.014814895105457002,
+            "profile": "Lorentzian",
+            "usable": false,
+            "warnings": [
+              "Truncated fit window: include at least two FWHM on each side."
+            ]
+          },
+          "center_deg": 17.534943663748102,
+          "observed_fwhm_deg": 0.07197857464959376,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": null,
+          "size_nm": null,
+          "status": "rejected",
+          "warnings": [
+            "Truncated fit window: include at least two FWHM on each side."
+          ]
+        },
+        {
+          "candidate_deg": 22.9168,
+          "bounds_deg": [
+            22.612799999999996,
+            23.2208
+          ],
+          "fit": {
+            "center_deg": 22.91954218738681,
+            "fwhm_deg": 0.07334226795570563,
+            "amplitude": 2792.9915513053484,
+            "r_squared": 0.9978507559373786,
+            "normalized_rmse": 0.011739014399776553,
+            "profile": "Lorentzian",
+            "usable": true,
+            "warnings": []
+          },
+          "center_deg": 22.91954218738681,
+          "observed_fwhm_deg": 0.07334226795570563,
+          "instrument_fwhm_deg": null,
+          "sample_fwhm_deg": 0.07334226795570563,
+          "size_nm": 29.713634832858748,
+          "status": "apparent Scherrer",
+          "warnings": [
+            "Uncorrected observed width used; instrumental broadening is unknown.",
+            "All remaining width attributed to size; unresolved strain/defect contributions can bias the apparent size."
+          ]
+        }
+      ],
+      "summary": {
+        "count": 7,
+        "median_nm": 30.637968060369925,
+        "mean_nm": 30.732674577351553,
+        "std_nm": 5.096555209330992,
+        "min_nm": 22.290682204701525,
+        "max_nm": 37.792932083381615,
+        "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+      },
+      "wh": {
+        "status": "withheld",
+        "reason": "A local instrumental correction is required before Williamson\u2013Hall. Supply a matching Lorentzian reference or an explicitly declared assumed instrumental profile.",
+        "result": null,
+        "category": "Insufficient information"
+      },
+      "warnings": [
+        "Uneven sampling: local fitting uses actual coordinates; no resampling applied.",
+        "Instrumental broadening is unknown: Scherrer results are uncorrected apparent sizes, not calibrated measurements; Williamson\u2013Hall is withheld.",
+        "Strain/defect broadening has not been separated: each Scherrer value attributes all remaining width to finite size and is an apparent estimate.",
+        "Coherent-domain length is not grain or particle size. Pure-profile, shape-factor and isotropic assumptions require physical justification."
+      ],
+      "category": "Preliminary estimate",
+      "profile": "Lorentzian",
+      "wavelength_nm": 0.041419,
+      "shape_factor": 0.9,
+      "instrument": {
+        "mode": "unknown",
+        "calibrated": false,
+        "reference": ""
+      },
+      "breadth_definition": "FWHM on 2theta axis; degrees converted to radians for Scherrer and Williamson\u2013Hall",
+      "instrument_corrected": false
+    },
+    "ground_truth_nm": null,
+    "MAE_nm": null,
+    "RMSE_nm": null,
+    "interpretation": "Exploratory apparent Scherrer sizes under the declared isolation, Lorentzian/FWHM/K=.9 assumptions only. Instrument response and strain/defect contributions are unestablished. Nominal label is not size truth; no accuracy metric.",
+    "ML": "Existing unvalidated Spinel experimental-upload predictions remain blocked.",
+    "detection_sensitivity": [
+      {
+        "prominence_fraction": 0.05,
+        "min_separation_deg": 0.2,
+        "smoothing": false,
+        "detected_count": 15,
+        "summary": {
+          "count": 12,
+          "median_nm": 30.20130560790014,
+          "mean_nm": 30.194878887588207,
+          "std_nm": 4.265374455594433,
+          "min_nm": 22.290682204701525,
+          "max_nm": 37.792932083381615,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "rejected_count": 3,
+        "wh_status": "withheld"
+      },
+      {
+        "prominence_fraction": 0.025,
+        "min_separation_deg": 0.12,
+        "smoothing": true,
+        "detected_count": 30,
+        "summary": {
+          "count": 14,
+          "median_nm": 29.598029476691224,
+          "mean_nm": 29.29287784363791,
+          "std_nm": 4.025984269280621,
+          "min_nm": 22.29130912721078,
+          "max_nm": 36.61612640626868,
+          "interpretation": "Descriptive variation across accepted reflections, not a confidence interval or proof of an isotropic crystallite size."
+        },
+        "rejected_count": 16,
+        "wh_status": "withheld"
+      }
+    ]
+  },
+  "performance": {
+    "scope": "Warm synthetic CSV parse + detection/background + six fits + correction + physics; excludes browser/network",
+    "runs_s": [
+      0.11174887488596141,
+      0.10182520793750882,
+      0.09964529098942876,
+      0.09850224992260337,
+      0.10266787512227893
+    ],
+    "median_s": 0.10182520793750882
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model_identifier": "LPA-NN/Spinel@87f54292:6efd1ed8a8e2",
+  "wavelength_nm": 0.071724,
+  "wavelength_evidence": "Published paper section 5; exact training configuration not deposited",
+  "input_shape": [
+    null,
+    10501,
+    1,
+    1
+  ],
+  "output_shape": [
+    null,
+    2
+  ],
+  "notebook_plotting_grid": {
+    "first_deg": 5.8438,
+    "last_deg": 27.077877706885054,
+    "step_deg": 0.002022293114941434,
+    "stop_exclusive_deg": 27.0799,
+    "certified_training_grid": false
+  },
+  "phase_context": [
+    "MgAl2O4",
+    "MgO",
+    "alpha-Al2O3"
+  ],
+  "experimental_context": "ESRF BM01; sapphire capillary; 1200 C",
+  "preprocessing": {
+    "dtype": "float32",
+    "positive_intensities_required": true,
+    "reshape": "(N,10501) -> (N,10501,1,1)",
+    "external_intensity_normalization": "none in original notebook",
+    "background_subtraction": false,
+    "interpolation": false,
+    "log10": "inside original saved network; apply exactly once"
+  },
+  "outputs": {
+    "size_nm": "inverse MinMax output[0] in micrometres, multiplied by 1000",
+    "microstrain_percent": "inverse MinMax output[1], multiplied by 1e-4",
+    "size_measurand": "GSAS-II/Rietveld size parameter; paper discusses integral-breadth size tau",
+    "warning": "Do not equate model outputs to K=0.9 FWHM Scherrer D or the explorer's effective microstrain without convention analysis."
+  },
+  "held_out_validation": {
+    "status": "blocked",
+    "labeled_sample_count": 0,
+    "mae_nm": null,
+    "rmse_nm": null
+  },
+  "validated_upload_domain": null,
+  "remaining_blockers": [
+    "No held-out dataset with known size labels matched to this Spinel checkpoint is publicly supplied; MAE/RMSE are unavailable.",
+    "Exact checkpoint-linked instrument U,V,W,X,Y,Z coefficients, integration settings and intensity-scale envelope are unavailable.",
+    "The exact 2theta training grid is not certified: the released notebook defines its grid for plotting only.",
+    "The published five-output Spinel network is not the released two-output checkpoint; published accuracy cannot certify this asset."
+  ]
+}

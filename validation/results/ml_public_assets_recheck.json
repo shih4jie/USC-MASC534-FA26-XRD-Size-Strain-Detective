@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-11-17T07:13:44.079404+00:00",
+  "repository": "https://github.com/aboulle/LPA-NN",
+  "commit": "87f54292b29ae8b2ff40b00b6b9fb549d36ea23f",
+  "unchanged_since_audit": true,
+  "dataset_doi": "10.57745/SVQART",
+  "dataset_version": [
+    1,
+    0
+  ],
+  "files": [
+    {
+      "name": "Readme.md",
+      "bytes": 1068,
+      "checksum": {
+        "type": "MD5",
+        "value": "cfdbb098d18f042b3e475272c5c12019"
+      }
+    },
+    {
+      "name": "test_size.npz",
+      "bytes": 673347924,
+      "checksum": {
+        "type": "MD5",
+        "value": "3474bd2510058d26d80e4f368a051a3f"
+      }
+    },
+    {
+      "name": "test_size_strain.npz",
+      "bytes": 673347924,
+      "checksum": {
+        "type": "MD5",
+        "value": "f245443b116318eb8796134459801ec7"
+      }
+    },
+    {
+      "name": "train_size.npz",
+      "bytes": 6059958836,
+      "checksum": {
+        "type": "MD5",
+        "value": "0cd31ac9458eb33d94b6022769761c95"
+      }
+    },
+    {
+      "name": "train_size_strain.npz",
+      "bytes": 6059958836,
+      "checksum": {
+        "type": "MD5",
+        "value": "b0dc52f4f69cee50c9cca1b0811613dc"
+      }
+    }
+  ],
+  "matched_spinel_labeled_samples": 0,
+  "MAE_nm": null,
+  "RMSE_nm": null,
+  "conclusion": "No new matched Spinel validation assets; NIST ZnO cannot validate this phase/instrument-specific checkpoint."
+}
