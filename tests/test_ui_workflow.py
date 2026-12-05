@@ -263,7 +263,7 @@ def test_selecting_six_peak_example_uses_its_simulated_conditions(profile):
         assert any(metric.label == "Microstrain (dimensionless)" for metric in a.metric)
 
 
-def test_public_trials_and_downloads_only_offer_size_examples(monkeypatch, tmp_path):
+def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_path):
     monkeypatch.setenv("XRD_CERIA_DATA_DIR", str(tmp_path))
     a = app()
     assert not a.exception
@@ -271,10 +271,16 @@ def test_public_trials_and_downloads_only_offer_size_examples(monkeypatch, tmp_p
                  "Synthetic Lorentzian six peaks · 80 nm"]
     assert a.selectbox(key="workflow_source").options == [
         "Upload your own pattern", "Measured ceria · ESRF BM16 · Physics + GSAS-II", *synthetic]
-    assert not a.get("download_button") and not a.get("link_button")
+    guide_label = "Download illustrated guide (EN / 繁體中文)"
+    landing_downloads = a.get("download_button")
+    assert [item.proto.label for item in landing_downloads] == [guide_label]
+    assert landing_downloads[0].proto.url.endswith(".pdf")
+    assert not a.get("link_button")
     load_example(a)
     downloads = [item.proto.label for item in a.get("download_button")]
-    assert downloads == [label for sample in synthetic for label in (sample, "Conditions (JSON)")]
+    assert downloads == [guide_label] + [
+        label for sample in synthetic for label in (sample, "Conditions (JSON)")
+    ]
     assert [item.proto.label for item in a.get("link_button")] == ["Download original measured ceria (.xy)"]
 
 
