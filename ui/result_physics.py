@@ -3,6 +3,11 @@ import streamlit as st
 
 
 RESULT_PHYSICS_LABEL = "How this result was calculated"
+SCHERRER_EQUATION = r"D=\frac{K\lambda}{\beta_{\mathrm{sample}}\cos\theta}"
+WIDTH_CORRECTION = {
+    "Gaussian": r"\beta_{\mathrm{sample}}=\sqrt{\beta_{\mathrm{obs}}^2-\beta_{\mathrm{inst}}^2}",
+    "Lorentzian": r"\beta_{\mathrm{sample}}=\beta_{\mathrm{obs}}-\beta_{\mathrm{inst}}",
+}
 
 
 def render_bragg_and_scherrer():
@@ -11,9 +16,24 @@ def render_bragg_and_scherrer():
     st.caption("The peak position gives the lattice-plane spacing d for a known wavelength λ and order n. "
                "θ is half the measured angle 2θ.")
     st.markdown("**Peak width — Scherrer size**")
-    st.latex(r"D=\frac{K\lambda}{\beta_{\mathrm{sample}}\cos\theta}")
+    st.latex(SCHERRER_EQUATION)
     st.caption("D is the coherent-domain size, K is the shape factor, and β is the sample FWHM "
                "on the 2θ axis in radians for the equation. The readout below shows widths in degrees.")
+
+
+def render_size_summary(*, profile, observed_deg, instrument_deg, sample_deg, size_nm, median=False):
+    st.markdown("**Peak width to size**")
+    if instrument_deg is not None:
+        st.caption(f"Observed {observed_deg:.5f}° · Instrument {instrument_deg:.5f}° · Corrected {sample_deg:.5f}°")
+        st.latex(WIDTH_CORRECTION[profile])
+        size_equation = SCHERRER_EQUATION
+    else:
+        st.caption(f"Observed {observed_deg:.5f}° · Instrument width unknown")
+        size_equation = SCHERRER_EQUATION.replace(r"\mathrm{sample}", r"\mathrm{obs}")
+    st.latex(size_equation + rf"={size_nm:.2f}\ \mathrm{{nm}}")
+    st.caption("The size equation uses the peak width in radians.")
+    if median:
+        st.caption("Worked example for one reflection. The reported size is the median of the accepted peaks.")
 
 
 def render_peak_result_physics(*, profile, wavelength_nm, shape_factor, center_deg,
@@ -25,11 +45,8 @@ def render_peak_result_physics(*, profile, wavelength_nm, shape_factor, center_d
         if instrument_deg is None:
             st.caption("Instrument width is unknown. Any size shown here uses the observed width "
                        "and is an uncorrected apparent estimate.")
-        elif profile == "Gaussian":
-            st.latex(r"\beta_{\mathrm{sample}}="
-                     r"\sqrt{\beta_{\mathrm{obs}}^2-\beta_{\mathrm{inst}}^2}")
         else:
-            st.latex(r"\beta_{\mathrm{sample}}=\beta_{\mathrm{obs}}-\beta_{\mathrm{inst}}")
+            st.latex(WIDTH_CORRECTION[profile])
 
         st.markdown("**One reflection from this fit**" if median else "**Values for this reflection**")
         values = [

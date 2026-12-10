@@ -124,6 +124,8 @@ def test_lorentzian_uploaded_data_recover_size_and_microstrain(monkeypatch):
     assert any(metric.label == "Microstrain (dimensionless)" for metric in app.metric)
     assert r["summary"]["median_nm"]<70  # Apparent size includes strain; methods differ physically.
     assert len(r["wh"]["result"]["residuals"])==6
+    assert any(item.value == "**Peak width to size**" for item in app.markdown)
+    assert any("reported size is the median of the accepted peaks" in item.value for item in app.caption)
 
 
 def test_uploaded_instrument_table_is_used_for_each_peak(monkeypatch):
@@ -173,5 +175,6 @@ def test_width_only_without_isolation_and_no_forced_calibration(monkeypatch):
     assert all(row["size_nm"] is None for row in r["peaks"])
     assert not app.metric
     assert any("Observed peak widths" in item.value and "2θ FWHM" in item.value for item in app.markdown)
+    assert not any(item.value == "**Peak width to size**" for item in app.markdown)
     assert any("Size withheld" in item.value and "isolation was not confirmed" in item.value for item in app.warning)
     assert any("Report the fitted widths" in item.value for item in app.info)

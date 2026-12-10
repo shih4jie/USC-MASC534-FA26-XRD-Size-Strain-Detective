@@ -47,6 +47,10 @@ def test_example_shortcut_loads_the_labeled_sample_and_reports_its_limits():
     assert a.metric[0].value == "40.05 nm"
     assert any(item.value == "Preliminary estimate" for item in a.subheader)
     assert any("instrument width is an assumed constant" in item.value for item in a.warning)
+    assert any(item.value == "**Peak width to size**" for item in a.markdown)
+    assert any("Observed" in item.value and "Instrument 0.10000°" in item.value
+               and "Corrected" in item.value for item in a.caption)
+    assert any(r"=40.05\ \mathrm{nm}" in item.value for item in a.latex)
     explanation = next(panel for panel in a.expander if panel.label == "How this result was calculated")
     paragraphs = [item.value for item in explanation.get("markdown")]
     assert any("Bragg’s law" in paragraph for paragraph in paragraphs)

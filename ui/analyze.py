@@ -17,7 +17,7 @@ from ml.inference import predict_crystallite_size
 from .measurement import UNKNOWN_GEOMETRY, SUPPORTED_POWDER_GEOMETRIES, measurement_metadata, require_physics_metadata
 from .feedback import show_problem, error_kind
 from .pattern_chart import render_fit_window, render_pattern_chart
-from .result_physics import render_peak_result_physics
+from .result_physics import render_peak_result_physics, render_size_summary
 from xrd.instrument_io import read_width_calibration
 from xrd import ceria
 from . import ceria as ceria_ui
@@ -450,6 +450,7 @@ def render_gsas_status():
 def _result(data, conditions, saved, line_plot):
     result = saved["result"]
     fit = result["fit"]
+    instrument_deg = conditions["instrument"] if result["instrument_corrected"] else None
     st.subheader("3 · Result")
     st.button("Back to conditions", on_click=back_to_conditions)
     size = result["size_nm"]
@@ -482,11 +483,16 @@ def _result(data, conditions, saved, line_plot):
                 st.warning(note)
     with chart:
         render_pattern_chart(data["pattern"], [fit.center_deg] if size is not None else [])
+        if size is not None:
+            render_size_summary(
+                profile=conditions["profile"], observed_deg=fit.fwhm_deg, instrument_deg=instrument_deg,
+                sample_deg=result["sample_fwhm_deg"], size_nm=size,
+            )
     if fit.usable:
         render_peak_result_physics(
             profile=conditions["profile"], wavelength_nm=workflow_metadata(conditions)["wavelength_nm"],
             shape_factor=conditions["k"], center_deg=fit.center_deg, observed_deg=fit.fwhm_deg,
-            instrument_deg=conditions["instrument"] if result["instrument_corrected"] else None,
+            instrument_deg=instrument_deg,
             sample_deg=result["sample_fwhm_deg"], size_nm=size,
         )
     if st.button("Analyze again",type="primary"):

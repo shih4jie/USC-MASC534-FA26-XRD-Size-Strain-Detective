@@ -10,7 +10,7 @@ import streamlit as st
 
 from ui.measurement import require_physics_metadata
 from ui.pattern_chart import render_pattern_chart
-from ui.result_physics import render_peak_result_physics
+from ui.result_physics import render_peak_result_physics, render_size_summary
 from xrd.batch_analysis import analyze_peaks
 from xrd.peak_detection import detect_peaks
 
@@ -210,6 +210,7 @@ def render_multi_peak(data,conditions,line_plot):
     result=None
     if saved:
         result=saved["result"];s=result["summary"];wh=result["wh"];r=wh["result"]
+        illustrated_peak = next((row for row in result["peaks"] if row["size_nm"] is not None), None)
         st.subheader("Analysis results", anchor="crystallite-size-results")
         st.button("Back to conditions", on_click=back_to_conditions)
         summary, chart = st.columns([2, 3])
@@ -250,6 +251,13 @@ def render_multi_peak(data,conditions,line_plot):
         with chart:
             render_pattern_chart(pattern, [row["center_deg"] for row in result["peaks"]
                                            if row["size_nm"] is not None])
+            if illustrated_peak is not None:
+                render_size_summary(
+                    profile=conditions["profile"], observed_deg=illustrated_peak["observed_fwhm_deg"],
+                    instrument_deg=illustrated_peak["instrument_fwhm_deg"],
+                    sample_deg=illustrated_peak["sample_fwhm_deg"], size_nm=illustrated_peak["size_nm"],
+                    median=s["count"] > 1,
+                )
         if s["count"] > 1:
             variation = f"sample standard deviation {s['std_nm']:.2f} nm"
             st.caption(f"{s['count']} of {len(result['peaks'])} selected candidates accepted · range {s['min_nm']:.2f}–{s['max_nm']:.2f} nm · {variation}")
@@ -265,7 +273,6 @@ def render_multi_peak(data,conditions,line_plot):
         if s["count"]<len(result["peaks"]):
             st.warning(f"{len(result['peaks'])-s['count']} selected candidates did not produce a size; their fit/correction reasons are retained below.")
         st.caption(f"Data source: {data['name']} · {saved['elapsed_s']:.3f} s analysis computation")
-        illustrated_peak = next((row for row in result["peaks"] if row["size_nm"] is not None), None)
         if illustrated_peak is None:
             illustrated_peak = next((row for row in result["peaks"] if row["status"] == "width only"), None)
         if illustrated_peak is not None:
