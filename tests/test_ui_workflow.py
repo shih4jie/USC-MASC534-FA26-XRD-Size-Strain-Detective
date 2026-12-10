@@ -47,6 +47,13 @@ def test_example_shortcut_loads_the_labeled_sample_and_reports_its_limits():
     assert a.metric[0].value == "40.05 nm"
     assert any(item.value == "Preliminary estimate" for item in a.subheader)
     assert any("instrument width is an assumed constant" in item.value for item in a.warning)
+    explanation = next(panel for panel in a.expander if panel.label == "How this result was calculated")
+    paragraphs = [item.value for item in explanation.get("markdown")]
+    assert any("Bragg’s law" in paragraph for paragraph in paragraphs)
+    assert any(r"\sqrt" in formula.value for formula in explanation.get("latex"))
+    assert any("Instrument FWHM = 0.10000°" in paragraph and "Scherrer size = 40.05 nm" in paragraph
+               for paragraph in paragraphs)
+    assert any("at or below the instrument width" in paragraph for paragraph in paragraphs)
 
 
 def test_missing_file_has_reason_and_next_action():

@@ -17,6 +17,7 @@ import streamlit as st
 from physics.units import wavelength_nm
 from xrd import ceria
 from .pattern_chart import render_pattern_chart
+from .result_physics import RESULT_PHYSICS_LABEL, render_bragg_and_scherrer
 
 LOG = logging.getLogger(__name__)
 _GEOMETRIES = ["Unknown / not declared", ceria.GEOMETRY, "Other geometry"]
@@ -217,14 +218,27 @@ def render_analysis(data, *, change_data, back_to_conditions):
         reflections = physics["reflections"]
         render_pattern_chart(data["pattern"], [row["observed"]["center_deg"] for row in reflections],
                              labels=[f"({row['reflection']})" for row in reflections])
-        with st.expander("How to interpret these estimates"):
+        with st.expander(RESULT_PHYSICS_LABEL):
+            render_bragg_and_scherrer()
+            st.markdown("**Matched instrument reference — Voigt correction**")
+            st.latex(r"\sigma_{\mathrm{sample}}^2=\sigma_{\mathrm{obs}}^2-\sigma_{\mathrm{ref}}^2,"
+                     r"\qquad\gamma_{\mathrm{sample}}=\gamma_{\mathrm{obs}}-\gamma_{\mathrm{ref}}")
+            st.caption("Subtract the Gaussian variances and the Lorentzian half-widths separately, "
+                       "then calculate the FWHM of the corrected Voigt profile.")
+            first = reflections[0]
+            st.write(f"Reflection ({first['reflection']}) · λ = {ceria.WAVELENGTH_ANGSTROM / 10:g} nm · K = 1 · "
+                     f"Corrected FWHM = {first['corrected_fwhm_deg']:.5f}° · "
+                     f"Scherrer size = {first['size_nm']:.2f} nm")
+            st.caption("The Scherrer value above the plot is the median of four local fits. "
+                       "The GSAS-II result is a full-pattern isotropic size refinement over 6.7–28.0° 2θ.")
+            st.markdown("**Physical resolution and assumptions**")
+            st.write("If an observed component is at or below its matched reference, that component is unresolved. "
+                     "Near this limit, small errors in the reference width strongly affect the size.")
             st.write("Coherent-domain size describes the length over which the crystal diffracts coherently. "
                      "Grain size requires a separate measurement.")
-            st.write("The percentage difference uses the mean of the two sizes as its denominator.")
             st.write("The annealed reference can retain broadening. Residual strain, anisotropy, and width "
                      "conventions can affect agreement between the fits.")
-            st.caption("Physics uses four local Voigt fits and Scherrer K = 1. GSAS-II uses an "
-                       "isotropic full-pattern size parameter over 6.7–28.0° 2θ.")
+            st.caption("The percentage uses the mean of the two sizes and describes method disagreement.")
         if st.session_state.get("show_research_tools", False):
             with st.expander("Fit diagnostics and reproducibility"):
                 rows = [{"Reflection": row["reflection"], "Corrected FWHM (°)": row["corrected_fwhm_deg"],

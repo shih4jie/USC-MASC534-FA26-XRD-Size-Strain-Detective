@@ -138,6 +138,11 @@ def test_selecting_ceria_prefills_record_and_runs_after_confirmation(monkeypatch
     assert "(111), (200), (220), (311)" in images[0].proto.imgs[0].alt
     assert any("Orange lines mark peaks used for the Scherrer size" in c.value for c in app.caption)
     assert any("Recorded GSAS-II refinement for this trial pattern" in c.value for c in app.caption)
+    explanation = next(panel for panel in app.expander if panel.label == "How this result was calculated")
+    paragraphs = [item.value for item in explanation.get("markdown")]
+    assert any("Voigt correction" in paragraph for paragraph in paragraphs)
+    assert any("Reflection (111)" in paragraph and "Corrected FWHM" in paragraph for paragraph in paragraphs)
+    assert any("at or below its matched reference" in paragraph for paragraph in paragraphs)
     assert not any(b.label == "Compare Physics and GSAS-II" for b in app.button)
     button(app, "Back to conditions").click().run()
     assert not app.metric

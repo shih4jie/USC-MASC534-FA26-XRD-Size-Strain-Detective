@@ -10,6 +10,7 @@ import streamlit as st
 
 from ui.measurement import require_physics_metadata
 from ui.pattern_chart import render_pattern_chart
+from ui.result_physics import render_peak_result_physics
 from xrd.batch_analysis import analyze_peaks
 from xrd.peak_detection import detect_peaks
 
@@ -264,6 +265,19 @@ def render_multi_peak(data,conditions,line_plot):
         if s["count"]<len(result["peaks"]):
             st.warning(f"{len(result['peaks'])-s['count']} selected candidates did not produce a size; their fit/correction reasons are retained below.")
         st.caption(f"Data source: {data['name']} · {saved['elapsed_s']:.3f} s analysis computation")
+        illustrated_peak = next((row for row in result["peaks"] if row["size_nm"] is not None), None)
+        if illustrated_peak is None:
+            illustrated_peak = next((row for row in result["peaks"] if row["status"] == "width only"), None)
+        if illustrated_peak is not None:
+            render_peak_result_physics(
+                profile=conditions["profile"], wavelength_nm=metadata["wavelength_nm"],
+                shape_factor=conditions["k"], center_deg=illustrated_peak["center_deg"],
+                observed_deg=illustrated_peak["observed_fwhm_deg"],
+                instrument_deg=illustrated_peak["instrument_fwhm_deg"],
+                sample_deg=illustrated_peak["sample_fwhm_deg"], size_nm=illustrated_peak["size_nm"],
+                median=s["count"] > 1, williamson_hall=research and wh["status"] == "available"
+                and r is not None and r["size_nm"] is not None,
+            )
         with st.expander("Full-pattern refinement (GSAS-II)"):
             render_gsas_status()
     else:
