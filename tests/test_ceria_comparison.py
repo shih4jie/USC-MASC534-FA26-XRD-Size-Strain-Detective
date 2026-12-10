@@ -133,6 +133,11 @@ def test_selecting_ceria_prefills_record_and_runs_after_confirmation(monkeypatch
     button(app, "Confirm and analyze").click().run()
     assert not app.exception
     assert [m.value for m in app.metric] == ["30.25 nm", "24.63 nm"]
+    assert any(m.value == "**Four corrected peaks**" for m in app.markdown)
+    assert any(m.value == "**Full-pattern fit**" for m in app.markdown)
+    assert any("median of the four Scherrer size estimates" in c.value for c in app.caption)
+    assert any("6.7–28.0° 2θ" in c.value for c in app.caption)
+    assert any(r"D=\frac{K\lambda}" in formula.value for formula in app.latex)
     images = app.get("image")
     assert len(images) == 1
     assert "(111), (200), (220), (311)" in images[0].proto.imgs[0].alt

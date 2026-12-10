@@ -17,7 +17,7 @@ import streamlit as st
 from physics.units import wavelength_nm
 from xrd import ceria
 from .pattern_chart import render_pattern_chart
-from .result_physics import RESULT_PHYSICS_LABEL, render_bragg_and_scherrer
+from .result_physics import RESULT_PHYSICS_LABEL, SCHERRER_EQUATION, render_bragg_and_scherrer
 
 LOG = logging.getLogger(__name__)
 _GEOMETRIES = ["Unknown / not declared", ceria.GEOMETRY, "Other geometry"]
@@ -200,12 +200,23 @@ def render_analysis(data, *, change_data, back_to_conditions):
     result = st.session_state.get("ceria_result")
     if result:
         physics = result["physics"]
+        reflections = physics["reflections"]
         st.markdown("**Coherent-domain sizes**")
         a, b = st.columns(2)
-        a.metric("Physics · Scherrer", f"{physics['size_nm']:.2f} nm")
+        with a:
+            st.metric("Physics · Scherrer", f"{physics['size_nm']:.2f} nm")
+            st.markdown("**Four corrected peaks**")
+            st.caption("The annealed reference corrects each peak width for instrument broadening. "
+                       "The result is the median of the four Scherrer size estimates.")
+            st.latex(SCHERRER_EQUATION)
         if "gsas" in result:
             gsas = result["gsas"]
-            b.metric("GSAS-II · Rietveld", f"{gsas['size_nm']:.2f} nm")
+            low, high = ceria.FIT_LIMITS_DEG
+            with b:
+                st.metric("GSAS-II · Rietveld", f"{gsas['size_nm']:.2f} nm")
+                st.markdown("**Full-pattern fit**")
+                st.caption(f"GSAS-II fits the measured profile from {low:.1f}–{high:.1f}° 2θ. "
+                           "The reported coherent-domain size is one fitted value for all directions.")
             st.markdown(f"**Absolute difference {result['difference']:.2f} nm** · "
                         f"**Percent difference {result['percent']:.2f}%**")
             st.caption(f"{result['label']} · Rwp {gsas['rwp_percent']:.2f}%")
@@ -215,7 +226,6 @@ def render_analysis(data, *, change_data, back_to_conditions):
                        "Check its installation or retry. Physics is available on its own.")
         st.warning("GSAS-II fixed microstrain at zero as a fitting assumption. "
                    "Scherrer assumes negligible strain.")
-        reflections = physics["reflections"]
         render_pattern_chart(data["pattern"], [row["observed"]["center_deg"] for row in reflections],
                              labels=[f"({row['reflection']})" for row in reflections])
         with st.expander(RESULT_PHYSICS_LABEL):
