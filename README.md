@@ -159,6 +159,12 @@ file and explicitly labels it as recorded. Other uploads use the existing
 Physics workflow. General GSAS-II refinement requires independently established
 phase and instrument inputs and a verified refinement recipe.
 
+**Measured ceria · Compare two Cu instruments** shows the same powder measured
+at Le Mans and Birmingham. Each recorded fit uses its own annealed ceria
+reference, giving apparent coherent-domain sizes of 27.21 and 27.81 nm. The
+0.60 nm difference describes agreement on one powder. Microstrain was
+unresolved. [Method, residuals and reproduction](docs/ceria_cu_comparison.md)
+
 For **ML vs. Physics**, load the scan once in **Analyze My XRD**, confirm its
 wavelength and geometry, and optionally declare its instrument and identified
 phases. The comparison page names that scan and explains what each method needs.

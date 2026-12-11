@@ -36,7 +36,7 @@ def validate_pattern(x, y, source="User upload"):
         raise ValueError("Intensity must contain a positive, nonconstant signal.")
     warnings = []
     if np.any(y < 0):
-        warnings.append("Negative intensities: possible background subtraction; ML log input is invalid.")
+        warnings.append("Negative intensities: check whether background subtraction changed the peak shape.")
     dx = np.diff(x)
     if not np.allclose(dx, np.median(dx), rtol=0.02, atol=1e-8):
         warnings.append("Uneven sampling: local fitting uses actual coordinates; no resampling applied.")

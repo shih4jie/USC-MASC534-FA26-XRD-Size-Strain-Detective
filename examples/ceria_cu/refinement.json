@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "method": "Paired Cu Kα doublet-aware Voigt fits on the measured angle grids. Subtract the annealed reference Gaussian variance and Lorentzian half-width reflection by reflection.",
+  "size_definition": "Apparent FWHM-based Scherrer coherent-domain size with K = 0.90, calculated from the median corrected Voigt components scaled by cos θ. This size can include residual strain broadening and differs from the publication's volume-weighted mean column length.",
+  "reference": {
+    "material": "Cubic CeO₂",
+    "sample": "Broadened round-robin powder S1",
+    "instrument_profile": "Annealed round-robin powder S2 on each instrument",
+    "source_url": "https://mysite.du.edu/~balzar/s-s_rr.htm",
+    "article_url": "https://journals.iucr.org/j/issues/2004/06/00/ks0213/index.html#T2"
+  },
+  "settings": {
+    "primary_half_window_deg": 1.1,
+    "alternative_half_windows_deg": [
+      0.9,
+      1.3
+    ],
+    "bootstrap_seed": 534,
+    "bootstrap_draws": 2000,
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "datasets": [
+    {
+      "id": "le_mans",
+      "label": "Le Mans · Cu Kα doublet",
+      "geometry": "Flat-plate Bragg–Brentano",
+      "wavelengths_angstrom": [
+        1.5406,
+        1.5444
+      ],
+      "doublet_ratio": 0.48,
+      "angular_range_deg": [
+        20.0,
+        150.0
+      ],
+      "source_files": [
+        {
+          "series": "sample",
+          "filename": "lebailbr.xy",
+          "url": "https://mysite.du.edu/~balzar/lebailbr.xy",
+          "range_deg": [
+            20.0,
+            150.0
+          ],
+          "step_deg": 0.01,
+          "points": 13001
+        },
+        {
+          "series": "reference",
+          "filename": "lebailsh.xy",
+          "url": "https://mysite.du.edu/~balzar/lebailsh.xy",
+          "range_deg": [
+            20.0,
+            150.0
+          ],
+          "step_deg": 0.01,
+          "points": 13001
+        }
+      ],
+      "size_nm": 27.211745348009067,
+      "size_interval_nm": [
+        26.559323248164528,
+        28.090020491972467
+      ],
+      "window_sensitivity": [
+        {
+          "half_window_deg": 0.9,
+          "size_nm": 26.889721545828575,
+          "n_reflections": 16
+        },
+        {
+          "half_window_deg": 1.3,
+          "size_nm": 26.99390906679491,
+          "n_reflections": 16
+        }
+      ],
+      "n_reflections": 16,
+      "reflections": [
+        "111",
+        "200",
+        "220",
+        "311",
+        "222",
+        "400",
+        "331",
+        "420",
+        "422",
+        "511 / 333",
+        "440",
+        "531",
+        "442 / 600",
+        "620",
+        "533",
+        "622"
+      ],
+      "excluded_reflections": [],
+      "strain": {
+        "status": "not resolved",
+        "reason": "The corrected Gaussian width does not show a positive strain trend with a 95% interval above zero across the fit-window checks. A zero or unresolved trend is not proof of zero strain.",
+        "gaussian_trend_slope_deg2": -0.002431865940843209,
+        "slope_interval_deg2": [
+          -0.004119729713492074,
+          -0.0007440021681943436
+        ],
+        "apparent_gaussian_rms_microstrain": null
+      },
+      "fit_metrics": {
+        "sample_rwp_percent": 3.46170462698931,
+        "reference_rwp_percent": 7.353530663410611
+      }
+    },
+    {
+      "id": "birmingham",
+      "label": "Birmingham · Cu Kα₁ with residual Kα₂",
+      "geometry": "Flat-plate Bragg–Brentano",
+      "wavelengths_angstrom": [
+        1.5406,
+        1.5444
+      ],
+      "doublet_ratio": 0.016,
+      "angular_range_deg": [
+        20.0,
+        150.0
+      ],
+      "source_files": [
+        {
+          "series": "sample",
+          "filename": "langfbr1.xy",
+          "url": "https://mysite.du.edu/~balzar/langfbr1.xy",
+          "range_deg": [
+            20.0,
+            64.5
+          ],
+          "step_deg": 0.02,
+          "points": 2226
+        },
+        {
+          "series": "reference",
+          "filename": "langfsh1.xy",
+          "url": "https://mysite.du.edu/~balzar/langfsh1.xy",
+          "range_deg": [
+            20.0,
+            64.5
+          ],
+          "step_deg": 0.01,
+          "points": 4451
+        },
+        {
+          "series": "sample",
+          "filename": "langfbr2.xy",
+          "url": "https://mysite.du.edu/~balzar/langfbr2.xy",
+          "range_deg": [
+            64.5,
+            102.5
+          ],
+          "step_deg": 0.04,
+          "points": 951
+        },
+        {
+          "series": "reference",
+          "filename": "langfsh2.xy",
+          "url": "https://mysite.du.edu/~balzar/langfsh2.xy",
+          "range_deg": [
+            64.5,
+            102.5
+          ],
+          "step_deg": 0.02,
+          "points": 1901
+        },
+        {
+          "series": "sample",
+          "filename": "langfbr3.xy",
+          "url": "https://mysite.du.edu/~balzar/langfbr3.xy",
+          "range_deg": [
+            102.5,
+            150.0
+          ],
+          "step_deg": 0.05,
+          "points": 951
+        },
+        {
+          "series": "reference",
+          "filename": "langfsh3.xy",
+          "url": "https://mysite.du.edu/~balzar/langfsh3.xy",
+          "range_deg": [
+            102.5,
+            150.0
+          ],
+          "step_deg": 0.02,
+          "points": 2376
+        }
+      ],
+      "size_nm": 27.81301884733985,
+      "size_interval_nm": [
+        27.173322339550325,
+        28.159383828295837
+      ],
+      "window_sensitivity": [
+        {
+          "half_window_deg": 0.9,
+          "size_nm": 27.473393679673066,
+          "n_reflections": 16
+        },
+        {
+          "half_window_deg": 1.3,
+          "size_nm": 27.833181592920194,
+          "n_reflections": 16
+        }
+      ],
+      "n_reflections": 16,
+      "reflections": [
+        "111",
+        "200",
+        "220",
+        "311",
+        "222",
+        "400",
+        "331",
+        "420",
+        "422",
+        "511 / 333",
+        "440",
+        "531",
+        "442 / 600",
+        "620",
+        "533",
+        "622"
+      ],
+      "excluded_reflections": [],
+      "strain": {
+        "status": "not resolved",
+        "reason": "The corrected Gaussian width does not show a positive strain trend with a 95% interval above zero across the fit-window checks. A zero or unresolved trend is not proof of zero strain.",
+        "gaussian_trend_slope_deg2": -0.0011564130582021321,
+        "slope_interval_deg2": [
+          -0.0036916752253985012,
+          0.001378849108994237
+        ],
+        "apparent_gaussian_rms_microstrain": null
+      },
+      "fit_metrics": {
+        "sample_rwp_percent": 1.6341551739042943,
+        "reference_rwp_percent": 4.549512390610169
+      }
+    }
+  ],
+  "limitations": [
+    "Both instruments measured the same powder. The two outputs are instrument checks for one sample.",
+    "The annealed reference has finite breadth. Local symmetric Voigt fits do not model axial asymmetry, overlap tails or other instrument and sample effects exactly. Inspect the residuals.",
+    "The two components of each doublet share fitted widths. Local count weights approximate Poisson statistics, and the reported weighted profile residuals apply to the fitted windows.",
+    "The 95% reflection-resampling interval illustrates across-peak scatter for this specimen. It excludes systematic errors, shape-factor uncertainty, and uncertainties shared by the reflections.",
+    "Gaussian angular trends assume isotropic widths, stable instrumental profiles and specified doublet ratios. Strain, size anisotropy and residual instrument effects may contribute to the same trend."
+  ],
+  "file_sha256": {
+    "lebailbr.xy": "60f6d32786d79b27600699619b2f98e80596a679bcdfab1bdf6c399d71b4b3e3",
+    "lebailsh.xy": "68f40c766077489fc57f0a4de8f3e1ea689645bc8179ccbed8f56878e9722f5b",
+    "langfbr1.xy": "4c84a0fb8546bc04c12d86316b3eaa00bced244df875ce92af73d400beda6820",
+    "langfbr2.xy": "fbe42f048ef653731ebc767467d2a0b5fd0ed537c341901ed50b0a0379f812e4",
+    "langfbr3.xy": "ef3d0f202bf1f88cd6adc7d92cbce56906cb358cca7e1c5b0ed490f785741068",
+    "langfsh1.xy": "8b4c0562e3c25f2ed33bade08f03ba990f693c219f991bd408f73b2c6e7c8e9f",
+    "langfsh2.xy": "87fc1b17a7f17d441333eafea2aec7ad21cff1e25cb89c1bab915585868be963",
+    "langfsh3.xy": "387563d40cb287b0fc528616e38a65cf383382ed26927aca81cfaa3b277867ab"
+  },
+  "artifact_sha256": {
+    "peak_diagnostics.csv": "63d536db7da6104990897646144c91bc4719879d6310c809374f5710b11cab63",
+    "fit_profiles.csv": "e3ef9c2e35ebbffb62d8e73824c55cd2f167bc0ad47c03fc7a49460ce22569ba"
+  }
+}

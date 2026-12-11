@@ -281,7 +281,8 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
     synthetic = ["Synthetic Gaussian single peak · 40 nm", "Synthetic Gaussian six peaks · 80 nm",
                  "Synthetic Lorentzian six peaks · 80 nm"]
     assert a.selectbox(key="workflow_source").options == [
-        "Upload your own pattern", "Measured ceria · ESRF BM16 · Physics + GSAS-II", *synthetic]
+        "Upload your own pattern", "Measured ceria · ESRF BM16 · Physics + GSAS-II",
+        "Measured ceria · Compare two Cu instruments", *synthetic]
     guide_label = "Download illustrated guide (EN / 繁體中文)"
     landing_downloads = a.get("download_button")
     assert [item.proto.label for item in landing_downloads] == [guide_label]

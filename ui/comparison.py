@@ -163,10 +163,14 @@ def render_comparison(line_plot):
         source_kind = "Uploaded file"
         if data["teaching"]:
             source_kind = "Built-in simulated example"
-        elif data.get("guided_ceria"):
+        elif data.get("guided_ceria") or data.get("cu_ceria"):
             source_kind = "Built-in measured example"
         st.write(f"**Pattern from Analyze My XRD** · {source_kind}")
         st.text(data["name"])
+
+    if data and "cu_ceria" in data:
+        st.info("Open **Analyze My XRD** for the calibrated comparison of the two Cu instruments on the same ceria powder.")
+        return
 
     if data and "ceria_content" in data:
         st.info("For this ceria pattern, see the matched Physics and GSAS-II comparison in "

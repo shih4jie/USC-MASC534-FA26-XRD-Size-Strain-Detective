@@ -19,8 +19,10 @@ from .feedback import show_problem, error_kind
 from .pattern_chart import render_fit_window, render_pattern_chart
 from .result_physics import render_peak_result_physics, render_size_summary
 from xrd.instrument_io import read_width_calibration
-from xrd import ceria
+from xrd import ceria, ceria_cu
+from xrd.phase_identification import identify_phases
 from . import ceria as ceria_ui
+from . import ceria_cu as ceria_cu_ui
 
 LOG = logging.getLogger(__name__)
 UPLOAD_SOURCE = "Upload your own pattern"
@@ -60,6 +62,7 @@ def clear_result():
     st.session_state.pop("analysis", None)  # Remove pre-wizard cached results too.
     st.session_state.pop("ceria_result", None)
     st.session_state.pop("ceria_run_requested", None)
+    st.session_state.pop("cu_ceria_result_identity", None)
 
 
 def change_data():
@@ -128,6 +131,23 @@ def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=Fals
 
 
 def _load_trial(root, source):
+    if source == ceria_cu_ui.TRIAL_LABEL:
+        clear_result()
+        try:
+            record = ceria_cu.load_recorded_comparison(root / "examples" / "ceria_cu")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            LOG.warning("Could not verify the recorded Cu ceria comparison: %s", exc)
+            st.error("The recorded Cu comparison could not be verified. Try another sample or open the original round-robin data.")
+            st.link_button("Open the round-robin data", ceria_cu.DATASET_URL)
+            return
+        st.session_state["workflow_data"] = {
+            "name": source, "angle_unit": "degrees", "teaching": False, "cu_ceria": record,
+        }
+        st.session_state.pop("workflow_conditions", None)
+        st.session_state.pop("workflow_peak", None)
+        _stage(2)
+        st.rerun()
+
     if source == CERIA_TRIAL:
         try:
             with st.spinner("Loading the original measured ceria pattern…"):
@@ -181,7 +201,7 @@ def _choose_single_peak_trial():
 def _load_step(root):
     st.subheader("1 · Choose data")
     st.caption("XRD peak widths can estimate **coherent-domain size**. " + COHERENT_DOMAIN_NOTE)
-    source = st.selectbox("Data source", (UPLOAD_SOURCE, CERIA_TRIAL, *TRIAL_FILES),
+    source = st.selectbox("Data source", (UPLOAD_SOURCE, CERIA_TRIAL, ceria_cu_ui.TRIAL_LABEL, *TRIAL_FILES),
                           key="workflow_source", on_change=_request_trial)
     selected = st.session_state.pop("trial_selected", False)
     if loaded := st.session_state.get("workflow_data"):
@@ -334,10 +354,47 @@ def _conditions_step(data):
     else:
         controls = nullcontext()
     with controls:
-        return _review_conditions(conditions, teaching, example, single_sample)
+        return _review_conditions(data, conditions, teaching, example, single_sample)
 
 
-def _review_conditions(conditions, teaching, example, single_sample):
+@st.cache_data(show_spinner=False)
+def _identify_uploaded_phase(pattern, wavelength_nm):
+    return identify_phases(pattern, wavelength_nm)
+
+
+def _review_phase_match(data, conditions, metadata):
+    data.pop("phase_match", None)
+    prior_key = data.pop("phase_match_key", None)
+    prior_confirmation = conditions.pop("phase_match_confirmed", False)
+    if not conditions["verified"] or conditions["geometry"] not in SUPPORTED_POWDER_GEOMETRIES:
+        st.caption("Phase matching runs after you confirm the wavelength and powder scan geometry.")
+        return
+    wavelength = metadata["wavelength_nm"]
+    identification = _identify_uploaded_phase(data["pattern"], wavelength)
+    if identification.status != "candidate":
+        st.caption(f"**Phase match** · {identification.reason} You can still fit isolated peaks.")
+        return
+
+    candidate = identification.candidates[0]
+    data["phase_match"] = candidate
+    st.info(f"**Possible phase · {candidate.phase}**. "
+            f"{candidate.matched_count} of {candidate.expected_count} reference peaks in the scan matched. "
+            "Check this against your sample record or a phase reference.")
+    key = analysis_identity(data, {}, (wavelength, conditions["geometry"], candidate.phase))
+    data["phase_match_key"] = key
+    conditions["phase_match_confirmed"] = st.checkbox(
+        "I verified this phase independently",
+        key=f"phase_match_{key}", value=prior_key == key and prior_confirmation,
+        help="Check the sample record or a phase reference. Leave this unchecked if you are unsure. "
+             "Peak positions alone can match other phases or a mixture.",
+    )
+    with st.expander("Phase match details"):
+        st.write(f"Reference · {candidate.reference}")
+        st.caption("Matching peaks (° 2θ) · " + ", ".join(f"{center:.3f}" for center in candidate.matched_centers_deg))
+        st.caption(f"Largest peak-position difference {candidate.maximum_mismatch_deg:.3f}° 2θ.")
+
+
+def _review_conditions(data, conditions, teaching, example, single_sample):
     calibration_error = None
     if single_sample:
         verified = st.checkbox("I reviewed the synthetic example settings",
@@ -352,6 +409,8 @@ def _review_conditions(conditions, teaching, example, single_sample):
     else:
         calibration_error = _measurement_fields(conditions, teaching, None)
     metadata = workflow_metadata(conditions)
+    if not teaching:
+        _review_phase_match(data, conditions, metadata)
     problem = None
     try:
         require_physics_metadata(metadata)
@@ -430,8 +489,8 @@ def _ml_details(pattern, metadata):
     if not st.session_state.get("show_research_tools", False):
         return
     result = predict_crystallite_size(pattern, metadata)
-    st.caption("LPA-NN is unavailable for this input: validation/calibration evidence is incomplete, and different wavelengths or phases are unsupported. Use physics analysis only under its stated assumptions.")
     with st.expander("ML applicability and complete diagnostics"):
+        st.caption("LPA-NN is unavailable for this input: validation/calibration evidence is incomplete, and different wavelengths or phases are unsupported. Use physics analysis only under its stated assumptions.")
         st.caption("Edit the instrument identity and identified phases in Confirm conditions.")
         st.write(result.input_compatibility_status)
         st.dataframe(pd.DataFrame(result.compatibility_checks),hide_index=True,width="stretch")
@@ -659,6 +718,16 @@ def _render_analysis_workflow(root, line_plot):
         _load_step(root)
         return None
     data = st.session_state["workflow_data"]
+    if record := data.get("cu_ceria"):
+        def confirm_cu_comparison():
+            st.session_state["cu_ceria_result_identity"] = record.identity
+            _stage(3)
+
+        if stage == 2 or st.session_state.get("cu_ceria_result_identity") != record.identity:
+            ceria_cu_ui.render_conditions(lambda: _stage(1), confirm_cu_comparison)
+        else:
+            ceria_cu_ui.render_comparison(record, back_to_conditions, change_data)
+        return None
     if "ceria_content" in data:
         if stage == 2:
             ceria_ui.render_conditions(data, back_to_data=lambda: _stage(1))

@@ -118,9 +118,12 @@ def render_multi_peak(data,conditions,line_plot):
     metadata=workflow_metadata(conditions)
     pattern=data["pattern"];x,y=pattern.two_theta_deg,pattern.intensity
     research = st.session_state.get("show_research_tools", False)
+    phase = data.get("phase_match") if conditions.get("phase_match_confirmed") else None
     st.subheader("3 · Review peaks and analyze")
     previous_step = st.empty()
     example = data.get("example")
+    matched_selection = False
+    strain_fit_possible = False
     if example:
         centers = data["candidates"]
         chosen = centers.tolist()
@@ -131,7 +134,7 @@ def render_multi_peak(data,conditions,line_plot):
         st.caption(f"{len(chosen)} simulated reflections · {example['profile']} profile · "
                    f"{example['instrument_fwhm_deg']:g}° simulated instrument FWHM")
         if same_phase:
-            st.caption("Open Research tools for the Williamson–Hall size and microstrain result.")
+            st.caption("The two methods will use the same six reflections to compare size and the effect of strain.")
         with st.expander("Inspect the pattern and selected reflections"):
             _pattern_plot(data, centers, chosen, data["baseline"])
     else:
@@ -150,12 +153,16 @@ def render_multi_peak(data,conditions,line_plot):
         except (ValueError,RuntimeError) as exc:
             st.error(f"Peak detection needs your attention: {exc}. Review the smoothing window and detection settings.")
             return None
-        candidates = [float(center) for center in centers]
+        matched = list(phase.matched_centers_deg) if phase else []
+        candidates = list(dict.fromkeys([*matched, *(float(center) for center in centers)]))
         selection_key = "multi_selection_" + hashlib.sha256(np.asarray(centers).tobytes() + data["identity"].encode()).hexdigest()
+        if phase:
+            selection_key += "_" + hashlib.sha256(repr((phase.phase, matched)).encode()).hexdigest()
+            st.caption(f"**{phase.phase}** · {len(matched)} matched peaks selected for review. Keep the ones that are clearly separated.")
         with st.expander("Review and choose peaks", expanded=st.session_state.get("multi_result") is None):
-            chosen = st.multiselect("Candidate peaks to include", candidates, default=candidates[:1],
+            chosen = st.multiselect("Candidate peaks to include", candidates, default=matched or candidates[:1],
                                     format_func=lambda c: f"{c:.4f}°", key=selection_key)
-            if len(candidates) > 1:
+            if len(candidates) > 1 and not phase:
                 st.caption("Selection starts with the most prominent peak candidate. Review the plot before adding other peaks.")
                 st.button("Select all candidates", on_click=st.session_state.update,
                           args=({selection_key: candidates},))
@@ -164,10 +171,18 @@ def render_multi_peak(data,conditions,line_plot):
         confirmation_id=hashlib.sha256((data["identity"]+repr(chosen)+repr(halfwidth)+conditions["profile"]).encode()).hexdigest()
         isolated = st.checkbox("I checked that each selected peak is separate and has no unresolved doublet",
                                key="multi_isolated_" + confirmation_id)
-        same_phase = False
-        if research:
+        matched_selection = bool(phase and chosen and all(center in matched for center in chosen))
+        same_phase = matched_selection
+        strain_fit_possible = (len(chosen) >= 3 and conditions["profile"] == "Lorentzian"
+                               and conditions["instrument_mode"] != "Unknown")
+        if matched_selection and strain_fit_possible:
+            same_phase = st.checkbox("The selected peaks support isotropic Lorentzian size–strain analysis",
+                                     key="phase_wh_" + confirmation_id,
+                                     help="Confirm the widths can be added as Lorentzian contributions and the sample can be treated as isotropic. Leave unchecked if unsure.")
+        elif (research or strain_fit_possible) and not matched_selection:
             same_phase=st.checkbox("Selected reflections are independent, from one identified phase, and suitable for isotropic additive Lorentzian size/strain analysis",key="multi_phase_"+confirmation_id)
-            st.caption("Phase confirmation enables W-H only with a Lorentzian profile, explicit instrument correction, and at least three usable well-distributed reflections. Unknown strain gives apparent Scherrer estimates.")
+        if strain_fit_possible and same_phase and isolated:
+            st.caption("Analyze will estimate peak-based size and test whether the corrected peaks can also resolve size and strain together.")
         settings={"centers":chosen,"prominence":prominence,"separation":separation,"smoothing":smoothing,
                   "smoothing_window":window,"maximum":maximum,"halfwidth":halfwidth,"isolated":isolated,"same_phase":same_phase}
     identity=hashlib.sha256((data["identity"]+json.dumps(conditions,sort_keys=True)+json.dumps(settings,sort_keys=True)).encode()).hexdigest()
@@ -210,24 +225,33 @@ def render_multi_peak(data,conditions,line_plot):
     result=None
     if saved:
         result=saved["result"];s=result["summary"];wh=result["wh"];r=wh["result"]
+        wh_available = wh["status"] == "available" and r is not None and r["size_nm"] is not None
+        show_methods = research or phase is not None or strain_fit_possible or same_phase
         illustrated_peak = next((row for row in result["peaks"] if row["size_nm"] is not None), None)
         st.subheader("Analysis results", anchor="crystallite-size-results")
         st.button("Back to conditions", on_click=back_to_conditions)
         summary, chart = st.columns([2, 3])
         with summary:
+            if phase and matched_selection:
+                st.caption(f"Confirmed phase · {phase.phase} · {len(chosen)} selected reflections")
             if s["count"]:
                 label = "Coherent-domain size" if s["count"] == 1 else "Coherent-domain size (median)"
                 st.metric(label, f"{s['median_nm']:.2f} nm")
                 method = "one accepted peak" if s["count"] == 1 else f"median of {s['count']} accepted peak estimates"
                 st.markdown(f"**Method** · Scherrer, {method}")
                 st.subheader(result["category"])
+                if show_methods and wh_available:
+                    st.metric("Coherent-domain size · Williamson–Hall", f"{r['size_nm']:.2f} nm")
+                    st.metric("Microstrain (dimensionless)", f"{r['microstrain']:.6g}")
+                    st.caption(f"{wh['category']} · {r['n_reflections']} corrected reflections")
+                    st.caption(f"The two size estimates differ by {abs(s['median_nm'] - r['size_nm']):.2f} nm on this scan.")
                 if result["instrument"]["mode"]=="unknown":
                     st.warning("Instrument width is unknown. Scherrer values are uncorrected apparent sizes, not experimentally calibrated sizes.")
                 elif not result["instrument"]["calibrated"]:
                     st.warning("This analysis uses an assumed instrument width. A matching reference measurement is needed for a calibrated correction.")
                 if not conditions["size_dominated"]:
                     st.warning("Apparent Scherrer sizes attribute all remaining breadth to finite size. Strain/defects have not been separated and can bias these estimates.")
-                if s["count"]>1 and not same_phase:
+                if s["count"]>1 and not (same_phase or (phase and matched_selection)):
                     st.warning("The Scherrer median pools selected reflections without a confirmed common phase. It is a descriptive summary, not an established single-phase material size.")
                 if example and example["microstrain"] > 0:
                     st.caption(f"The simulated size is {example['known_size_nm']:g} nm, and "
@@ -262,14 +286,17 @@ def render_multi_peak(data,conditions,line_plot):
             variation = f"sample standard deviation {s['std_nm']:.2f} nm"
             st.caption(f"{s['count']} of {len(result['peaks'])} selected candidates accepted · range {s['min_nm']:.2f}–{s['max_nm']:.2f} nm · {variation}")
             st.caption("Across-peak variation is descriptive; it is not a confidence interval or evidence that the domains are isotropic.")
-        if research and wh["status"]=="available" and r is not None and r["size_nm"] is not None:
-            st.metric("Coherent-domain size · Williamson–Hall", f"{r['size_nm']:.2f} nm")
-            st.metric("Microstrain (dimensionless)",f"{r['microstrain']:.6g}")
-            st.caption(f"ε = {r['microstrain']*100:.5g}% · {r['n_reflections']} corrected reflections · regression R² {r['r_squared']:.5f}. Microstrain is not residual stress.")
+        if show_methods and wh_available:
+            st.caption(f"Williamson–Hall · ε = {r['microstrain']*100:.5g}% · regression R² {r['r_squared']:.5f}.")
             for note in r["warnings"]:st.warning(note)
-        elif research:
+        elif show_methods:
             st.write("**Williamson–Hall coherent-domain size withheld · Microstrain undetermined**")
-            st.info(wh["reason"]+" Next: review the matching instrument correction, reflection count, phase identity, profile and angular distribution.")
+            st.info(wh["reason"])
+            if phase and matched_selection and not same_phase:
+                st.caption("Confirm the isotropic Lorentzian size–strain assumptions above if supported by your scan.")
+        if phase:
+            st.caption("**Full-pattern refinement** · New uploads need a matching calibrated instrument profile and a verified refinement recipe. "
+                       "Use the measured BM16 example to see this comparison.")
         if s["count"]<len(result["peaks"]):
             st.warning(f"{len(result['peaks'])-s['count']} selected candidates did not produce a size; their fit/correction reasons are retained below.")
         st.caption(f"Data source: {data['name']} · {saved['elapsed_s']:.3f} s analysis computation")
@@ -282,11 +309,11 @@ def render_multi_peak(data,conditions,line_plot):
                 observed_deg=illustrated_peak["observed_fwhm_deg"],
                 instrument_deg=illustrated_peak["instrument_fwhm_deg"],
                 sample_deg=illustrated_peak["sample_fwhm_deg"], size_nm=illustrated_peak["size_nm"],
-                median=s["count"] > 1, williamson_hall=research and wh["status"] == "available"
-                and r is not None and r["size_nm"] is not None,
+                median=s["count"] > 1, williamson_hall=show_methods and wh_available,
             )
-        with st.expander("Full-pattern refinement (GSAS-II)"):
-            render_gsas_status()
+        if not phase:
+            with st.expander("Full-pattern refinement (GSAS-II)"):
+                render_gsas_status()
     else:
         previous_step.button("Back to conditions", on_click=back_to_conditions)
     st.button("Change data",on_click=change_data)
