@@ -4,7 +4,7 @@
 
 **Before recording / 錄影前**
 
-- 在最新版網頁開啟新的 **Analyze My XRD** 工作階段。先確認 **Data source** 有 **Practice upload · DEMO file.csv**，並確認 **Validation** 有 **Measured · Pt/C XRD and STEM**。錄影時會從網頁下載已知尺寸 **40 nm** 的合成圖譜。也可另存 [DEMO file.csv](DEMO%20file.csv) 作為備援。若瀏覽器在檔名加上 **(1)**，選剛下載的那份即可。
+- 在最新版網頁開啟新的 **Analyze My XRD** 工作階段。先確認 **Data source** 有 **DEMO file.csv · Built-in 40 nm example**，並在 **Validation** 確認 **Measured · Pt/C XRD and STEM**。錄影時直接選內建的 **40 nm** 合成圖譜。
 - 將 **Show research tools** 關閉，回到頁首，關閉個人分頁與通知。每行【中文操作】之後接要朗讀的英文。按提示操作，同時念下方英文；切換畫面後留一拍，讓觀眾讀到數字。
 - 錄影前試跑 **Measured ceria · Compare two Cu instruments**。若示範時載入失敗，切到同一流程的已驗證畫面，念「Here is the saved comparison for these same two published scans.」
 
@@ -20,29 +20,25 @@ Welcome to XRD Size–Strain Detective. I’m on **Analyze My XRD** in the **XRD
 
 **【依序指向】1、2、3，再指 Data source。**
 
-The workflow has three steps, **1 Choose data**, **2 Confirm conditions**, and **3 Analyze**. We’ll start in **Data source** by downloading a practice scan, then upload it. The result estimates a coherent domain, a region of the lattice that diffracts together.
+The workflow has three steps, **1 Choose data**, **2 Confirm conditions**, and **3 Analyze**. We’ll start with a built-in scan under **Data source**. The result estimates the size of a coherent domain, a region of the lattice that diffracts together.
 
-## 00:40–01:30 · Download and upload the demonstration CSV
+## 00:40–01:30 · Load the built-in demonstration scan
 
-**畫面操作**　在 **Data source** 選 **Practice upload · DEMO file.csv**，按 **Download DEMO file.csv**。如果瀏覽器詢問，將檔案儲存到好找的位置。在同一畫面按 **Upload**，選剛下載的 **DEMO file.csv**。等檔名和 **Choose file columns (optional)** 都出現，保留 **degrees**，按 **Analyze**。
+**畫面操作**　在 **Data source** 選 **DEMO file.csv · Built-in 40 nm example**，指向 **Built-in synthetic scan with a 40 nm reference size**，再按 **Analyze**。等 **2 · Confirm conditions** 出現。
 
 **English narration**
 
-**【選擇並下載】Practice upload · DEMO file.csv → Download DEMO file.csv；若詢問就儲存檔案。**
+**【選擇並指向】Data source → DEMO file.csv · Built-in 40 nm example，指 40 nm 參考尺寸。**
 
-In **Data source**, I’ll select **Practice upload · DEMO file.csv** and click **Download DEMO file.csv**. If the browser asks where to save it, I’ll choose a folder I can find.
+In **Data source**, I’ll select **DEMO file.csv · Built-in 40 nm example**. This is a synthetic scan with a known coherent-domain size of **40 nm**. A known size lets us check how the analysis works under the stated assumptions.
 
-**【在同一頁上傳】按 Upload，選剛下載的 DEMO file.csv。**
+**【點擊並等候】Analyze → 2 · Confirm conditions。**
 
-On the same screen, I’ll click **Upload** and choose the downloaded **DEMO file.csv**. This is a synthetic scan with a known coherent-domain size of **40 nm**.
-
-**【等候並點擊】確認檔名與 Choose file columns (optional) 都出現，保留 degrees，按 Analyze。**
-
-I’ll wait until **DEMO file.csv** and **Choose file columns (optional)** both appear. I’ll keep **Angle unit in your file (2θ)** at **degrees**, then click **Analyze** to load the pattern.
+I’ll click **Analyze** to load the built-in scan. When **2 · Confirm conditions** opens, I’ll check the demo settings before fitting the peak.
 
 ## 01:30–02:50 · Confirm the conditions, select one peak, and analyze
 
-**畫面操作**　保留 **Wavelength 1.540600** 和 **Wavelength unit angstrom**，勾選波長確認。選 **Powder θ–2θ scan**、**Gaussian**、**Declared simplified constant width**，確認儀器峰寬 **0.1000°**。勾選已檢視峰形及以尺寸為主要展寬來源；選填欄位留空，保留預設 **K = 0.9**。按 **Continue to analysis**，保留 **Automatic multi-peak** 及 **39.9925°** 的單一峰，勾選峰分離確認後按 **Analyze**。
+**畫面操作**　確認預填的 **1.540600 angstrom**、**Powder θ–2θ scan**、**Gaussian**、**Declared simplified constant width** 和 **0.1000°**。勾選波長、儀器與尺寸主導的三項確認，保留預設 **K = 0.9**。按 **Continue to analysis**。在 **Review and choose peaks** 保留 **39.9925°** 的單一峰，捲到圖下方勾選峰分離，再按 **Analyze**。
 
 **English narration**
 
@@ -50,13 +46,13 @@ I’ll wait until **DEMO file.csv** and **Choose file columns (optional)** both 
 
 In **2 · Confirm conditions**, I’ll keep **Wavelength** at **1.540600** and **Wavelength unit** at **angstrom**. That’s **0.15406 nm**. I’ll check **I verified the wavelength and angular units for this measurement**.
 
-**【選擇】Powder θ–2θ scan、Gaussian。**
+**【核對預填】Powder θ–2θ scan、Gaussian。**
 
-Under **Measurement geometry**, I’ll choose **Powder θ–2θ scan** as the assumption for this synthetic scan. I’ll keep **Pure peak profile** at **Gaussian**.
+Under **Measurement geometry**, the demo uses **Powder θ–2θ scan**. I’ll keep the **Pure peak profile** at **Gaussian**.
 
-**【設定儀器峰寬】用簡化固定值 0.1000°。**
+**【核對預填】Declared simplified constant width 和 0.1000°。**
 
-For **Instrument broadening information**, I’ll choose **Declared simplified constant width** and set **Instrument FWHM at this reflection (2theta degrees)** to **0.1000°**.
+**Instrument broadening information** is set to **Declared simplified constant width**. The demo assumes **0.1000°** for **Instrument FWHM at this reflection (2theta degrees)**.
 
 **【勾兩項並繼續】確認峰形、儀器及尺寸主導；選填留空、K 保留預設。**
 
@@ -66,27 +62,23 @@ I’ll check **I reviewed the peak shape and instrument broadening above** and *
 
 I’ll keep **Automatic multi-peak**. In **Review and choose peaks**, I’ll keep only **39.9925°** under **Candidate peaks to include**. That’s the main peak near **40°**.
 
-**【勾選峰分離並點擊】確認沒有未分離雙峰，按 Analyze。**
+**【捲到圖下方】勾選峰分離確認，再按 Analyze。**
 
-I’ll check **I checked that each selected peak is separate and has no unresolved doublet**, then click **Analyze**.
+Below the graph, I’ll check **I checked that each selected peak is separate and has no unresolved doublet**, then click **Analyze**.
 
-## 02:50–03:40 · Read the uploaded result and follow the equations
+## 02:50–03:40 · Read the size and the corrected peak width
 
-**畫面操作**　在 **Analysis results** 指 **Scherrer** 與 **Scherrer shape factor comparison**，對照 **40.05 nm** 和 **34.58 nm**，再指 **Preliminary estimate**。捲至 **Peak width to size**，依序指觀測、儀器與校正峰寬。展開 **How this result was calculated**，指 Scherrer 和 Bragg 定律。
+**畫面操作**　在 **Analysis results** 指 **Scherrer** 的 **40.05 nm**、另一個 K 的 **34.58 nm**，再指 **Preliminary estimate**。往下捲至圖旁的 **Peak width to size**，指校正峰寬及公式，在同一區塊說明峰寬和峰位給出的資訊。
 
 **English narration**
 
 **【指向】Scherrer 主結果 40.05 nm、另一個 K 的 34.58 nm，以及 Preliminary estimate。**
 
-In **Analysis results**, look under **Scherrer shape factor comparison**. The same fitted peak gives **40.05 nm** at **K = 0.900** and **34.58 nm** at **K = 0.777**. **Preliminary estimate** reflects the assumed instrument width.
+In **Analysis results**, **Scherrer** gives **40.05 nm** at **K = 0.900**. The same peak gives **34.58 nm** at **K = 0.777**. The size is a **Preliminary estimate** because the instrument width is assumed.
 
-**【往下捲並指向】Observed 0.23356°、Instrument 0.10000°、Corrected 0.21107°。**
+**【往下捲並指向】Peak width to size，指 Corrected 峰寬、公式和上方峰位。**
 
-I’ll scroll to **Peak width to size** and point to **Observed**, **Instrument**, and **Corrected**. The Gaussian correction subtracts the squared instrument width from the squared observed width, then takes the square root.
-
-**【展開並指向】Scherrer、Bragg 及擬合峰位 39.9999°。**
-
-I’ll expand **How this result was calculated**. **Peak width — Scherrer size** uses the corrected width in radians. **Peak position — Bragg’s law** relates peak position to lattice spacing. Under **Values for this reflection**, the fitted **2θ** is **39.9999°**.
+Under **Peak width to size**, the Gaussian correction subtracts the squared instrument width from the squared observed width, then takes the square root. Scherrer uses that corrected width in radians to estimate size. The peak’s position near **40°** tells us about the spacing between lattice planes through Bragg’s law.
 
 ## 03:40–05:00 · See size, strain, and instrument broadening separately
 
@@ -142,25 +134,21 @@ I’ll check **I reviewed the published conditions and the matched reference sca
 
 **【指向結果並下捲】27.21、27.81 nm，接著指 0.60 nm。**
 
-On **3 · Compare Cu ceria sizes**, **Recorded refinement** marks the saved fits. The main **Scherrer** estimates at **K = 0.900** are **27.21 nm** for **Le Mans** and **27.81 nm** for **Birmingham**. I’ll scroll to **Absolute size difference 0.60 nm**. This is agreement on one powder. Absolute accuracy needs an independent coherent-domain reference.
+On **3 · Compare Cu ceria sizes**, **Recorded refinement** marks the saved fits. The main **Scherrer** estimates at **K = 0.900** are **27.21 nm** for **Le Mans** and **27.81 nm** for **Birmingham**. I’ll scroll to **Absolute size difference 0.60 nm**.
 
-## 06:25–07:10 · Check what the measured fit supports
+## 06:25–07:10 · Read what the Cu comparison means
 
-**畫面操作**　展開 **Fit and calibration details**。在 **Instrument** 選 **Le Mans**，在 **Reflection** 選 **111**。指圖上的 **S1 · Broadened sample**、**S2 · Annealed reference** 和下方殘差線，再指 **16 usable reflections**、樣品 **Rwp 3.46%** 以及微應變未解析的說明。
+**畫面操作**　留在 **3 · Compare Cu ceria sizes**。指向上一段已捲到的 **Absolute size difference 0.60 nm**，口頭回顧 **27.21 nm** 和 **27.81 nm**。指 **Microstrain not resolved**、**Preliminary estimates** 和下方參考掃描的說明。
 
 **English narration**
 
-**【展開與選擇】Fit and calibration details，選 Le Mans 和 111。**
+**【停在同一結果頁】指 0.60 nm，口頭回顧 27.21 nm 和 27.81 nm。**
 
-I’ll expand **Fit and calibration details**. Under **Instrument**, I’ll select **Le Mans**. Under **Reflection**, I’ll choose **111**.
+**Le Mans** and **Birmingham** measured the same powder. Their estimates, **27.21 nm** and **27.81 nm**, differ by **0.60 nm**. That shows how closely the instruments agree here.
 
-**【指向】左右兩圖，再指下方殘差。**
+**【指向下方說明】自己的尖峰參考掃描、微應變未解析、初步估計。**
 
-Here is **S1 · Broadened sample**, and here is **S2 · Annealed reference**. The **Observed − fit (counts)** traces below show the residuals. A small width error matters more when the sample peak is nearly as narrow as its reference.
-
-**【回捲並指向】16 個反射、Rwp 3.46%、微應變說明。**
-
-I’ll scroll back to **16 usable reflections** and **Sample Rwp 3.46%** for Le Mans. That describes profile agreement. The discussion below says the strain trend was unresolved. This limits how confidently we interpret the apparent size.
+Each instrument used its own sharp reference scan to estimate its contribution to peak width. **Microstrain not resolved** is one reason the app says **Preliminary estimates**. Both estimates could still share a bias. To check their accuracy, we would need an independent coherent-domain size for this powder.
 
 ## 07:10–08:25 · Compare published XRD and STEM numbers
 

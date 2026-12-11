@@ -61,7 +61,7 @@ def peak_table(result):
 def _pattern_plot(data,candidates,chosen,baseline):
     pattern=data["pattern"];x,y=pattern.two_theta_deg,pattern.intensity
     fig,ax=plt.subplots(figsize=(9,3.1))
-    ax.plot(x,y,lw=.8,label="Uploaded intensity")
+    ax.plot(x,y,lw=.8,label="Pattern intensity")
     ax.plot(x,baseline,lw=.8,alpha=.8,label="Detection background")
     if len(candidates):
         positions=np.array([np.argmin(abs(x-c)) for c in candidates])
@@ -142,7 +142,7 @@ def render_multi_peak(data,conditions,line_plot):
         with st.expander("Inspect the pattern and selected reflections"):
             _pattern_plot(data, centers, chosen, data["baseline"])
     else:
-        st.caption(f"{len(x):,} uploaded points · {x[0]:.4f}–{x[-1]:.4f}° · median sampling {np.median(np.diff(x)):.6g}°")
+        st.caption(f"{len(x):,} data points · {x[0]:.4f}–{x[-1]:.4f}° · median sampling {np.median(np.diff(x)):.6g}°")
         with st.expander("Advanced: peak detection, selection and fit windows"):
             prominence=st.slider("Peak prominence (% of corrected intensity range)",.5,50.,10.,step=.5)/100
             separation=st.number_input("Minimum peak separation (2theta degrees)",min_value=.001,max_value=30.,value=.2,step=.05,format="%.3f")

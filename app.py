@@ -1,4 +1,4 @@
-"""USC MASC 534 XRD line-broadening analyzer with a practice scan download."""
+"""USC MASC 534 XRD line-broadening analyzer with a built-in 40 nm demo scan."""
 from pathlib import Path
 import numpy as np
 import pandas as pd

@@ -31,7 +31,7 @@ from . import ceria_x3b1 as x3b1_ui
 
 LOG = logging.getLogger(__name__)
 UPLOAD_SOURCE = "Upload your own pattern"
-DEMO_UPLOAD_SOURCE = "Practice upload · DEMO file.csv"
+DEMO_SOURCE = "DEMO file.csv · Built-in 40 nm example"
 CERIA_TRIAL = "Measured ceria · ESRF BM16 · Physics + GSAS-II"
 SINGLE_PEAK_TRIAL = "Synthetic Gaussian single peak · 40 nm"
 COHERENT_DOMAIN_NOTE = ("A coherent domain is a region of the lattice that diffracts together. "
@@ -129,7 +129,11 @@ def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=Fals
             "source_label": source_label}
         if matched_ceria:
             st.session_state["workflow_data"]["ceria_content"] = content
-        st.session_state["workflow_conditions"] = _defaults(example)
+        conditions = _defaults(example)
+        if source_label == DEMO_SOURCE:
+            conditions.update(geometry="Powder θ–2θ scan",
+                              instrument_mode="Declared simplified constant width")
+        st.session_state["workflow_conditions"] = conditions
         st.session_state.pop("workflow_peak", None)
         st.session_state.pop("analysis_mode", None)
         _stage(2)
@@ -200,7 +204,7 @@ def _sample_downloads(root):
                                                metadata_path.name, "application/json", key=f"sample_json_{stem}")
 
 
-def _render_file_upload(source):
+def _render_file_upload():
     st.caption("One scan can give peak widths and, when the conditions support it, a coherent-domain size estimate.")
     file = st.file_uploader("XRD file · diffraction angle (2θ) and intensity", type=["csv", "txt", "xy", "dat"])
     angle_unit = st.selectbox("Angle unit in your file (2θ)", ["degrees", "radians"],
@@ -219,7 +223,7 @@ def _render_file_upload(source):
         elif Path(file.name).suffix.lower() not in {".csv", ".txt", ".xy", ".dat"}:
             st.session_state["workflow_problem"] = ("file", "Use a CSV, TXT, XY or DAT export.")
         else:
-            _load(file.getvalue(), file.name, angle_unit, columns, source_label=source)
+            _load(file.getvalue(), file.name, angle_unit, columns)
     if st.session_state.get("workflow_problem"):
         show_problem(*st.session_state["workflow_problem"])
 
@@ -227,7 +231,7 @@ def _render_file_upload(source):
 def _load_step(root):
     st.subheader("1 · Choose an XRD pattern")
     st.caption("Upload your own file or choose an example from Data source.")
-    sources = (UPLOAD_SOURCE, DEMO_UPLOAD_SOURCE, CERIA_TRIAL, ceria_cu_ui.TRIAL_LABEL, *TRIAL_FILES)
+    sources = (UPLOAD_SOURCE, DEMO_SOURCE, CERIA_TRIAL, ceria_cu_ui.TRIAL_LABEL, *TRIAL_FILES)
     if st.session_state.get("show_research_tools", False):
         sources += (x3b1_ui.EXAMPLE_LABEL,)
     loaded_source = (st.session_state.get("workflow_data") or {}).get("source_label")
@@ -239,18 +243,23 @@ def _load_step(root):
     )
     if source == x3b1_ui.EXAMPLE_LABEL:
         x3b1_ui.render_entry(_load_x3b1_pair)
-    elif source in (UPLOAD_SOURCE, DEMO_UPLOAD_SOURCE):
-        if source == DEMO_UPLOAD_SOURCE:
-            demo_path = root / "examples" / f"{TRIAL_FILES[SINGLE_PEAK_TRIAL]}.csv"
-            try:
-                demo = demo_path.read_bytes()
-            except OSError:
-                LOG.exception("Could not read the upload practice sample")
-                st.warning("The demo download is unavailable. You can still upload an XRD file below.")
-            else:
-                st.download_button("Download DEMO file.csv", demo, "DEMO file.csv", "text/csv",
-                                   on_click="ignore", help="A synthetic 40 nm scan for practicing uploads.")
-        _render_file_upload(source)
+    elif source == UPLOAD_SOURCE:
+        _render_file_upload()
+    elif source == DEMO_SOURCE:
+        demo_path = root / "examples" / f"{TRIAL_FILES[SINGLE_PEAK_TRIAL]}.csv"
+        try:
+            demo = demo_path.read_bytes()
+        except OSError:
+            LOG.exception("Could not read the built-in demo scan")
+            st.warning("The demo scan is unavailable. Choose another data source.")
+            return
+        st.caption("Built-in synthetic scan with a 40 nm reference size.")
+        if st.button("Analyze", type="primary"):
+            _load(demo, "DEMO file.csv", "degrees", None, source_label=source)
+        if problem := st.session_state.get("workflow_problem"):
+            show_problem(*problem)
+        st.download_button("Download DEMO file.csv", demo, "DEMO file.csv", "text/csv",
+                           on_click="ignore", help="Optional copy of the built-in scan.")
     else:
         if st.button("Analyze", type="primary"):
             _load_trial(root, source)

@@ -318,7 +318,7 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
                  "Synthetic Lorentzian six peaks · 80 nm"]
     assert a.selectbox(key="workflow_source").options == [
         "Upload your own pattern",
-        "Practice upload · DEMO file.csv",
+        "DEMO file.csv · Built-in 40 nm example",
         "Measured ceria · ESRF BM16 · Physics + GSAS-II",
         "Measured ceria · Compare two Cu instruments", *synthetic]
     guide_label = "Download illustrated guide (EN / 繁體中文)"
@@ -335,7 +335,7 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
     assert [item.proto.label for item in a.get("link_button")] == ["Download original measured ceria (.xy)"]
 
 
-def test_practice_download_uses_regular_upload_workflow(monkeypatch):
+def test_built_in_demo_reaches_results_without_upload(monkeypatch):
     sample = (ROOT / "examples/synthetic_40nm_gaussian.csv").read_bytes()
     downloads = []
     real_download = st.download_button
@@ -347,24 +347,37 @@ def test_practice_download_uses_regular_upload_workflow(monkeypatch):
 
     monkeypatch.setattr(st, "download_button", capture_download)
     a = app()
-    source = "Practice upload · DEMO file.csv"
+    source = "DEMO file.csv · Built-in 40 nm example"
     a.selectbox(key="workflow_source").select(source).run()
     assert downloads == [(sample, ("DEMO file.csv", "text/csv"), "ignore")]
     assert not a.exception and "workflow_data" not in a.session_state
-    assert a.tabs[0].get("file_uploader") and a.tabs[0].get("download_button")
+    assert not a.tabs[0].get("file_uploader")
 
-    upload = BytesIO(sample)
-    upload.name = "DEMO file.csv"
-    monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
-    a.run()
     button(a, "Analyze").click().run()
     assert not a.exception and a.session_state["workflow_stage"] == 2
     loaded = a.session_state["workflow_data"]
     assert loaded["name"] == "DEMO file.csv"
     assert loaded["source_label"] == source
     assert loaded["example"] is None and not loaded["teaching"]
+    conditions = a.session_state["workflow_conditions"]
+    assert conditions["geometry"] == "Powder θ–2θ scan"
+    assert conditions["instrument_mode"] == "Declared simplified constant width"
+    assert conditions["instrument"] == pytest.approx(0.1)
+    assert not a.checkbox(key="upload_wavelength_verified").value
+    assert not a.checkbox(key="instrument_reviewed").value
     button(a, "Back to data").click().run()
     assert a.selectbox(key="workflow_source").value == source
+    button(a, "Analyze").click().run()
+    a.checkbox(key="upload_wavelength_verified").check()
+    a.checkbox(key="instrument_reviewed").check()
+    checkbox(a, "Assume size is the main cause").check()
+    button(a, "Continue to analysis").click().run()
+    assert not a.exception and a.session_state["workflow_stage"] == 3
+    assert a.multiselect[0].value[0] == pytest.approx(39.9925, abs=0.0001)
+    checkbox(a, "I checked that each selected peak").check()
+    button(a, "Analyze").click().run()
+    assert not a.exception and not a.error
+    assert_method_results(a, {"Scherrer": "40.05 nm"})
 
 
 def test_open_width_only_trial_returns_to_data_selection():
