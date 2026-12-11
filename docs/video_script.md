@@ -1,29 +1,19 @@
 # 10-minute walkthrough plan
 
-Use the [speaking script and screen cues](../output/XRD_Size_Strain_Detective_Demo_Script.md).
-Rehearse on the updated app with `massonbr.xy` available for the phase-screening
-demonstration and the two-instrument Cu ceria example ready for comparison.
-Validation shows the saved LPA-NN benchmark with the standard installation.
-With the optional local checkpoint and test archive, also run one live example.
+Use the [full English narration and Traditional Chinese screen cues](../output/XRD_Size_Strain_Detective_Demo_Script.md). Rehearse on the version showing **Scherrer shape factor comparison** and **Measured · Pt/C XRD and STEM**.
 
-| Time | Demonstration and narration |
-| --- | --- |
-| 0:00–0:45 | Show Analyze My XRD. Ask what a broad peak can tell us about coherent-domain size. A coherent domain is a region over which diffraction stays phase coherent. An imaged particle or orientation-defined grain can contain several such domains. |
-| 0:45–1:55 | Run the 40 nm example. Explain the Gaussian width correction, Scherrer’s equation and how Bragg’s law relates peak position to lattice spacing. |
-| 1:55–3:10 | Upload the measured ceria scan and use the standard workflow. Verify its conditions and point out the four matching phase-reference peaks. Show the width-only outcome with peak isolation unconfirmed. |
-| 3:10–4:20 | Use the simulator to change coherent-domain size, microstrain and instrument width. Track the observed width and explain why the three contributions matter. |
-| 4:20–6:10 | Choose **Measured ceria · Compare two Cu instruments**. Explain how the Cu doublet is stronger at Le Mans and largely suppressed at Birmingham. Review the conditions and select **Confirm and compare**. Show the recorded apparent Scherrer sizes of 27.21 nm at Le Mans and 27.81 nm at Birmingham, a difference of 0.60 nm. |
-| 6:10–6:35 | Explain the role of each instrument’s reference and why size becomes difficult to resolve when the sample contributes little extra broadening. Strain is unresolved in both sets of fitted widths. |
-| 6:35–7:45 | Run the six-peak Lorentzian simulation. Explain the 56.48 nm Scherrer result and the 80.00 nm Williamson–Hall result with approximately 0.04% simulated microstrain. |
-| 7:45–9:10 | Show the live LPA-NN example if the assets are available. Explain MAE 1.284 nm and RMSE 1.977 nm on the separate test set of 7,997 monoclinic ZrO₂ simulations. |
-| 9:10–10:00 | Summarize what a user can report from a measured scan and describe the experimental reference data necessary to validate ML accuracy. |
+| Recording time | Click or point | What to explain |
+| --- | --- | --- |
+| 00:00–00:50 | **Analyze My XRD** → **1 · Choose an XRD pattern** | A diffraction peak’s position and its width provide different information. Identify the goal, an apparent coherent-domain length from an XRD scan. |
+| 00:50–02:05 | **Synthetic Gaussian single peak · 40 nm** → **Analyze** → **Confirm and analyze sample** | Point to **40.05 nm** at K = 0.900 and **34.58 nm** at K = 0.777. Both values use the same peak and the same assumed instrument width. |
+| 02:05–03:10 | **Peak width to size** → **How this result was calculated** | Show the Gaussian correction with **0.10°** instrument FWHM, the Scherrer equation, and Bragg’s law using half the plotted angle. |
+| 03:10–04:15 | **Guide and research tools** → **Show research tools** → **ML Demo** → **Physics simulator and synthetic parameter exploration** | Hold the angle and wavelength fixed. Change size **20 → 100 nm**, strain **0.0001 → 0.0030**, and instrument width **0.03 → 0.30°** one at a time. |
+| 04:15–06:00 | **Analyze My XRD** → **Change data** → **Measured ceria · Compare two Cu instruments** → **Analyze** → **Confirm and compare** | Review the two matched instrument references. Show **27.21 nm**, **27.81 nm**, and **0.60 nm** difference at K = 0.900, using **16 fitted reflections per instrument**. |
+| 06:00–06:55 | **Fit and calibration details** → **Instrument** and **Reflection** | Point to the sample and annealed reference fits for reflection **111**. Discuss the residual and unresolved microstrain. The size difference compares two measurements of the same powder. |
+| 06:55–08:20 | **Validation** → **Measured · Pt/C XRD and STEM** | Seven published pairs. At **0.22 m/s**, XRD shows **4.2 nm** and STEM shows **5.5 nm**. Mean STEM–XRD difference **0.64 nm**. Distinguish particles from coherent domains and identify the missing file-to-specimen mapping. |
+| 08:20–09:25 | **Validation** → **Simulated · SVQART zirconia** → **Plots, training and error details** | **7,997** held-out simulations, **MAE 1.284 nm**, **RMSE 1.977 nm**. Experimental accuracy requires compatible measured scans with independent coherent-domain size references. |
+| 09:25–10:00 | **Analyze My XRD** → **Change data** → **Upload your own pattern** | Close on the upload entry. Summarize the three things to report with a number, its method, instrument treatment, and main limitation. |
 
-Sources for recording include the [BM16 phase-screening scan](ceria_bm16_refinement.md),
-[Cu ceria comparison](ceria_cu_comparison.md),
-[SVQART benchmark](../validation/results/lpa_nn_size_benchmark.json),
-[prediction plot](../validation/results/lpa_nn_size_benchmark.png),
-[analytical checks](../validation/results/analytical.json),
-and [sensitivity results](../validation/results/sensitivity.json).
+Recording sources include the [Cu ceria fit](ceria_cu_comparison.md), [Pt/C paper and Figure 3](https://doi.org/10.1002/smll.202511035), [Pt/C Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12910419.1/SMLL-22-e11035-s001.docx), and [saved SVQART benchmark](../validation/results/lpa_nn_size_benchmark.json).
 
-**Recording pending.** After recording and uploading, verify the reviewer can
-open the video and add its link to the README.
+The walkthrough script and screen cues are ready for rehearsal. After recording and uploading, verify reviewer access and add the video link to the README.

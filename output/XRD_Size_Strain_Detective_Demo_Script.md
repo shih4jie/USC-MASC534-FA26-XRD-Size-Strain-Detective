@@ -4,96 +4,89 @@
 
 **Before recording / 錄影前**
 
-- Start on the updated app in **Analyze My XRD**, with **Show research tools** off. Before recording from the [public app](https://xrd-size-strain-detective.streamlit.app/), verify the phase suggestion in the standard upload workflow and the **Measured ceria · Compare two Cu instruments** example. 關閉個人分頁及通知，只錄專案畫面。
-- Check that **Download illustrated guide (EN / 繁體中文)** downloads the guide. 預先下載 [`massonbr.xy`](https://mysite.du.edu/~balzar/massonbr.xy) 作為晶相辨識示範，並試跑兩台 Cu 儀器比較和六峰合成範例。試跑時保留 **3 · Compare Cu ceria sizes** 的結果畫面作為錄影備援。
-- Read the English paragraphs aloud. Use the Chinese cues silently to operate the app. The timestamps allow short pauses for clicks, chart changes, and loading. 各段切換時停一拍，讓觀眾看清楚按鈕與數值。
+- 在最新版網頁打開 **Analyze My XRD**。確認 **Synthetic Gaussian single peak · 40 nm** 的結果同時顯示 **34.58 nm** 和 **40.05 nm**，並確認 **Validation** 有 **Measured · Pt/C XRD and STEM**。
+- 將 **Show research tools** 關閉，回到頁首，關閉個人分頁與通知。只朗讀英文段落，中文留作點擊和指示用。每次更換畫面後留一拍，讓觀眾讀到數字。
+- 錄影前試跑 **Measured ceria · Compare two Cu instruments**。若示範時載入失敗，切到同一流程的已驗證畫面，念「Here is the saved comparison for these same two published scans.」
 
-## 0:00–0:45 · Open the app and show the guide
+## 00:00–00:50 · What can a broad XRD peak tell us?
 
-**畫面操作**　停在首頁，指向 **Analyze My XRD** 及 **Download illustrated guide (EN / 繁體中文)**。點擊下載按鈕，讓瀏覽器顯示下載提示，隨即回到分析畫面。
-
-**English narration**
-
-Welcome to XRD Size–Strain Detective, a browser application for interpreting powder X-ray diffraction developed for USC MASC 534. When a diffraction peak looks broad, what can its width tell us about the material? The app guides us through choosing data, confirming measurement conditions, and analyzing peaks. The illustrated guide gives English and Traditional Chinese instructions with screenshots. I’ll start with a simulation where we know the size, then compare measured scans of ceria from two copper-source instruments.
-
-## 0:45–1:55 · Run the 40 nm teaching example
-
-**畫面操作**　點 **Try 40 nm example** → **Confirm and analyze sample**。停在 **40.05 nm**、**Scherrer** 和 **Preliminary estimate**。移到 XRD 圖下方的 **Peak width to size**，依序指向高斯校正式、觀測峰寬與校正峰寬，再指向 Scherrer 公式及尺寸。只念約 40 nm，讓觀眾自行看畫面上的小數。最後展開 **How this result was calculated**，指一下 Bragg 定律。
+**畫面操作**　從 **XRD Crystallite Size Analyzer** 首頁開始。指 **Analyze My XRD** 和 **1 · Choose an XRD pattern**。依序指向上方 **1 Choose data → 2 Confirm conditions → 3 Analyze**，再指 **Data source**，先別點。
 
 **English narration**
 
-This simulated Gaussian peak represents a forty-nanometer coherent domain. Below the chart, **Peak width to size** shows two steps. First, the app subtracts the squared instrument width from the squared observed width and takes the square root. That gives the corrected sample width. Second, it converts that width to radians on the two-theta axis and uses it in the Scherrer equation. With the other inputs fixed, a narrower sample peak gives a larger coherent-domain size. Here we get about forty nanometers. The estimate is preliminary because the instrument width is assumed. A grain can contain several coherent domains. In the details, Bragg’s law relates the peak position to the spacing between lattice planes.
+Welcome to XRD Size–Strain Detective, developed for USC MASC 534. Imagine you collect a powder diffraction scan and see a broad peak. How much of the width comes from the material, and how much comes from the instrument? That distinction matters before we put a size in a report. Here we estimate a coherent-domain size. A domain is a region of the lattice that diffracts coherently, and one particle can contain several domains. I’ll start with a simulated peak, compare two measurements of the same powder, and then show what our validation actually measures.
 
-## 1:55–3:10 · Upload a pattern and check the suggested phase
+## 00:50–02:05 · Analyze the 40 nm teaching example
 
-**畫面操作**　點 **Change data** → **Upload your own pattern**，以 **degrees** 上傳原始 `massonbr.xy`。點 **Load uploaded data** → **Use standard Physics workflow**。輸入 **0.39982 angstrom**，選 **Powder capillary scan (analyzer detector)**，確認波長和角度單位。指向 **Possible phase · Cubic CeO₂** 及 **4 of 4 reference peaks**。在儀器展寬保留 **Unknown**，勾選已檢視峰形與儀器條件。依照原論文勾選 **I verified this phase independently**，點 **Continue to analysis**，指向預選的四個峰。保留隔離峰確認為空，再點 **Analyze** 示範只有峰寬。
-
-**English narration**
-
-I’ll upload the measured ceria scan through the standard workflow. First I confirm the angle unit, the measured wavelength and the capillary geometry from the scan record. The app then compares the observed peak positions with a small reference library. All four reference peaks for cubic ceria match. The sample record confirms that assignment, so I can review those four peaks together. A peak-position match alone does not establish phase purity or give us an instrument correction. Here I’ll leave the instrument width unknown and peak isolation unconfirmed. The app reports the widths it can fit and explains that I need to verify peak isolation before using them for a size estimate.
-
-## 3:10–4:20 · Explore why peaks broaden
-
-**畫面操作**　開啟 **Show research tools** → **ML Demo** → **Physics simulator and synthetic parameter exploration**。在 **Size dominated** 下依序調整 **Coherent domain size (nm)** 20 → 100、**Microstrain (dimensionless)** 0.0001 → 0.0030、**Instrument FWHM (2theta degrees)** 0.03 → 0.30。每次只動一項，指向 **FWHM on 2theta (degrees)** 表格的 **Observed** 列。
+**畫面操作**　在 **Data source** 選 **Synthetic Gaussian single peak · 40 nm** → **Analyze**。在 **2 · Confirm conditions** 指 **0.15406 nm**、**0.1°** 和 **zero microstrain**，再點 **Confirm and analyze sample**。停在 **3 · Result** 的 **Scherrer** 卡片。先指主結果 **40.05 nm**，再指 **Scherrer shape factor comparison** 裡的 **K = 0.777 · 34.58 nm** 和 **K = 0.900 · 40.05 nm**。最後指 **Preliminary estimate**。
 
 **English narration**
 
-Here is a simulator for one reflection. I’ll hold the angle and wavelength fixed. Before moving the first slider, predict what happens when the coherent domains get larger. The size contribution gets smaller. Now I increase microstrain, which represents variation in lattice spacing, and the modeled peak broadens. I’ll also increase the instrument width. The observed width increases again. The contribution table lets us track each effect even as the plot rescales. For these idealized profiles, independent Gaussian contributions combine in quadrature and Lorentzian widths add directly. Several effects can produce broad peaks, so a one-peak size estimate depends on a defensible instrument correction and a size-dominance assumption. When the instrument accounts for most of the width, small calibration errors can greatly affect the inferred size.
+This teaching scan was generated with a domain size of forty nanometers, a Gaussian instrument width of 0.10 degrees, and zero microstrain. With the declared settings, the fitted Scherrer result is 40.05 nanometers. The app also displays 34.58 nanometers at a shape factor of 0.777. Both estimates come from the same fitted peak and the same assumed instrument width. Only the multiplier K changes. The generator and the main calculation use 0.900, which explains why the main result is close to forty here. The lower coefficient was fitted to XRD reference sizes from supported platinum, palladium, and iridium particles. It is useful to see how strongly that choice moves the reported number. The app labels the size a preliminary estimate because the instrument width is assumed.
 
-## 4:20–6:10 · Compare measured ceria from two copper-source instruments
+## 02:05–03:10 · Follow the peak width through the equations
 
-**畫面操作**　回 **Analyze My XRD** → **Change data**。在 **Data source** 選 **Measured ceria · Compare two Cu instruments**。檢視兩套量測條件，勾選 **I reviewed the published conditions and the matched reference scans**，按 **Confirm and compare**。停在 **3 · Compare Cu ceria sizes**，指向 **Apparent Scherrer coherent-domain size**、兩組尺寸 **27.21 nm** 和 **27.81 nm**，最後指向 **0.60 nm** 的差距與 **Recorded refinement** 標示。
-
-**English narration**
-
-For this comparison, I’ll load two copper-source measurements of the same round-robin ceria material. Le Mans recorded both copper K-alpha lines. The second line was about half as intense as the first. At Birmingham, an incident-beam monochromator reduced the second line to about two percent of the first. A strong second line can widen a peak or add a shoulder. If we attributed all that width to the sample, the size estimate could change. Here each scan uses an annealed reference measured on its own instrument.
-
-Here are the apparent coherent-domain sizes. Le Mans gives 27.21 nanometers and Birmingham gives 27.81. We fit sixteen sample and reference peak pairs on each instrument. We remove the reference broadening before converting the corrected width to size with the Scherrer equation. **Recorded refinement** means these fits were calculated before opening this page. The estimates differ by 0.60 nanometers. The difference describes agreement between instruments on this material. To establish accuracy, we would need an independent size reference.
-
-## 6:10–6:35 · Explain the resolution limit
-
-**畫面操作**　展開 **Fit and calibration details**，指出各自對應的校正參考，再指回尺寸差距。
+**畫面操作**　在同一頁往下捲到 **Peak width to size**。指 **0.10°** 的儀器峰寬、校正後峰寬，再指回 **40.05 nm**。展開 **How this result was calculated**，先指 Scherrer 公式，再指 Bragg 定律和 **2θ** 軸。
 
 **English narration**
 
-Near the resolution limit, a small error in the instrument width can cause a large change in the size. We checked how the corrected widths changed with angle. This fit could not resolve strain on either instrument.
+The plot is on the two-theta axis. For the assumed Gaussian profile, we square the observed width, subtract the squared instrument width, and take the square root. That gives the corrected width. The Scherrer equation uses that width in radians and divides by it. With the wavelength and shape factor fixed, a smaller corrected width means a larger coherent domain. Bragg’s law answers a different question. It uses the peak position to relate the wavelength to the spacing between lattice planes. In both equations, theta is half the angle shown on the plot. This is why the app asks you to check angle and wavelength units. A calibrated instrument profile and a well-resolved peak help make the estimate interpretable.
 
-## 6:35–7:45 · Compare size and strain on one scan
+## 03:10–04:15 · See size, strain, and instrument broadening separately
 
-**畫面操作**　回 **Analyze My XRD** → **Change data** → **Synthetic Lorentzian six peaks · 80 nm**。確認範例條件後按 **Continue to analysis** → **Analyze**。指向 **Scherrer · 56.48 nm**、**Williamson–Hall · 80.00 nm** 和 **Microstrain**，再用 **How this result was calculated** 中的 Williamson–Hall 圖解或公式說明。
-
-**English narration**
-
-Now I’ll use the same simulated scan for both methods. It has six reflections, an assigned coherent-domain size of eighty nanometers, and simulated microstrain. Scherrer attributes the corrected widths to size and gives a median of 56.48 nanometers. The Williamson–Hall model compares how the corrected widths vary with angle. Here the intercept gives a size of about eighty nanometers, and the slope estimates microstrain of about 0.04 percent. That explains why the size-only estimate is lower in this example. For a measured scan, this simple Williamson–Hall model needs isolated reflections from one phase, compatible Lorentzian widths, and a matching instrument correction. An unresolved peak or an uncertain instrument width limits what we can learn from the fit.
-
-## 7:45–9:10 · Read the held-out LPA-NN validation results
-
-**畫面操作**　開啟 **Show research tools**。若 **ML Demo** 的 **Predict size for this example** 可點，先用第 1 筆模擬氧化鋯展示 **91.754 nm** 預測和 **91.378 nm** 參考值，念下方選用句。接著點 **Validation** → **Simulated · SVQART zirconia**，指向 **7,997 held-out patterns**、**MAE 1.284 nm**、**RMSE 1.977 nm** 與 **Simulation results only**。展開 **Plots, training and error details**，指向預測和參考尺寸圖。若按鈕停用，直接從 **Validation** 開始。
+**畫面操作**　在頁底展開 **Guide and research tools**，開啟 **Show research tools**。回到頁首，點 **ML Demo** → **Physics simulator and synthetic parameter exploration**。選 **Size dominated**，保持 **Gaussian**、反射位置 **40°** 及波長 **0.15406 nm**。依序將 **Coherent domain size (nm)** 從 **20** 改為 **100**、**Microstrain (dimensionless)** 從 **0.0001** 改為 **0.0030**、**Instrument FWHM (2theta degrees)** 從 **0.03** 改為 **0.30**。每次只調一項，指表格 **Observed**。
 
 **English narration**
 
-**Optional live example**
+This simulator holds the angle and wavelength fixed. Watch the observed width as I increase the domain size from twenty to one hundred nanometers. The peak narrows. I’ll leave the size alone and increase microstrain, which represents variation in the lattice spacing. The peak broadens. It widens again when I increase the instrument contribution. One measured width can therefore have several explanations. The angular dependence can help separate size from strain when several well-resolved peaks are available. It needs a matching instrument correction and a model suited to the peak shapes. A single-peak Scherrer estimate works best when the sample broadening comes mainly from finite size.
 
-> Here I’ll run LPA-NN on one held-out simulated zirconia pattern. It estimates 91.754 nanometers. The size set in the simulation was 91.378 nanometers.
+## 04:15–06:00 · Compare measured ceria on two Cu instruments
 
-Validation shows how the model performed across all 7,997 published test patterns. We selected the checkpoint using a separate subset of the training data. Each point in this plot compares a predicted size with the simulator’s assigned size. The mean absolute error was 1.284 nanometers, the average distance from the reference. The root mean square error was 1.977 nanometers. It gives larger errors more weight. The test covers simulated monoclinic zirconia from about five to one hundred nanometers. These statistics describe the simulated test set. Measured scans require their own validation.
-
-## 9:10–10:00 · Close with the scope and next validation step
-
-**畫面操作**　先停在 **Simulation results only**，再回首頁或展示 README 的驗證結果與操作說明。最後停在 **Analyze My XRD** 與圖解手冊下載按鈕。
+**畫面操作**　點 **Analyze My XRD**。必要時在上一個結果往下找到 **Change data**。回到 **Data source**，選 **Measured ceria · Compare two Cu instruments** → **Analyze**。在 **2 · Confirm conditions** 指平板 Bragg–Brentano 幾何及 **1.5406 Å / 1.5444 Å**，再指 **0.48** 和 **0.016**。勾選 **I reviewed the published conditions and the matched reference scans** → **Confirm and compare**。在 **3 · Compare Cu ceria sizes** 停在 **Recorded refinement**、**27.21 nm**、**27.81 nm**，捲至 **Absolute size difference 0.60 nm**。
 
 **English narration**
 
-We used a simulated peak to check the size calculation, measured ceria to compare two instruments, and the six-peak example to see how microstrain changes a size estimate. The held-out zirconia results quantify the neural network’s performance on simulations. To establish accuracy on measured zirconia, we still need compatible scans with documented wavelength, geometry and instrument response, plus independent coherent-domain size references. For your own data, start in Analyze My XRD. Confirm how the scan was collected, review the fitted peaks, and report the size together with its method and limitations. Thank you.
+Let’s move to a measured sample. Le Mans and Birmingham both scanned the same broadened ceria powder. Both used copper radiation and each measured its own annealed ceria reference. At Le Mans the second copper K-alpha line was almost half as intense as the first. At Birmingham it was about two percent. A strong second line can make a reflection appear wider or produce a shoulder. The fits account for that difference before comparing sample and reference widths.
 
-## Ceria fallback / Ceria 備援
+The main Scherrer results use a shape factor of 0.900. Le Mans gives 27.21 nanometers and Birmingham gives 27.81 nanometers. Each uses sixteen fitted reflections. The app displays the saved fits for these published scans, as indicated by Recorded refinement. The two reported sizes differ by 0.60 nanometers. This is a check of agreement between instruments on one powder. Establishing absolute size accuracy would require an independent reference for the same coherent-domain quantity.
 
-第 1:55 段用事先下載的原始 `massonbr.xy` 作為一般上傳與晶相辨識範例。第 4:20 段使用獨立的 Cu 儀器比較範例。若無法即時開啟比較頁，改播放錄影前從同一範例擷取的結果畫面，並說明畫面來源。
+## 06:00–06:55 · Check what the measured fit supports
 
-> I’ll show a saved view of the comparison for these two published copper-source scans.
+**畫面操作**　展開 **Fit and calibration details**。在 **Instrument** 選 **Le Mans**，在 **Reflection** 選 **111**。指圖上的 **S1 · Broadened sample**、**S2 · Annealed reference** 和下方殘差線，再指 **16 usable reflections**、樣品 **Rwp 3.46%** 以及微應變未解析的說明。
+
+**English narration**
+
+These plots show one matched reflection. The broadened sample is on the left and the annealed reference is on the right. The traces below show what remains after subtracting the fits from the observations. They help us judge whether the model reproduces the data. They also show why the reference matters. When a sample peak is nearly as narrow as its reference, a small width error can cause a large change in the inferred size. These fitted widths did not resolve microstrain on either instrument. That leaves strain as a limit on how confidently we interpret the apparent size.
+
+## 06:55–08:20 · Compare published XRD and STEM numbers
+
+**畫面操作**　在頁首點 **Validation**。於 **Validation dataset** 選 **Measured · Pt/C XRD and STEM**。指向 **Seven measured Pt/C samples** 和 **0.14 W**。指表格 **0.22 m/s** 那列的 **XRD domain 4.2 nm** 和 **STEM particle 5.5 nm**，接著指表下 **0.64 nm on average** 和 **Published comparison** 的配對限制。
+
+**English narration**
+
+This section compares two kinds of size measurement. The authors reported both XRD and microscopy for seven platinum-on-carbon samples. Look at the row for a laser speed of 0.22 meters per second. XRD gives a coherent-domain length of 4.2 nanometers, and STEM gives a Sauter mean particle diameter of 5.5 nanometers. Across the seven published pairs, the STEM value is larger every time, by 0.64 nanometers on average. Particles can contain multiple coherent domains, so the two techniques can report different sizes for the same sample.
+
+The publication pairs the measurements, but the public archive lacks a specimen-to-file mapping for the microscopy samples. A file-level comparison would need that mapping. An accuracy test for Scherrer would also need a reference that measures coherent domains. These seven rows show how the published methods compare.
+
+## 08:20–09:25 · Read the saved LPA-NN benchmark
+
+**畫面操作**　保持 **Validation**，將 **Validation dataset** 改為 **Simulated · SVQART zirconia**。停在 **LPA-NN Size · Official SVQART V1 test set**，依序指 **7,997 held-out patterns**、**MAE 1.284 nm**、**RMSE 1.977 nm** 和 **Simulation results only**。展開 **Plots, training and error details**，指預測值和模擬參考值的對照圖。
+
+**English narration**
+
+This is the saved validation for the retrained LPA-NN Size model. It used 7,997 held-out simulated patterns of monoclinic zirconia. The simulator assigned a known size to every pattern. The mean absolute error was 1.284 nanometers, and the root mean square error was 1.977 nanometers. The second metric gives large errors more weight. The plot compares the predicted size with the simulated size for each pattern. These are results on simulated zirconia. Assessing experimental accuracy needs compatible measured scans with documented conditions and independent coherent-domain size references.
+
+## 09:25–10:00 · Close on the upload workflow
+
+**畫面操作**　點 **Analyze My XRD** → **Change data**，在 **Data source** 選 **Upload your own pattern**。停在 **1 · Choose an XRD pattern**，最後用游標依序指上方 **1、2、3** 步驟。
+
+**English narration**
+
+The next step for your own scan starts here. Load the pattern, confirm how it was measured, and review what the fit supports. When you report a size, include the method, how you treated the instrument width, and the main limitation. Those three details let another researcher interpret and check the number. Thank you.
 
 ## Recording references / 錄影核對資料
 
-- App workflow and scientific limits. [Project README](../README.md)
-- Phase-screening data for the upload and acquisition metadata for the Cu comparison. [BM16 measured ceria](../docs/ceria_bm16_refinement.md) · [Cu ceria comparison](../docs/ceria_cu_comparison.md)
-- Held-out model metrics and predictions. [Benchmark JSON](../validation/results/lpa_nn_size_benchmark.json) · [Prediction CSV](../validation/results/lpa_nn_size_predictions.csv) · [Official SVQART data](https://doi.org/10.57745/SVQART)
+- Project methods and files. [README](../README.md) · [Teaching example settings](../examples/synthetic_40nm_gaussian.json)
+- Cu sample and instrument references. [Cu ceria comparison](../docs/ceria_cu_comparison.md) · [Round-robin source data](https://mysite.du.edu/~balzar/s-s_rr.htm)
+- Published Pt/C measurements. [Paper and Figure 3](https://doi.org/10.1002/smll.202511035) · [Supporting Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12910419.1/SMLL-22-e11035-s001.docx)
+- Held-out LPA-NN metrics. [Benchmark JSON](../validation/results/lpa_nn_size_benchmark.json) · [Prediction CSV](../validation/results/lpa_nn_size_predictions.csv) · [Official SVQART data](https://doi.org/10.57745/SVQART)

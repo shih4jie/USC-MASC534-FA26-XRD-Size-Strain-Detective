@@ -2,11 +2,14 @@
 
 **A Physics-Guided Machine Learning Tool for Crystallite Size Estimation and Reliability Assessment**  
 **USC MASC 534 — Materials Characterization, Fall 2026**  
-[GitHub repository](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective) (private)
+[Public GitHub repository](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective)
 
 Proposal contact: **Shih-Chieh Lin**. Final team roster, GitHub usernames and
 actual contributions: **pending confirmation**.  
-Recorded walkthrough link: **not yet recorded**.  
+The recorded walkthrough link is pending.
+
+[10-minute walkthrough plan](docs/video_script.md) · [Full narration and screen cues](output/XRD_Size_Strain_Detective_Demo_Script.md) · [Screen-synced recording script (PDF)](output/pdf/XRD_Size_Strain_Detective_Final_Demo_Script.pdf)
+
 Record the exact GitHub commit when submitting through the course channel.
 
 ## 1. Abstract / Overview
@@ -104,9 +107,9 @@ See the [model audit](docs/lpa_nn_model_audit.md).
 
 | Task | Where to check | Expected result |
 |---|---|---|
-| Run the bundled teaching example | **Analyze My XRD** → **Try 40 nm example** → **Confirm and analyze sample** | 40.05 nm, Scherrer, preliminary estimate. The instrument width is assumed. |
-| Inspect the published-split ML evidence | Turn on **Show research tools** → **Validation** → **Simulated · SVQART zirconia** | 7,997 simulated test pairs and their error metrics. The saved evidence is included with the source. |
-| Analyze the public measured example | **Analyze My XRD** → **Measured ceria** in **Data source** → tick the published conditions and size-only assumption → **Confirm and analyze** | 30.25 nm by Scherrer and 24.63 nm from the recorded GSAS-II refinement. First access needs the public scan or its verified local cache. |
+| Run the bundled teaching example | **Data source** → **Synthetic Gaussian single peak · 40 nm** → **Analyze** → **Confirm and analyze sample** | 40.05 nm, Scherrer, preliminary estimate. The instrument width is assumed. |
+| Inspect the published-split ML evidence | **Guide and research tools** → **Show research tools** → **Validation** → **Simulated · SVQART zirconia** | 7,997 simulated test pairs and their error metrics. The saved evidence is included with the source. |
+| Analyze the public measured example | **Data source** → **Measured ceria · ESRF BM16 · Physics + GSAS-II** → **Analyze** → confirm the published conditions and size-only assumption → **Confirm and analyze** | 30.25 nm by Scherrer and 24.63 nm from the recorded GSAS-II refinement. First access needs the public scan or its verified local cache. |
 
 The first two checks work with the base installation and included artifacts.
 Live CNN inference on official test patterns needs the local model, dataset and
@@ -117,14 +120,15 @@ optional ML dependencies described below.
 **Analyze My XRD** is the default workspace. Select **Upload your own pattern**
 or one of the trial patterns under **Data source**. When a built-in example is
 loaded, use **Download sample XRD data** to get the files and their conditions.
-**Show research tools** appears beneath the app title and reveals **ML Demo**
-(including the physics simulator), **ML vs. Physics**, and **Validation**.
+Open **Guide and research tools** below the analysis to turn on **Show research tools**.
+This reveals **ML Demo** (including the physics simulator), **ML vs. Physics**,
+and **Validation**.
 
 1. **Choose data.** Upload CSV/TXT/XY/DAT and declare angular units, or select a
    labeled synthetic or measured trial pattern.
    Select the file’s angular unit before loading it. After choosing a file,
    **Choose file columns (optional)** is available for ambiguous headers or
-   extra numerical columns.
+   extra numerical columns. Select **Analyze** to load the selected data.
 2. **Confirm conditions.** Verify the wavelength and units from your scan record,
    select the scan geometry, and confirm your review of the peak shape and
    instrument broadening. The editable 1.5406 Å example requires confirmation.
@@ -145,9 +149,9 @@ loaded, use **Download sample XRD data** to get the files and their conditions.
    step. Fit plots, residuals and full diagnostics remain expandable.
 
 For a measured comparison, select **Measured ceria · ESRF BM16 · Physics + GSAS-II**
-under **Data source**. Review the published 0.39982 Å wavelength, analyzer
-capillary geometry and size-only fitting assumption, then select **Confirm
-and analyze**. The same page shows calibrated
+under **Data source** and select **Analyze**. Review the published 0.39982 Å
+wavelength, analyzer capillary geometry and size-only fitting assumption,
+then select **Confirm and analyze**. The same page shows calibrated
 Scherrer and Rietveld coherent-domain sizes, their absolute difference and
 the percentage relative to their mean. The matched reference, phase CIF,
 instrument calibration and reproducibility instructions are described in
@@ -521,7 +525,7 @@ completed technical work and evidence. Confirm this record before submission.
 - **Proposal, November 30, 2026.** [Current Word draft](docs/XRD_Size_Strain_Detective_Proposal.docx)
 - **Final, December 14, 2026.** Provide the repository URL and final commit
   identifier. The recorded 10-minute walkthrough and contribution record are
-  pending. [Walkthrough storyboard](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
+  pending. [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
 
 AI-use acknowledgment: OpenAI Codex assisted with repository inspection, code,
 numerical experiments, debugging and documentation. Students must critically
