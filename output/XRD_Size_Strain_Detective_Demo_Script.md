@@ -4,7 +4,7 @@
 
 **Before recording / 錄影前**
 
-- 將 [DEMO file.csv](DEMO%20file.csv) 儲存到好找的位置。這是已知尺寸 **40 nm** 的合成圖譜，示範時會用一般上傳流程。在最新版網頁開啟新的 **Analyze My XRD** 工作階段，並先確認 **Validation** 有 **Measured · Pt/C XRD and STEM**。
+- 在最新版網頁開啟新的 **Analyze My XRD** 工作階段。先確認 **Data source** 有 **Practice upload · DEMO file.csv**，並確認 **Validation** 有 **Measured · Pt/C XRD and STEM**。錄影時會從網頁下載已知尺寸 **40 nm** 的合成圖譜。也可另存 [DEMO file.csv](DEMO%20file.csv) 作為備援。若瀏覽器在檔名加上 **(1)**，選剛下載的那份即可。
 - 將 **Show research tools** 關閉，回到頁首，關閉個人分頁與通知。每行【中文操作】之後接要朗讀的英文。按提示操作，同時念下方英文；切換畫面後留一拍，讓觀眾讀到數字。
 - 錄影前試跑 **Measured ceria · Compare two Cu instruments**。若示範時載入失敗，切到同一流程的已驗證畫面，念「Here is the saved comparison for these same two published scans.」
 
@@ -20,21 +20,21 @@ Welcome to XRD Size–Strain Detective. I’m on **Analyze My XRD** in the **XRD
 
 **【依序指向】1、2、3，再指 Data source。**
 
-The workflow has three steps, **1 Choose data**, **2 Confirm conditions**, and **3 Analyze**. We start at **Data source**. The result estimates a coherent domain, a region of the lattice that diffracts together.
+The workflow has three steps, **1 Choose data**, **2 Confirm conditions**, and **3 Analyze**. We’ll start in **Data source** by downloading a practice scan, then upload it. The result estimates a coherent domain, a region of the lattice that diffracts together.
 
-## 00:40–01:30 · Choose and upload the demonstration CSV
+## 00:40–01:30 · Download and upload the demonstration CSV
 
-**畫面操作**　在 **Data source** 選 **Upload your own pattern**，按 **Upload** 並選 **DEMO file.csv**。等檔名和 **Choose file columns (optional)** 都出現。在 **Angle unit in your file (2θ)** 保留 **degrees**，按 **Analyze** 載入資料。
+**畫面操作**　在 **Data source** 選 **Practice upload · DEMO file.csv**，按 **Download DEMO file.csv**。如果瀏覽器詢問，將檔案儲存到好找的位置。在同一畫面按 **Upload**，選剛下載的 **DEMO file.csv**。等檔名和 **Choose file columns (optional)** 都出現，保留 **degrees**，按 **Analyze**。
 
 **English narration**
 
-**【選擇來源並點擊】Upload your own pattern → Upload。**
+**【選擇並下載】Practice upload · DEMO file.csv → Download DEMO file.csv；若詢問就儲存檔案。**
 
-In **Data source**, I’ll choose **Upload your own pattern**, then click **Upload** to open the file picker.
+In **Data source**, I’ll select **Practice upload · DEMO file.csv** and click **Download DEMO file.csv**. If the browser asks where to save it, I’ll choose a folder I can find.
 
-**【選檔並確認】DEMO file.csv。**
+**【在同一頁上傳】按 Upload，選剛下載的 DEMO file.csv。**
 
-I’ll select **DEMO file.csv** and confirm the file. This is a synthetic scan with a known size of **40 nm**. I’m using the same upload route we use for an experimental file.
+On the same screen, I’ll click **Upload** and choose the downloaded **DEMO file.csv**. This is a synthetic scan with a known coherent-domain size of **40 nm**.
 
 **【等候並點擊】確認檔名與 Choose file columns (optional) 都出現，保留 degrees，按 Analyze。**
 
