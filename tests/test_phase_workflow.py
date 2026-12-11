@@ -28,7 +28,7 @@ def ceria_like_upload(monkeypatch):
     uploaded.name = "unknown_scan.csv"
     monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: uploaded)
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
-    button(app, "Load uploaded data").click().run()
+    button(app, "Analyze").click().run()
     assert not app.exception
     assert not any("Possible phase" in notice.value for notice in app.info)
     app.checkbox(key="upload_wavelength_verified").check()

@@ -9,6 +9,10 @@ import pandas as pd
 import streamlit as st
 
 from ui.measurement import require_physics_metadata
+from ui.method_availability import (
+    SCHERRER, MethodOutcome, lpa_nn_outcome, render_method_results, rietveld_outcome,
+    williamson_hall_outcome,
+)
 from ui.pattern_chart import render_pattern_chart
 from ui.result_physics import render_peak_result_physics, render_size_summary
 from xrd.batch_analysis import analyze_peaks
@@ -114,7 +118,7 @@ def _details(result,data,conditions,metadata,line_plot):
 def render_multi_peak(data,conditions,line_plot):
     # Lazy import preserves the detailed analyzer and its integration metadata.
     from .analyze import (clear_result, back_to_conditions, change_data, workflow_metadata,
-                          _ml_details, render_gsas_status, COHERENT_DOMAIN_NOTE)
+                          _ml_details, COHERENT_DOMAIN_NOTE)
     metadata=workflow_metadata(conditions)
     pattern=data["pattern"];x,y=pattern.two_theta_deg,pattern.intensity
     research = st.session_state.get("show_research_tools", False)
@@ -226,24 +230,39 @@ def render_multi_peak(data,conditions,line_plot):
     if saved:
         result=saved["result"];s=result["summary"];wh=result["wh"];r=wh["result"]
         wh_available = wh["status"] == "available" and r is not None and r["size_nm"] is not None
-        show_methods = research or phase is not None or strain_fit_possible or same_phase
         illustrated_peak = next((row for row in result["peaks"] if row["size_nm"] is not None), None)
+        widths = [row["observed_fwhm_deg"] for row in result["peaks"] if row["status"] == "width only"]
         st.subheader("Analysis results", anchor="crystallite-size-results")
         st.button("Back to conditions", on_click=back_to_conditions)
+        st.caption(f"Data source: {data['name']} · {saved['elapsed_s']:.3f} s analysis computation")
+        if conditions.get("reused_calibration"):
+            st.caption(f"Saved instrument calibration · {result['instrument']['reference']}")
+        if s["count"]:
+            label = "Coherent-domain size" if s["count"] == 1 else "Coherent-domain size (median)"
+            method = "one accepted peak" if s["count"] == 1 else f"median of {s['count']} accepted peak estimates"
+            scherrer = MethodOutcome(SCHERRER, s["median_nm"],
+                                     detail=f"{result['category']} · {method} · {conditions['profile']} FWHM",
+                                     metric_label=label)
+        elif widths:
+            scherrer = MethodOutcome(SCHERRER, detail="A fitted peak may contain overlapping reflections or an "
+                                     "unresolved doublet. Peak isolation was not confirmed.",
+                                     next_step="Report the fitted widths or verify that the selected peaks are isolated.")
+        else:
+            scherrer = MethodOutcome(SCHERRER, detail="No selected peak passed the fit and correction checks.",
+                                     next_step="Inspect the peak diagnostics. Review the instrument width or select an isolated peak.")
+        render_method_results(
+            scherrer, williamson_hall_outcome(result),
+            rietveld_outcome(synthetic=data["teaching"], few_candidates=not example and len(candidates) < 2),
+            scherrer_k=result["shape_factor"], lpa_nn=lpa_nn_outcome(teaching=data["teaching"]),
+        )
         summary, chart = st.columns([2, 3])
         with summary:
             if phase and matched_selection:
                 st.caption(f"Confirmed phase · {phase.phase} · {len(chosen)} selected reflections")
             if s["count"]:
-                label = "Coherent-domain size" if s["count"] == 1 else "Coherent-domain size (median)"
-                st.metric(label, f"{s['median_nm']:.2f} nm")
-                method = "one accepted peak" if s["count"] == 1 else f"median of {s['count']} accepted peak estimates"
-                st.markdown(f"**Method** · Scherrer, {method}")
                 st.subheader(result["category"])
-                if show_methods and wh_available:
-                    st.metric("Coherent-domain size · Williamson–Hall", f"{r['size_nm']:.2f} nm")
+                if wh_available:
                     st.metric("Microstrain (dimensionless)", f"{r['microstrain']:.6g}")
-                    st.caption(f"{wh['category']} · {r['n_reflections']} corrected reflections")
                     st.caption(f"The two size estimates differ by {abs(s['median_nm'] - r['size_nm']):.2f} nm on this scan.")
                 if result["instrument"]["mode"]=="unknown":
                     st.warning("Instrument width is unknown. Scherrer values are uncorrected apparent sizes, not experimentally calibrated sizes.")
@@ -259,7 +278,6 @@ def render_multi_peak(data,conditions,line_plot):
                                "so Scherrer’s size-only estimate is lower.")
                 st.caption(COHERENT_DOMAIN_NOTE)
             else:
-                widths = [row["observed_fwhm_deg"] for row in result["peaks"] if row["status"] == "width only"]
                 if widths:
                     observed = f"{widths[0]:.5f}°" if len(widths) == 1 else f"{min(widths):.5f}–{max(widths):.5f}°"
                     st.markdown(f"**Observed peak widths {observed} (2θ FWHM)**")
@@ -286,20 +304,11 @@ def render_multi_peak(data,conditions,line_plot):
             variation = f"sample standard deviation {s['std_nm']:.2f} nm"
             st.caption(f"{s['count']} of {len(result['peaks'])} selected candidates accepted · range {s['min_nm']:.2f}–{s['max_nm']:.2f} nm · {variation}")
             st.caption("Across-peak variation is descriptive; it is not a confidence interval or evidence that the domains are isotropic.")
-        if show_methods and wh_available:
+        if wh_available:
             st.caption(f"Williamson–Hall · ε = {r['microstrain']*100:.5g}% · regression R² {r['r_squared']:.5f}.")
             for note in r["warnings"]:st.warning(note)
-        elif show_methods:
-            st.write("**Williamson–Hall coherent-domain size withheld · Microstrain undetermined**")
-            st.info(wh["reason"])
-            if phase and matched_selection and not same_phase:
-                st.caption("Confirm the isotropic Lorentzian size–strain assumptions above if supported by your scan.")
-        if phase:
-            st.caption("**Full-pattern refinement** · New uploads need a matching calibrated instrument profile and a verified refinement recipe. "
-                       "Use the measured BM16 example to see this comparison.")
         if s["count"]<len(result["peaks"]):
             st.warning(f"{len(result['peaks'])-s['count']} selected candidates did not produce a size; their fit/correction reasons are retained below.")
-        st.caption(f"Data source: {data['name']} · {saved['elapsed_s']:.3f} s analysis computation")
         if illustrated_peak is None:
             illustrated_peak = next((row for row in result["peaks"] if row["status"] == "width only"), None)
         if illustrated_peak is not None:
@@ -309,11 +318,8 @@ def render_multi_peak(data,conditions,line_plot):
                 observed_deg=illustrated_peak["observed_fwhm_deg"],
                 instrument_deg=illustrated_peak["instrument_fwhm_deg"],
                 sample_deg=illustrated_peak["sample_fwhm_deg"], size_nm=illustrated_peak["size_nm"],
-                median=s["count"] > 1, williamson_hall=show_methods and wh_available,
+                median=s["count"] > 1, williamson_hall=wh_available,
             )
-        if not phase:
-            with st.expander("Full-pattern refinement (GSAS-II)"):
-                render_gsas_status()
     else:
         previous_step.button("Back to conditions", on_click=back_to_conditions)
     st.button("Change data",on_click=change_data)

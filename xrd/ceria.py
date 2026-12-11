@@ -18,6 +18,7 @@ SAMPLE_SHA256 = "93c62b6670ee3fdf1558e50fb1926f9bf5ef139b9756d040586b1bff6a6bbaa
 REFERENCE_SHA256 = "9d53c1d4bc45b46f7a422c81560c74afabb0402d62bd80c1bf915b9380d48ac3"
 CIF_SHA256 = "85bbb22414b3542647a683c144f3011e217fd49ec1edf0e82f4d1f3f7c515827"
 WAVELENGTH_ANGSTROM = 0.39982
+SCHERRER_SHAPE_FACTOR = 1.0
 GEOMETRY = "Powder capillary scan (analyzer detector)"
 FIT_LIMITS_DEG = (6.7, 28.0)
 # First four allowed fluorite reflections by increasing angle, isolated in these windows.
@@ -84,7 +85,7 @@ def physics_comparison(content, reference_fits):
         if variance <= 0 or gamma <= 0:
             raise ValueError(f"The sample broadening of reflection ({hkl}) could not be resolved above the reference.")
         fwhm = _voigt_fwhm(float(np.sqrt(variance)), gamma)
-        size_nm = scherrer_size_nm(local["center_deg"], fwhm, WAVELENGTH_ANGSTROM / 10, 1)
+        size_nm = scherrer_size_nm(local["center_deg"], fwhm, WAVELENGTH_ANGSTROM / 10, SCHERRER_SHAPE_FACTOR)
         results.append({"reflection": hkl, "observed": local, "reference": reference,
                         "corrected_fwhm_deg": fwhm, "size_nm": float(size_nm)})
     size_nm = float(np.median([row["size_nm"] for row in results]))

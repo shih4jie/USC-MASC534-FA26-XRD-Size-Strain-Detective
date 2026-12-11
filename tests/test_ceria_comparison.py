@@ -7,7 +7,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from tests.workflow_helpers import button, load_trial
+from tests.workflow_helpers import assert_method_results, assert_no_method_results, button, load_trial
 from ui.analyze import CERIA_TRIAL
 from ui import ceria as ceria_ui
 from ui.pattern_chart import pattern_figure
@@ -65,7 +65,7 @@ def test_measured_ceria_through_app_requires_conditions_and_clears_results(monke
     upload.name = "renamed_measured_scan.xy"  # File names never determine eligibility.
     monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
-    button(app, "Load uploaded data").click().run()
+    button(app, "Analyze").click().run()
     assert not app.exception
     assert app.selectbox(key="bm16_geometry").value == "Unknown / not declared"
     button(app, "Continue to analysis").click().run()
@@ -86,6 +86,9 @@ def test_measured_ceria_through_app_requires_conditions_and_clears_results(monke
     assert {m.label: m.value for m in app.metric} == {
         "Physics · Scherrer": "30.25 nm", "GSAS-II · Rietveld": "24.63 nm",
     }
+    methods = assert_method_results(app, {"Scherrer": "30.25 nm", "GSAS-II (Rietveld)": "24.63 nm"})
+    assert any("K = 0.777 · **23.50 nm**" in item.value and "K = 0.900 · **27.23 nm**" in item.value
+               for item in methods["Scherrer"].markdown)
     assert any("5.62 nm" in m.value and "20.48%" in m.value for m in app.markdown)
     assert any("Recorded GSAS-II refinement" in c.value for c in app.caption)
     assert any("fixed microstrain at zero as a fitting assumption" in w.value for w in app.warning)
@@ -95,11 +98,12 @@ def test_measured_ceria_through_app_requires_conditions_and_clears_results(monke
     assert any("matched Physics and GSAS-II comparison" in i.value for i in app.tabs[2].info)
     button(app, "Back to conditions").click().run()
     assert not app.metric
+    assert_no_method_results(app)
     assert "ceria_result" not in app.session_state
     assert app.selectbox(key="bm16_geometry").value == ceria.GEOMETRY
     assert app.checkbox(key="bm16_verified").value
     button(app, "Back to data").click().run()
-    button(app, "Continue with loaded data").click().run()
+    button(app, "Analyze").click().run()
     assert app.checkbox(key="bm16_calibration").value
 
 
@@ -108,11 +112,38 @@ def test_same_named_but_changed_input_never_receives_saved_result(monkeypatch):
     upload.name = ceria.SAMPLE_NAME
     monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
-    button(app, "Load uploaded data").click().run()
+    button(app, "Analyze").click().run()
     assert not app.exception
     assert "ceria_content" not in app.session_state["workflow_data"]
     assert app.selectbox(key="upload_geometry").value == "Unknown / not declared"
     assert not app.metric
+
+
+def test_ceria_retains_scherrer_when_live_gsas_refinement_fails(monkeypatch, measured_ceria):
+    upload = BytesIO(measured_ceria)
+    upload.name = ceria.SAMPLE_NAME
+    monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
+
+    def fail_refinement(*args, **kwargs):
+        raise RuntimeError("The live refinement could not be verified.")
+
+    monkeypatch.setattr(ceria_ui, "_refine", fail_refinement)
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=45).run()
+    button(app, "Analyze").click().run()
+    app.selectbox(key="bm16_geometry").select(ceria.GEOMETRY)
+    app.checkbox(key="bm16_verified").check()
+    app.checkbox(key="bm16_calibration").check()
+    app.number_input(key="bm16_wavelength").set_value(ceria.WAVELENGTH_ANGSTROM)
+    button(app, "Continue to analysis").click().run()
+    button(app, "Compare Physics and GSAS-II").click().run()
+
+    assert not app.exception
+    assert [metric.value for metric in app.metric] == ["30.25 nm"]
+    cards = assert_method_results(app, {"Scherrer": "30.25 nm"})
+    rietveld_captions = " ".join(item.value for item in cards["GSAS-II (Rietveld)"].caption)
+    assert "solver could not complete a verified refinement" in rietveld_captions
+    assert "retry the refinement" in rietveld_captions
+    assert not any("Absolute difference" in item.value for item in app.markdown)
 
 
 def test_selecting_ceria_prefills_record_and_runs_after_confirmation(monkeypatch, measured_ceria, tmp_path):
@@ -136,6 +167,8 @@ def test_selecting_ceria_prefills_record_and_runs_after_confirmation(monkeypatch
     assert any(m.value == "**Four corrected peaks**" for m in app.markdown)
     assert any(m.value == "**Full-pattern fit**" for m in app.markdown)
     assert any("median of the four Scherrer size estimates" in c.value for c in app.caption)
+    methods = assert_method_results(app, {"Scherrer": "30.25 nm", "GSAS-II (Rietveld)": "24.63 nm"})
+    assert any("Voigt" in item.value for item in methods["Williamson–Hall"].caption)
     assert any("6.7–28.0° 2θ" in c.value for c in app.caption)
     assert any(r"D=\frac{K\lambda}" in formula.value for formula in app.latex)
     images = app.get("image")
@@ -162,7 +195,8 @@ def test_ceria_archive_mismatch_offers_manual_upload(monkeypatch, tmp_path):
     assert any("could not be verified" in e.value and "Upload your own pattern" in e.value
                for e in app.error)
     assert "workflow_data" not in app.session_state
-    assert any("Download original measured ceria" in link.proto.label for link in app.get("link_button"))
+    source_link = f"[download the original XY]({ceria.SOURCE + ceria.SAMPLE_NAME})"
+    assert any(source_link in item.value for item in app.error)
 
 
 def test_ceria_replaces_invalid_cache_with_verified_bytes(monkeypatch, measured_ceria, tmp_path):

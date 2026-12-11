@@ -10,7 +10,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from ml.inference import predict_crystallite_size
-from tests.workflow_helpers import button, checkbox, detailed_mode
+from tests.workflow_helpers import assert_method_results, button, checkbox, detailed_mode
 from ui.measurement import measurement_metadata
 from validation.nist_experimental import EXAMPLE, MANIFEST, WINDOW, WAVELENGTH_NM, GEOMETRY, measured_block
 from xrd.analysis import analyze_window
@@ -69,7 +69,7 @@ def test_real_upload_explicit_conditions_and_size_withheld(monkeypatch):
     monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=40).run()
     app.toggle(key="show_research_tools").set_value(True).run()
-    button(app, "Load uploaded data").click().run()
+    button(app, "Analyze").click().run()
     assert not app.exception
     assert app.selectbox(key="upload_geometry").value == "Unknown / not declared"
     assert app.number_input(key="upload_wavelength").value == pytest.approx(1.5406)
@@ -105,7 +105,7 @@ def test_real_upload_explicit_conditions_and_size_withheld(monkeypatch):
     assert result["size_nm"] is None
     assert result["fit"].fwhm_deg == pytest.approx(.05603, abs=.00007)
     assert any("No peaks contributed to a size estimate" in item.proto.imgs[0].alt for item in app.get("image"))
-    assert any("Peak fit; size withheld" in m.value for m in app.markdown)
+    assert_method_results(app, {})
     assert any("Observed peak width" in m.value and "2θ FWHM" in m.value for m in app.markdown)
     assert any("Size withheld" in w.value and "size assumption is unchecked" in w.value for w in app.warning)
     assert any("Report the width" in message.value and "Confirm conditions" in message.value for message in app.info)

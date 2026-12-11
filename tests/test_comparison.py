@@ -160,12 +160,13 @@ def test_upload_comparison_table_plots_and_invalidation(monkeypatch):
     def widget(items, prefix):
         return next(item for item in items if item.label.startswith(prefix))
 
-    widget(app.button, "Load uploaded data").click().run()
+    widget(app.button, "Analyze").click().run()
     compare_tab = app.tabs[2]
     assert any("Uploaded file" in item.value for item in compare_tab.markdown)
     assert [item.value for item in compare_tab.text] == [upload.name]
     guide = " ".join(item.value for item in compare_tab.markdown)
-    assert "**Scherrer**" in guide and "**Williamson–Hall**" in guide
+    assert all(method in guide for method in ("**Scherrer**", "**Williamson–Hall**", "**GSAS-II (Rietveld)**"))
+    assert "crystal structure (CIF)" in guide and "matching instrument profile" in guide
     assert "Experimental predictions unavailable" in guide and "independent size measurements" in guide
     app.selectbox(key="upload_geometry").select("Powder θ–2θ scan")
     app.number_input(key="upload_wavelength").set_value(1.5406)
@@ -189,8 +190,11 @@ def test_upload_comparison_table_plots_and_invalidation(monkeypatch):
     widget(app.button, "Compare available methods").click().run()
     assert not app.exception
     table = next(df.value for df in app.dataframe if "Crystallite Size (nm)" in df.value.columns)
-    assert table.Method.tolist() == ["Scherrer", "Williamson–Hall", "LPA-NN"]
-    assert table["Crystallite Size (nm)"].notna().tolist() == [True, True, False]
+    assert table.Method.tolist() == ["Scherrer", "Williamson–Hall", "GSAS-II (Rietveld)", "LPA-NN"]
+    assert table["Crystallite Size (nm)"].notna().tolist() == [True, True, False, False]
+    rietveld, = table.loc[table.Method == "GSAS-II (Rietveld)"].itertuples(index=False)
+    assert rietveld.Status == "Unavailable"
+    assert "verified refinement setup" in rietveld.Limitations
     assert table.loc[table.Method == "LPA-NN", "Status"].item() == "Unavailable"
     assert any("Large disagreement" in warning.value for warning in app.warning)
     assert any("effective microstrain" in m.value for m in app.markdown)

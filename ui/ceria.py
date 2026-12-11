@@ -16,8 +16,9 @@ import streamlit as st
 
 from physics.units import wavelength_nm
 from xrd import ceria
+from .method_availability import GSAS_II, SCHERRER, WILLIAMSON_HALL, MethodOutcome, render_method_results
 from .pattern_chart import render_pattern_chart
-from .result_physics import RESULT_PHYSICS_LABEL, SCHERRER_EQUATION, render_bragg_and_scherrer
+from .result_physics import RESULT_PHYSICS_LABEL, render_bragg_and_scherrer
 
 LOG = logging.getLogger(__name__)
 _GEOMETRIES = ["Unknown / not declared", ceria.GEOMETRY, "Other geometry"]
@@ -201,46 +202,58 @@ def render_analysis(data, *, change_data, back_to_conditions):
     if result:
         physics = result["physics"]
         reflections = physics["reflections"]
-        st.markdown("**Coherent-domain sizes**")
-        a, b = st.columns(2)
-        with a:
-            st.metric("Physics · Scherrer", f"{physics['size_nm']:.2f} nm")
-            st.markdown("**Four corrected peaks**")
-            st.caption("The annealed reference corrects each peak width for instrument broadening. "
-                       "The result is the median of the four Scherrer size estimates.")
-            st.latex(SCHERRER_EQUATION)
-        if "gsas" in result:
-            gsas = result["gsas"]
+        scherrer = MethodOutcome(
+            SCHERRER, physics["size_nm"],
+            "Median of four peaks corrected for instrument broadening with the annealed reference.",
+            metric_label="Physics · Scherrer",
+        )
+        williamson_hall = MethodOutcome(
+            WILLIAMSON_HALL, detail="These reference-corrected peaks use mixed Voigt widths. "
+                                    "The linear fit requires additive Lorentzian widths.",
+            next_step="Use a validated mixed-profile size–strain fit for these peaks.",
+        )
+        gsas = result.get("gsas")
+        if gsas is not None:
             low, high = ceria.FIT_LIMITS_DEG
-            with b:
-                st.metric("GSAS-II · Rietveld", f"{gsas['size_nm']:.2f} nm")
-                st.markdown("**Full-pattern fit**")
-                st.caption(f"GSAS-II fits the measured profile from {low:.1f}–{high:.1f}° 2θ. "
-                           "The reported coherent-domain size is one fitted value for all directions.")
+            rietveld = MethodOutcome(
+                GSAS_II, gsas["size_nm"],
+                f"Full-pattern isotropic size from the fitted range {low:.1f}–{high:.1f}° 2θ.",
+                metric_label="GSAS-II · Rietveld",
+            )
+        else:
+            rietveld = MethodOutcome(
+                GSAS_II, detail="The configured GSAS-II solver could not complete a verified refinement.",
+                next_step="Check its installation or retry the refinement.",
+            )
+        render_method_results(scherrer, williamson_hall, rietveld, scherrer_k=ceria.SCHERRER_SHAPE_FACTOR)
+        if gsas is not None:
             st.markdown(f"**Absolute difference {result['difference']:.2f} nm** · "
                         f"**Percent difference {result['percent']:.2f}%**")
             st.caption(f"{result['label']} · Rwp {gsas['rwp_percent']:.2f}%")
+            st.warning("GSAS-II fixed microstrain at zero as a fitting assumption. "
+                       "Scherrer assumes negligible strain.")
         else:
-            b.metric("GSAS-II · Rietveld", "Unavailable")
-            st.warning("The configured GSAS-II solver could not complete a verified refinement. "
-                       "Check its installation or retry. Physics is available on its own.")
-        st.warning("GSAS-II fixed microstrain at zero as a fitting assumption. "
-                   "Scherrer assumes negligible strain.")
+            st.warning("The Scherrer size assumes negligible strain.")
         render_pattern_chart(data["pattern"], [row["observed"]["center_deg"] for row in reflections],
                              labels=[f"({row['reflection']})" for row in reflections])
         with st.expander(RESULT_PHYSICS_LABEL):
             render_bragg_and_scherrer()
+            st.markdown("**Four corrected peaks**")
             st.markdown("**Matched instrument reference — Voigt correction**")
             st.latex(r"\sigma_{\mathrm{sample}}^2=\sigma_{\mathrm{obs}}^2-\sigma_{\mathrm{ref}}^2,"
                      r"\qquad\gamma_{\mathrm{sample}}=\gamma_{\mathrm{obs}}-\gamma_{\mathrm{ref}}")
             st.caption("Subtract the Gaussian variances and the Lorentzian half-widths separately, "
                        "then calculate the FWHM of the corrected Voigt profile.")
             first = reflections[0]
-            st.write(f"Reflection ({first['reflection']}) · λ = {ceria.WAVELENGTH_ANGSTROM / 10:g} nm · K = 1 · "
+            st.write(f"Reflection ({first['reflection']}) · λ = {ceria.WAVELENGTH_ANGSTROM / 10:g} nm · "
+                     f"K = {ceria.SCHERRER_SHAPE_FACTOR:g} · "
                      f"Corrected FWHM = {first['corrected_fwhm_deg']:.5f}° · "
                      f"Scherrer size = {first['size_nm']:.2f} nm")
-            st.caption("The Scherrer value above the plot is the median of four local fits. "
-                       "The GSAS-II result is a full-pattern isotropic size refinement over 6.7–28.0° 2θ.")
+            st.caption("The reported Scherrer size is the median of the four Scherrer size estimates.")
+            if gsas is not None:
+                st.markdown("**Full-pattern fit**")
+                st.caption(f"GSAS-II fits the measured profile from {low:.1f}–{high:.1f}° 2θ. "
+                           "The reported coherent-domain size is one fitted value for all directions.")
             st.markdown("**Physical resolution and assumptions**")
             st.write("If an observed component is at or below its matched reference, that component is unresolved. "
                      "Near this limit, small errors in the reference width strongly affect the size.")

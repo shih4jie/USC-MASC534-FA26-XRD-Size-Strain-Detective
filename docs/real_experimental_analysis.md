@@ -89,8 +89,8 @@ curl -L --fail 'https://data.nist.gov/od/ds/mds2-2269/srm_1979_cifs_20201110a.zi
 MPLCONFIGDIR="$PWD/.mplconfig" .venv/bin/python -m validation.nist_experimental --archive /tmp/srm1979.zip
 ```
 
-1. In **Analyze My XRD**, choose Upload measurement, upload the experimental
-   CSV and select Load uploaded data. The file does not auto-fill conditions.
+1. In **Analyze My XRD**, choose **Upload your own pattern**, upload the
+   experimental CSV, and select **Analyze**. Confirm the scan conditions in the next step.
 2. Enter the material description, wavelength **0.414190 angstrom**, and
    **Powder capillary scan (analyzer detector)**. Explicitly verify the units.
    Select Lorentzian, leave instrument information Unknown and size dominance

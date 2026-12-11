@@ -8,7 +8,7 @@ import sys
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from tests.workflow_helpers import button, load_trial
+from tests.workflow_helpers import assert_method_results, assert_no_method_results, button, load_example, load_trial
 from ui.ceria_cu import TRIAL_LABEL
 from validation.refine_ceria_cu import main as refine_cu
 from xrd import ceria_cu
@@ -64,6 +64,9 @@ def test_cu_comparison_review_results_and_invalidation():
     assert not app.exception and not app.error
     assert app.session_state["workflow_stage"] == 3
     assert {metric.label: metric.value for metric in app.metric} == {"Le Mans": "27.21 nm", "Birmingham": "27.81 nm"}
+    methods = assert_method_results(app, {"Scherrer": ("27.21 nm", "27.81 nm")})
+    assert any("Le Mans · K = 0.777 · **23.49 nm**" in item.value for item in methods["Scherrer"].markdown)
+    assert any("Birmingham · K = 0.777 · **24.01 nm**" in item.value for item in methods["Scherrer"].markdown)
     assert any("Absolute size difference 0.60 nm" in item.value for item in app.markdown)
     assert any("Recorded refinement" in item.value for item in app.caption)
     assert any("Microstrain and residual instrument effects" in item.value for item in app.warning)
@@ -75,8 +78,9 @@ def test_cu_comparison_review_results_and_invalidation():
 
     button(app, "Back to conditions").click().run()
     assert not app.metric and "cu_ceria_result_identity" not in app.session_state
+    assert_no_method_results(app)
     button(app, "Back to data").click().run()
-    button(app, "Try 40 nm example").click().run()
+    load_example(app)
     button(app, "Confirm and analyze sample").click().run()
     assert app.metric[0].value == "40.05 nm"
     assert "cu_ceria" not in app.session_state["workflow_data"]
@@ -92,4 +96,5 @@ def test_invalid_cu_assets_surface_a_recovery_message(monkeypatch):
     assert app.session_state["workflow_stage"] == 1
     assert not app.exception and not app.metric
     assert any("could not be verified" in item.value for item in app.error)
-    assert any(item.proto.label == "Open the round-robin data" for item in app.get("link_button"))
+    source_link = f"[open the original round-robin data]({ceria_cu.DATASET_URL})"
+    assert any(source_link in item.value for item in app.error)

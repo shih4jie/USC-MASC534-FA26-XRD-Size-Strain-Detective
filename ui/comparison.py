@@ -7,7 +7,11 @@ import pandas as pd
 import streamlit as st
 
 from ui.analyze import analysis_identity, execute_analysis, workflow_metadata
+from ui.method_availability import RIETVELD_REQUIREMENTS, render_fixed_scherrer_comparison
 from xrd.comparison import DISAGREEMENT_THRESHOLD, Reflection, compare_methods, pairwise_differences
+
+
+RIETVELD_METHOD = "GSAS-II (Rietveld)"
 
 
 def _show_ml_limit():
@@ -82,7 +86,7 @@ def _plot_regression(regression):
     plt.close(fig)
 
 
-def _display(results, source, line_plot):
+def _display(results, source, line_plot, shape_factor):
     st.subheader("Size estimates for this pattern")
     table = []
     for result in results:
@@ -98,9 +102,12 @@ def _display(results, source, line_plot):
         table.append({"Method": result.method,
                       "Crystallite Size (nm)": result.size_nm,
                       "Status": status, "Limitations": limitation})
+    table.insert(2, {"Method": RIETVELD_METHOD, "Crystallite Size (nm)": None,
+                     "Status": "Unavailable", "Limitations": RIETVELD_REQUIREMENTS})
     st.dataframe(pd.DataFrame(table), hide_index=True,
                  column_config={"Crystallite Size (nm)": st.column_config.NumberColumn(format="%.5g")})
     st.caption("Blank sizes indicate a method did not return an estimate.")
+    render_fixed_scherrer_comparison(results[0].size_nm, shape_factor)
     _plot_sizes(results)
     differences = pairwise_differences(results)
     st.write("**Pairwise relative differences**")
@@ -163,25 +170,41 @@ def render_comparison(line_plot):
         source_kind = "Uploaded file"
         if data["teaching"]:
             source_kind = "Built-in simulated example"
-        elif data.get("guided_ceria") or data.get("cu_ceria"):
+        elif data.get("guided_ceria") or data.get("cu_ceria") or (
+            "x3b1_pair" in data and not data.get("x3b1_manual")
+        ):
             source_kind = "Built-in measured example"
         st.write(f"**Pattern from Analyze My XRD** · {source_kind}")
         st.text(data["name"])
 
+    if data and "x3b1_pair" in data:
+        source = "uploaded" if data.get("x3b1_manual") else "published"
+        st.info("Open **Analyze My XRD** for the Scherrer, Williamson–Hall and GSAS-II "
+                f"comparison for the {source} Brookhaven sample and reference.")
+        _show_ml_limit()
+        return
+
     if data and "cu_ceria" in data:
-        st.info("Open **Analyze My XRD** for the calibrated comparison of the two Cu instruments on the same ceria powder.")
+        st.info("Open **Analyze My XRD** for the calibrated comparison of the two Cu instruments on the same ceria powder. Both sizes use Scherrer.")
+        st.markdown("- **Williamson–Hall** · Unavailable for this recorded comparison. Its paired Voigt fits do not establish additive Lorentzian widths.\n"
+                    f"- **{RIETVELD_METHOD}** · Unavailable. These Cu scans have no verified GSAS-II refinement setup.")
+        _show_ml_limit()
         return
 
     if data and "ceria_content" in data:
         st.info("For this ceria pattern, see the matched Physics and GSAS-II comparison in "
                 "**Analyze My XRD**. Confirm the published conditions there to see both "
                 "**Scherrer** and **GSAS-II** size estimates.")
+        st.markdown("**Williamson–Hall** · Unavailable for this calibrated example. Its Voigt correction "
+                    "does not establish additive Lorentzian widths for a size–strain fit.")
         _show_ml_limit()
         return
 
     st.markdown("- **Scherrer** estimates size from peak widths.\n"
                 "- **Williamson–Hall** estimates size and strain using at least three isolated peaks "
-                "from one phase and an instrument-width correction.")
+                "from one phase and an instrument-width correction.\n"
+                f"- **{RIETVELD_METHOD}** · Unavailable for this workflow. {RIETVELD_REQUIREMENTS} "
+                "Use the measured BM16 ceria example to see a calibrated full-pattern result.")
     _show_ml_limit()
     if data is None:
         return
@@ -199,13 +222,15 @@ def render_comparison(line_plot):
     reflections, confirmed, reference = (), False, ""
     if automatic:
         if batch:
-            st.caption("Using your current automatic analysis. Scherrer shows the median size across accepted peaks.")
+            st.caption("Using your current automatic analysis. When the peaks support a size, Scherrer shows the median across accepted peaks.")
         else:
             st.info("Run **Analyze** in Analyze My XRD to add the physics estimates. You can still check ML compatibility here.")
         peak = None
     else:
         if peak and peak[2]:
             st.caption(f"Scherrer uses your confirmed peak window, {peak[0]:.4f}–{peak[1]:.4f}° 2θ.")
+            if not conditions["size_dominated"]:
+                st.caption("To obtain a Scherrer size, confirm in Analyze My XRD that size dominates the sample broadening.")
         else:
             st.info("Choose and confirm an isolated peak in **Analyze My XRD** to add a Scherrer estimate.")
         if len(data["candidates"]) >= 3:
@@ -232,7 +257,7 @@ def render_comparison(line_plot):
         saved = identity, results
         st.session_state["comparison_result"] = saved
     if saved:
-        _display(saved[1], data["name"], line_plot)
+        _display(saved[1], data["name"], line_plot, conditions["k"])
     with st.expander("Measurement and calibration details"):
         st.caption(f"Range: {low:.4f}–{high:.4f}° 2θ · Wavelength: {metadata['wavelength_nm']:g} nm · {metadata['geometry']}")
         st.caption(f"Instrument: {metadata['instrument'] or 'Not declared'} · Scherrer calibration: {metadata['scherrer_instrument_mode']}")

@@ -7,6 +7,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+from physics.scherrer import scherrer_size_nm
 from xrd.instrument_io import read_width_calibration
 
 ROOT=Path(os.environ.get("XRD_PROJECT_ROOT",Path(__file__).resolve().parents[1]))
@@ -17,7 +18,7 @@ def select(app,label):return next(s for s in app.selectbox if s.label==label)
 def check(app,prefix):return next(c for c in app.checkbox if c.label.startswith(prefix))
 
 
-def loaded_app(monkeypatch,profile="Gaussian",calibration=False):
+def loaded_app(monkeypatch,profile="Gaussian",calibration=False,setup_id=""):
     name=f"multi_peak_{profile.lower()}_synthetic.csv"
     uploaded=BytesIO((ROOT/"examples"/name).read_bytes());uploaded.name=name
     reference=BytesIO(b"two_theta_deg,instrument_fwhm_deg\n20,.07\n100,.07\n");reference.name="instrument_width.csv"
@@ -26,7 +27,7 @@ def loaded_app(monkeypatch,profile="Gaussian",calibration=False):
     monkeypatch.setattr(st,"file_uploader",picker)
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
     app.toggle(key="show_research_tools").set_value(True).run()
-    button(app,"Load uploaded data").click().run()
+    button(app,"Analyze").click().run()
     assert not app.exception
     assert app.number_input(key="upload_wavelength").value==pytest.approx(1.5406)
     assert app.selectbox(key="upload_geometry").value=="Unknown / not declared"
@@ -37,6 +38,8 @@ def loaded_app(monkeypatch,profile="Gaussian",calibration=False):
     select(app,"Instrument broadening information").select("Calibrated width vs angle" if calibration else "Declared simplified constant width")
     app.checkbox(key="instrument_reviewed").check().run()
     if calibration:
+        if setup_id:
+            next(t for t in app.text_input if t.label=="Calibration setup ID").set_value(setup_id)
         next(t for t in app.text_input if t.label=="Reference identifier / calibration measurement").set_value("Synthetic exact .07 degree instrument fixture; not experimental calibration")
         check(app,"Calibration uses matching").check()
     else:
@@ -62,7 +65,7 @@ def test_instrument_review_is_required_and_unknown_geometry_stays_unknown(monkey
     stream=BytesIO((ROOT/"examples/multi_peak_gaussian_synthetic.csv").read_bytes());stream.name="uploaded.csv"
     monkeypatch.setattr(st,"file_uploader",lambda *args,**kwargs:stream)
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
-    button(app,"Load uploaded data").click().run()
+    button(app,"Analyze").click().run()
     assert any("Unknown geometry stops analysis" in item.value and "instrument operator" in item.value
                for item in app.info)
     assert any("Unknown instrument width is allowed" in item.value and "preliminary and uncorrected" in item.value
@@ -101,6 +104,12 @@ def test_gaussian_uploaded_peaks_are_corrected_and_settings_invalidate(monkeypat
     r=app.session_state["multi_result"]["result"]
     assert r["summary"]["count"]==6
     assert r["summary"]["median_nm"]==pytest.approx(80,rel=.002)
+    card = app.tabs[0].get_by_key("method_result_scherrer")
+    median_at_empirical_k = np.median([
+        scherrer_size_nm(row["center_deg"], row["sample_fwhm_deg"], 0.15406, 0.777)
+        for row in r["peaks"]
+    ])
+    assert any(f"K = 0.777 · **{median_at_empirical_k:.2f} nm**" in item.value for item in card.markdown)
     centers = ", ".join(f"{row['center_deg']:.4f}°" for row in r["peaks"] if row["size_nm"] is not None)
     assert any(centers in node.proto.imgs[0].alt for node in app.get("image"))
     assert all(row["sample_fwhm_deg"]<row["observed_fwhm_deg"] for row in r["peaks"])
@@ -163,6 +172,56 @@ def test_back_to_conditions_retains_the_uploaded_calibration(monkeypatch):
     assert app.session_state["workflow_stage"] == 3
 
 
+def test_reuses_confirmed_width_table_only_for_a_matching_setup(monkeypatch):
+    app = loaded_app(monkeypatch, calibration=True, setup_id="Fixture optics A")
+    button(app, "Analyze").click().run()
+    original = app.session_state["multi_result"]["result"]
+    assert original["instrument"]["calibrated"]
+    assert original["summary"]["median_nm"] == pytest.approx(80, rel=.002)
+    button(app, "Change data").click().run()
+
+    upload = BytesIO((ROOT / "examples/multi_peak_gaussian_synthetic.csv").read_bytes())
+    upload.name = "another_scan.csv"
+    monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
+    button(app, "Analyze").click().run()
+    app.checkbox(key="upload_wavelength_verified").check()
+    app.selectbox(key="upload_geometry").select("Powder θ–2θ scan")
+    app.checkbox(key="instrument_reviewed").check()
+    app.text_input(key="calibration_setup_id").set_value("Fixture optics A").run()
+    assert any("Saved instrument calibration" in item.value for item in app.caption)
+    button(app, "Continue to analysis").click().run()
+    button(app, "Select all candidates").click().run()
+    check(app, "I checked that each selected peak").check()
+    button(app, "Analyze").click().run()
+    assert not app.exception and not app.error
+    matched = app.session_state["multi_result"]["result"]
+    assert matched["instrument"]["calibrated"]
+    assert matched["summary"]["median_nm"] == pytest.approx(original["summary"]["median_nm"])
+
+    button(app, "Back to conditions").click().run()
+    app.number_input(key="upload_wavelength").set_value(1.54).run()
+    assert "multi_result" not in app.session_state
+    assert any("preliminary and uncorrected" in item.value for item in app.info)
+    button(app, "Continue to analysis").click().run()
+    check(app, "I checked that each selected peak").check()
+    button(app, "Analyze").click().run()
+    assert not app.exception and not app.error
+    fallback = app.session_state["multi_result"]["result"]
+    assert fallback["instrument"]["mode"] == "unknown"
+    assert fallback["summary"]["median_nm"] < matched["summary"]["median_nm"]
+    assert fallback["category"] == "Preliminary estimate"
+
+
+def test_manual_calibration_requires_reconfirmation_after_editing_wavelength(monkeypatch):
+    app = loaded_app(monkeypatch, calibration=True)
+    button(app, "Back to conditions").click().run()
+    app.number_input(key="upload_wavelength").set_value(1.54).run()
+    assert not check(app, "Calibration uses matching").value
+    button(app, "Continue to analysis").click().run()
+    assert app.session_state["workflow_stage"] == 2
+    assert any("Complete the calibration record" in error.value for error in app.error)
+
+
 def test_width_only_without_isolation_and_no_forced_calibration(monkeypatch):
     app=loaded_app(monkeypatch)
     check(app,"I checked that each selected peak").uncheck().run()
@@ -174,6 +233,7 @@ def test_width_only_without_isolation_and_no_forced_calibration(monkeypatch):
     assert r["summary"]["count"]==0
     assert all(row["size_nm"] is None for row in r["peaks"])
     assert not app.metric
+    assert all("Scherrer shape factor comparison" not in item.value for item in app.markdown)
     assert any("Observed peak widths" in item.value and "2θ FWHM" in item.value for item in app.markdown)
     assert not any(item.value == "**Peak width to size**" for item in app.markdown)
     assert any("Size withheld" in item.value and "isolation was not confirmed" in item.value for item in app.warning)

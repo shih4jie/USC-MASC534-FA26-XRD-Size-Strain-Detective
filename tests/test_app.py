@@ -1,6 +1,6 @@
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
-from tests.workflow_helpers import button, load_example, confirm_example
+from tests.workflow_helpers import assert_method_results, button, load_example, confirm_example
 
 
 def test_streamlit_demo_and_simulator():
@@ -15,6 +15,7 @@ def test_streamlit_demo_and_simulator():
     button(app,"Analyze").click().run()
     assert not app.exception
     assert any("40." in m.value for m in app.metric)
+    assert_method_results(app, {"Scherrer": "40.05 nm"})
     assert any("Preliminary estimate" in s.value for s in app.subheader)
 
 
@@ -74,5 +75,10 @@ def test_default_workspace_focuses_on_upload_and_physics(monkeypatch, tmp_path):
     confirm_example(app)
     button(app, "Analyze").click().run()
     assert not app.exception
-    assert any("GSAS-II refinement is unavailable" in item.value for item in app.info)
+    methods = assert_method_results(app, {"Scherrer": "40.05 nm"})
+    assert any("one reflection" in item.value for item in methods["Williamson–Hall"].caption)
+    assert any("Synthetic Lorentzian six peaks · 80 nm" in item.value
+               for item in methods["Williamson–Hall"].caption if item.value.startswith("Next · "))
+    gsas_captions = " ".join(item.value for item in methods["GSAS-II (Rietveld)"].caption)
+    assert "without a verified crystal structure" in gsas_captions and "BM16 ceria" in gsas_captions
     assert not any(item.label == "Predict with original LPA-NN" for item in app.button)

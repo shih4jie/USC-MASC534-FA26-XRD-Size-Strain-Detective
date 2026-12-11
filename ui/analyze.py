@@ -16,6 +16,10 @@ from xrd.analysis import analyze_window
 from ml.inference import predict_crystallite_size
 from .measurement import UNKNOWN_GEOMETRY, SUPPORTED_POWDER_GEOMETRIES, measurement_metadata, require_physics_metadata
 from .feedback import show_problem, error_kind
+from .method_availability import (
+    SCHERRER, MethodOutcome, lpa_nn_outcome, render_method_results, rietveld_outcome,
+    williamson_hall_outcome,
+)
 from .pattern_chart import render_fit_window, render_pattern_chart
 from .result_physics import render_peak_result_physics, render_size_summary
 from xrd.instrument_io import read_width_calibration
@@ -23,6 +27,7 @@ from xrd import ceria, ceria_cu
 from xrd.phase_identification import identify_phases
 from . import ceria as ceria_ui
 from . import ceria_cu as ceria_cu_ui
+from . import ceria_x3b1 as x3b1_ui
 
 LOG = logging.getLogger(__name__)
 UPLOAD_SOURCE = "Upload your own pattern"
@@ -63,6 +68,7 @@ def clear_result():
     st.session_state.pop("ceria_result", None)
     st.session_state.pop("ceria_run_requested", None)
     st.session_state.pop("cu_ceria_result_identity", None)
+    st.session_state.pop("x3b1_result", None)
 
 
 def change_data():
@@ -93,7 +99,7 @@ def _defaults(example=None):
     return conditions
 
 
-def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=False):
+def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=False, source_label=UPLOAD_SOURCE):
     clear_result()
     teaching = example is not None
     try:
@@ -105,6 +111,10 @@ def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=Fals
                 raise ValueError("The published BM16 .xy uses degrees 2theta in column 0 and counts in column 1. "
                                  "Select degrees and use automatic column selection for this file.")
             columns = (0, 1)
+        fingerprint = hashlib.sha256(content + repr((name, angle_unit, columns, teaching, guided_ceria)).encode()).hexdigest()
+        if fingerprint == st.session_state.get("workflow_data", {}).get("identity"):
+            _stage(2)
+            st.rerun()
         with st.status("Loading pattern and finding candidate reflections…", expanded=True) as status:
             pattern, candidates, baseline = prepare_pattern(content, angle_unit, columns, name)
             if example and "centers_deg" in example:
@@ -112,10 +122,10 @@ def _load(content, name, angle_unit, columns, *, example=None, guided_ceria=Fals
             elif example and "two_theta_center_deg" in example:
                 candidates = np.array([example["two_theta_center_deg"]])
             status.update(label="Data loaded", state="complete", expanded=False)
-        fingerprint = hashlib.sha256(content + repr((name, angle_unit, columns, teaching, guided_ceria)).encode()).hexdigest()
         st.session_state["workflow_data"] = {"pattern":pattern, "candidates":candidates,
             "baseline":baseline, "identity":fingerprint, "teaching":teaching,
-            "angle_unit":angle_unit, "name":name, "example":example, "guided_ceria":guided_ceria}
+            "angle_unit":angle_unit, "name":name, "example":example, "guided_ceria":guided_ceria,
+            "source_label": source_label}
         if matched_ceria:
             st.session_state["workflow_data"]["ceria_content"] = content
         st.session_state["workflow_conditions"] = _defaults(example)
@@ -137,11 +147,12 @@ def _load_trial(root, source):
             record = ceria_cu.load_recorded_comparison(root / "examples" / "ceria_cu")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             LOG.warning("Could not verify the recorded Cu ceria comparison: %s", exc)
-            st.error("The recorded Cu comparison could not be verified. Try another sample or open the original round-robin data.")
-            st.link_button("Open the round-robin data", ceria_cu.DATASET_URL)
+            st.error("The recorded Cu comparison could not be verified. Try another example or "
+                     f"[open the original round-robin data]({ceria_cu.DATASET_URL}).")
             return
         st.session_state["workflow_data"] = {
             "name": source, "angle_unit": "degrees", "teaching": False, "cu_ceria": record,
+            "source_label": source,
         }
         st.session_state.pop("workflow_conditions", None)
         st.session_state.pop("workflow_peak", None)
@@ -155,9 +166,9 @@ def _load_trial(root, source):
         except (OSError, ValueError) as exc:
             LOG.warning("Could not load the public ceria example: %s", exc)
             st.error("The original ceria file is temporarily unavailable or could not be verified. "
-                     "Retry, or download the original XY below and choose Upload your own pattern.")
+                     f"Retry, or [download the original XY]({ceria.SOURCE + ceria.SAMPLE_NAME}) and choose Upload your own pattern.")
             return
-        _load(content, CERIA_TRIAL, "degrees", None, guided_ceria=True)
+        _load(content, CERIA_TRIAL, "degrees", None, guided_ceria=True, source_label=source)
         return
 
     stem = TRIAL_FILES[source]
@@ -170,7 +181,7 @@ def _load_trial(root, source):
         st.error("This bundled sample could not be loaded. Try another sample.")
         return
     name = "Synthetic 40 nm teaching example · seed 534" if stem == "synthetic_40nm_gaussian" else source
-    _load(content, name, "degrees", None, example=example)
+    _load(content, name, "degrees", None, example=example, source_label=source)
 
 
 def _sample_downloads(root):
@@ -188,37 +199,11 @@ def _sample_downloads(root):
                                                metadata_path.name, "application/json", key=f"sample_json_{stem}")
 
 
-def _request_trial():
-    st.session_state["trial_selected"] = True
-    st.session_state.pop("workflow_problem", None)
-
-
-def _choose_single_peak_trial():
-    st.session_state["workflow_source"] = SINGLE_PEAK_TRIAL
-    _request_trial()
-
-
-def _load_step(root):
-    st.subheader("1 · Choose data")
-    st.caption("XRD peak widths can estimate **coherent-domain size**. " + COHERENT_DOMAIN_NOTE)
-    source = st.selectbox("Data source", (UPLOAD_SOURCE, CERIA_TRIAL, ceria_cu_ui.TRIAL_LABEL, *TRIAL_FILES),
-                          key="workflow_source", on_change=_request_trial)
-    selected = st.session_state.pop("trial_selected", False)
-    if loaded := st.session_state.get("workflow_data"):
-        st.caption(f"Loaded data · {loaded['name']} · 2θ in {loaded['angle_unit']}")
-        st.button("Continue with loaded data", on_click=_stage, args=(2,))
-    if source != UPLOAD_SOURCE:
-        if st.button("Load selected sample", type="primary") or selected:
-            _load_trial(root, source)
-        if st.session_state.get("workflow_problem"):
-            show_problem(*st.session_state["workflow_problem"])
-        _sample_downloads(root)
-        return
-
+def _render_file_upload():
+    st.caption("One scan can give peak widths and, when the conditions support it, a coherent-domain size estimate.")
     file = st.file_uploader("XRD file · diffraction angle (2θ) and intensity", type=["csv", "txt", "xy", "dat"])
     angle_unit = st.selectbox("Angle unit in your file (2θ)", ["degrees", "radians"],
                              help="Use the unit from your export so peak positions and widths are read correctly.")
-    load_requested = st.button("Load uploaded data", type="primary")
     columns = None
     if file is not None:
         with st.expander("Choose file columns (optional)"):
@@ -227,7 +212,7 @@ def _load_step(root):
                 a, b = st.columns(2)
                 columns = (int(a.number_input("Angle column (zero based)", 0, 20, 0)),
                            int(b.number_input("Intensity column (zero based)", 0, 20, 1)))
-    if load_requested:
+    if st.button("Analyze", type="primary"):
         if file is None:
             st.session_state["workflow_problem"] = ("missing_file", "")
         elif Path(file.name).suffix.lower() not in {".csv", ".txt", ".xy", ".dat"}:
@@ -236,15 +221,46 @@ def _load_step(root):
             _load(file.getvalue(), file.name, angle_unit, columns)
     if st.session_state.get("workflow_problem"):
         show_problem(*st.session_state["workflow_problem"])
-    st.button("Try 40 nm example", on_click=_choose_single_peak_trial)
-    st.caption("The 40 nm example is simulated. For a lab scan, choose Measured ceria under Data source.")
+
+
+def _load_step(root):
+    st.subheader("1 · Choose an XRD pattern")
+    st.caption("Upload your own file or choose an example from Data source.")
+    sources = (UPLOAD_SOURCE, CERIA_TRIAL, ceria_cu_ui.TRIAL_LABEL, *TRIAL_FILES)
+    if st.session_state.get("show_research_tools", False):
+        sources += (x3b1_ui.EXAMPLE_LABEL,)
+    loaded_source = (st.session_state.get("workflow_data") or {}).get("source_label")
+    if st.session_state.get("workflow_source") not in sources:
+        st.session_state.pop("workflow_source", None)
+    source = st.selectbox(
+        "Data source", sources, index=sources.index(loaded_source) if loaded_source in sources else 0,
+        key="workflow_source", on_change=change_data,
+    )
+    if source == x3b1_ui.EXAMPLE_LABEL:
+        x3b1_ui.render_entry(_load_x3b1_pair)
+    elif source == UPLOAD_SOURCE:
+        _render_file_upload()
+    else:
+        if st.button("Analyze", type="primary"):
+            _load_trial(root, source)
+        if problem := st.session_state.get("workflow_problem"):
+            show_problem(*problem)
+
+
+def _load_x3b1_pair(pair, *, manual):
+    change_data()
+    st.session_state["workflow_data"] = {
+        "name": x3b1_ui.EXAMPLE_LABEL, "angle_unit": "degrees", "teaching": False,
+        "x3b1_pair": pair, "x3b1_manual": manual, "source_label": x3b1_ui.EXAMPLE_LABEL,
+    }
+    _stage(2)
 
 
 def _measurement_fields(conditions, teaching, verified):
     if not teaching:
         st.markdown("**Required to continue**  \nAnalysis needs a verified wavelength and known scan geometry. "
                     "Use your instrument record, then review the peak shape and instrument broadening.")
-        st.caption("You can choose Unknown for the instrument width. Sample description, instrument name and phase names can stay blank.")
+        st.caption("Instrument calibration is optional. Sample description, instrument name and phase names can stay blank.")
     a, b = st.columns([2,1])
     prefix = "demo" if teaching else "upload"
     wl_value = a.number_input("Wavelength", min_value=.0001, value=conditions["wl_value"], format="%.6f", key=prefix+"_wavelength")
@@ -274,9 +290,13 @@ def _measurement_fields(conditions, teaching, verified):
     modes = ["Unknown", "Declared simplified constant width"]
     if not teaching:
         modes.extend(["Calibrated local reference width", "Calibrated width vs angle"])
+    reuse = conditions.pop("reused_calibration", False)
+    if reuse:
+        conditions.update(instrument_mode="Unknown", reference="", calibration_confirmed=False, calibration_table=None)
     prior_mode = conditions["instrument_mode"]
     instrument_mode = b.selectbox("Instrument broadening information", modes,
-                                   index=modes.index(prior_mode) if prior_mode in modes else 0)
+                                   index=modes.index(prior_mode) if prior_mode in modes else 0,
+                                   help="Unknown uses a matching saved calibration when available. Otherwise, use the observed peak widths for a preliminary size.")
     instrument, reference, confirmed = conditions["instrument"], conditions["reference"], conditions["calibration_confirmed"]
     calibration_table = conditions.get("calibration_table")
     calibration_error = None
@@ -306,12 +326,11 @@ def _measurement_fields(conditions, teaching, verified):
             st.caption("Using the calibration table previously loaded for this pattern.")
             if st.button("Remove retained calibration"):
                 calibration_table = None
-    else:
-        st.info("**Unknown instrument width is allowed.** Keep Unknown if you lack a reference width. "
-                "Peaks can still be fitted. Any size reported is preliminary and uncorrected.")
-    if instrument_mode in {"Calibrated local reference width","Calibrated width vs angle"}:
+    calibrated = instrument_mode in {"Calibrated local reference width","Calibrated width vs angle"}
+    confirmation_slot = None
+    if calibrated:
         reference = st.text_input("Reference identifier / calibration measurement",value=reference)
-        confirmed = st.checkbox("Calibration uses matching geometry, wavelength, selected angular range and the same pure profile; reference intrinsic width is negligible or removed",value=confirmed)
+        confirmation_slot = st.empty()
     reviewed = st.checkbox("I reviewed the peak shape and instrument broadening above", value=conditions.get("instrument_reviewed", False),
                            key="instrument_reviewed")
     size_dominated = st.checkbox("Assume size is the main cause of sample peak broadening", value=conditions["size_dominated"])
@@ -322,15 +341,39 @@ def _measurement_fields(conditions, teaching, verified):
                                 placeholder="Optional; leave blank if unknown", key="sample_material")
         instrument_name = st.text_input("Instrument / beamline", value=conditions.get("instrument_name", ""),
                                         placeholder="Optional", key="measurement_instrument")
+        setup_id = "" if teaching else st.text_input(
+            "Calibration setup ID", value=conditions.get("calibration_setup_id", ""),
+            key="calibration_setup_id",
+            placeholder="Optional · your lab's ID for this exact setup",
+            help="Use the same ID only for the same instrument, optics, radiation settings and scan configuration. "
+                 "A confirmed width-versus-angle table is reused for that setup during this session.",
+        ).strip()
         phases = st.text_input("Crystalline phases (comma separated)", value=conditions.get("phases", ""),
                                placeholder="Only if independently identified", key="measurement_phases")
         k = st.number_input("FWHM Scherrer shape factor K", min_value=.1, max_value=2., value=conditions["k"], step=.01,
                             help="Keep the default of 0.9 unless you have a justified value for your peak and size model.")
+    if calibrated:
+        applicable_widths = calibration_table if instrument_mode == "Calibrated width vs angle" else instrument
+        signature = (instrument_mode, reference, applicable_widths, profile, geometry, wl_value, wl_unit,
+                     verified, instrument_name, setup_id)
+        previous_signature = conditions.get("calibration_signature")
+        if previous_signature is not None and previous_signature != signature:
+            st.session_state["calibration_matches_conditions"] = False
+            confirmed = False
+        confirmed = confirmation_slot.checkbox(
+            "Calibration uses matching geometry, wavelength, selected angular range and the same pure profile; reference intrinsic width is negligible or removed",
+            value=confirmed, key="calibration_matches_conditions",
+        )
+        conditions["calibration_signature"] = signature if confirmed else None
+    else:
+        confirmed = False
+        conditions.pop("calibration_signature", None)
     conditions.update(material=material,wl_value=wl_value,wl_unit=wl_unit,verified=verified,
                       geometry=geometry,profile=profile,instrument_mode=instrument_mode,
                       instrument=instrument,reference=reference,calibration_confirmed=confirmed,
                       k=k,size_dominated=size_dominated,instrument_name=instrument_name,phases=phases,
-                      instrument_reviewed=reviewed,calibration_table=calibration_table)
+                      instrument_reviewed=reviewed,calibration_table=calibration_table,
+                      calibration_setup_id=setup_id)
     return calibration_error
 
 
@@ -409,6 +452,23 @@ def _review_conditions(data, conditions, teaching, example, single_sample):
     else:
         calibration_error = _measurement_fields(conditions, teaching, None)
     metadata = workflow_metadata(conditions)
+    setup_id = conditions.get("calibration_setup_id")
+    setup_key = None
+    if not teaching and setup_id and metadata["wavelength_nm"] and conditions["geometry"] in SUPPORTED_POWDER_GEOMETRIES:
+        setup_key = (setup_id, conditions["geometry"], round(metadata["wavelength_nm"], 10), conditions["profile"])
+    calibrations = st.session_state.get("confirmed_instrument_calibrations", {})
+    matching = calibrations.get(setup_key) if conditions["instrument_mode"] == "Unknown" else None
+    if matching:
+        angles = matching["calibration_table"]["angles_deg"]
+        x = data["pattern"].two_theta_deg
+        if x[-1] < angles[0] or x[0] > angles[-1]:
+            matching = None
+    if matching:
+        st.caption(f"Saved instrument calibration · {matching['reference']} · {angles[0]:g}–{angles[-1]:g}° 2θ. "
+                   "Applies to peaks in this range.")
+    elif conditions["instrument_mode"] == "Unknown":
+        st.info("**Unknown instrument width is allowed.** Without a matching calibration, "
+                "the default uses the observed peak width. Any size is preliminary and uncorrected.")
     if not teaching:
         _review_phase_match(data, conditions, metadata)
     problem = None
@@ -432,7 +492,7 @@ def _review_conditions(data, conditions, teaching, example, single_sample):
             "geometry": "Choose the scan geometry from your measurement record.",
             "instrument_review": "Tick the peak shape and instrument review box.",
             "calibration": "Enter the calibration reference and confirm the conditions match.",
-            "calibration_table": "Provide a valid instrument-width table or select Unknown.",
+            "calibration_table": "Provide a valid instrument-width table or select Unknown to continue.",
         }[problem[0]]
         st.caption(f"Before continuing · {next_action}")
     else:
@@ -442,6 +502,14 @@ def _review_conditions(data, conditions, teaching, example, single_sample):
         if problem:
             show_problem(*problem)
         else:
+            if matching:
+                conditions.update(matching, instrument_mode="Calibrated width vs angle", reused_calibration=True)
+            elif setup_key and conditions["instrument_mode"] == "Calibrated width vs angle":
+                calibrations[setup_key] = {
+                    "reference": conditions["reference"].strip(), "calibration_confirmed": True,
+                    "calibration_table": conditions["calibration_table"],
+                }
+                st.session_state["confirmed_instrument_calibrations"] = calibrations
             _stage(3)
             st.rerun()
     return metadata
@@ -490,20 +558,15 @@ def _ml_details(pattern, metadata):
         return
     result = predict_crystallite_size(pattern, metadata)
     with st.expander("ML applicability and complete diagnostics"):
-        st.caption("LPA-NN is unavailable for this input: validation/calibration evidence is incomplete, and different wavelengths or phases are unsupported. Use physics analysis only under its stated assumptions.")
+        st.caption("Experimental ML size estimates require independent reference sizes and a validated measurement setup. "
+                   "These compatibility checks are for the original Spinel checkpoint. "
+                   "The zirconia model has its own simulated examples in ML Demo.")
         st.caption("Edit the instrument identity and identified phases in Confirm conditions.")
         st.write(result.input_compatibility_status)
         st.dataframe(pd.DataFrame(result.compatibility_checks),hide_index=True,width="stretch")
         st.button("Predict with original LPA-NN",disabled=True)
         with st.expander("Structured ML result"):
             st.json(result.to_dict())
-
-
-def render_gsas_status():
-    st.info("GSAS-II refinement is unavailable for this upload. A full-pattern comparison "
-            "requires a confirmed phase structure (CIF), a matching calibrated instrument "
-            "profile (.instprm), and a verified GSAS-II recipe. Try the published BM16 "
-            "ceria pattern to see both methods on one page.")
 
 
 def _result(data, conditions, saved, line_plot):
@@ -513,16 +576,24 @@ def _result(data, conditions, saved, line_plot):
     st.subheader("3 · Result")
     st.button("Back to conditions", on_click=back_to_conditions)
     size = result["size_nm"]
+    st.caption("Data source: " + data["name"])
+    if size is not None:
+        scherrer = MethodOutcome(SCHERRER, size, detail=f"{result['category']} · {conditions['profile']} FWHM · one fitted reflection",
+                                 metric_label="Coherent-domain size")
+    elif fit.usable:
+        scherrer = MethodOutcome(SCHERRER, detail="The fitted width can include strain and defects. "
+                                 "Size-dominated broadening was not confirmed.",
+                                 next_step="Report the peak width or justify size dominance in Confirm conditions.")
+    else:
+        scherrer = MethodOutcome(SCHERRER, detail="The peak fit could not resolve a defensible width. "
+                                 + " ".join(fit.warnings),
+                                 next_step="Review the fit window and select a well-separated peak.")
+    _single_method_results(data, scherrer, conditions["k"])
     summary, chart = st.columns([2, 3])
     with summary:
-        if size is not None:
-            st.metric("Coherent-domain size", f"{size:.2f} nm")
-        elif fit.usable:
+        if size is None and fit.usable:
             st.markdown(f"**Observed peak width {fit.fwhm_deg:.5f}° (2θ FWHM)**")
-        method = "Scherrer" if size is not None else "Peak fit; size withheld"
-        st.write(f"**Method:** {method} · {conditions['profile']} FWHM")
         st.subheader(result["category"])
-        st.caption("Data source: "+data["name"])
         if size is not None:
             if conditions["instrument_mode"]=="Unknown":
                 st.warning("Important limit: instrumental broadening is unknown. This is an apparent, uncorrected size.")
@@ -558,8 +629,6 @@ def _result(data, conditions, saved, line_plot):
         clear_result()
         st.rerun()
     st.button("Change data",on_click=change_data)
-    with st.expander("Full-pattern refinement (GSAS-II)"):
-        render_gsas_status()
     with st.expander("Peak fit, residuals and numerical details"):
         st.caption(f"Fit R² {fit.r_squared:.5f} · Observed FWHM {fit.fwhm_deg:.5f}° on 2θ · {saved['elapsed_s']:.3f} s computation")
         line_plot(fit.x,{"Observed":fit.observed,"Joint peak + linear baseline fit":fit.fitted},data["name"])
@@ -582,6 +651,14 @@ def _result(data, conditions, saved, line_plot):
         }));
         </script>""".replace("RUN_TOKEN",str(saved["render_token"])),unsafe_allow_javascript=True)
     return result
+
+
+def _single_method_results(data, scherrer, shape_factor):
+    render_method_results(
+        scherrer, williamson_hall_outcome(single_reflection=True, teaching=data["teaching"]),
+        rietveld_outcome(synthetic=data["teaching"], few_candidates=len(data["candidates"]) < 2),
+        scherrer_k=shape_factor, lpa_nn=lpa_nn_outcome(teaching=data["teaching"]),
+    )
 
 
 def _nominal_window(data, center):
@@ -635,22 +712,31 @@ def _run_single(data, conditions, peak):
             result = execute_analysis(data, conditions, lower, upper, isolated)
         except (ValueError, TypeError, RuntimeError, FloatingPointError) as exc:
             status.update(label="Analysis needs your attention", state="error", expanded=False)
-            show_problem(error_kind(exc), str(exc))
-            return
+            problem = (error_kind(exc), str(exc))
         except Exception:
             LOG.exception("Peak analysis stopped unexpectedly")
             status.update(label="Analysis needs your attention", state="error", expanded=False)
-            show_problem("fit", "The numerical solver stopped before a defensible result was available.")
+            problem = ("fit", "The numerical solver stopped before a defensible result was available.")
+        else:
+            st.session_state["workflow_conditions"] = conditions
+            st.session_state["workflow_peak"] = peak
+            st.session_state["workflow_result"] = {"identity": analysis_identity(data, conditions, peak),
+                "result": result, "elapsed_s": perf_counter() - started, "status_requested_ms": feedback_ms,
+                "render_token": int(perf_counter() * 1_000_000_000)}
+            st.session_state["workflow_scroll_result"] = True
+            _stage(3)
+            status.update(label="Analysis complete", state="complete", expanded=False)
+            st.rerun()
             return
-        st.session_state["workflow_conditions"] = conditions
-        st.session_state["workflow_peak"] = peak
-        st.session_state["workflow_result"] = {"identity": analysis_identity(data, conditions, peak),
-            "result": result, "elapsed_s": perf_counter() - started, "status_requested_ms": feedback_ms,
-            "render_token": int(perf_counter() * 1_000_000_000)}
-        st.session_state["workflow_scroll_result"] = True
-        _stage(3)
-        status.update(label="Analysis complete", state="complete", expanded=False)
-        st.rerun()
+    show_problem(*problem)
+    if problem[0] == "instrument":
+        scherrer = MethodOutcome(SCHERRER, detail="The observed peak width could not be separated from "
+                                 "the instrument reference width.",
+                                 next_step="Check the reference width, its units and the peak profile.")
+    else:
+        scherrer = MethodOutcome(SCHERRER, detail="The selected reflection did not produce a usable size.",
+                                 next_step="Review the error above and inspect the selected reflection.")
+    _single_method_results(data, scherrer, conditions["k"])
 
 
 def _analysis_step(data, line_plot):
@@ -718,6 +804,13 @@ def _render_analysis_workflow(root, line_plot):
         _load_step(root)
         return None
     data = st.session_state["workflow_data"]
+    if "x3b1_pair" in data:
+        pair = data["x3b1_pair"]
+        if stage == 2:
+            x3b1_ui.render_conditions(pair, change_data, _stage)
+        else:
+            x3b1_ui.render_results(pair, back_to_conditions, change_data)
+        return None
     if record := data.get("cu_ceria"):
         def confirm_cu_comparison():
             st.session_state["cu_ceria_result_identity"] = record.identity

@@ -20,11 +20,10 @@ from physics.scherrer import scherrer_size_nm
 from xrd.ceria import _voigt_fwhm
 from xrd.ceria_cu import (
     ARTIFACTS, ASSETS, DATASET_URL, DOUBLET_RATIOS, GEOMETRY, PAPER_URL, SOURCE_DIGESTS, SOURCE_PAIRS, SOURCE_URL,
-    WAVELENGTHS_ANGSTROM, load_source_scans, sha256,
+    RECORDED_SCHERRER_SHAPE_FACTOR as SHAPE_FACTOR, WAVELENGTHS_ANGSTROM, load_source_scans, sha256,
 )
 
 
-SHAPE_FACTOR = 0.9
 CELL_A_SEED_ANGSTROM = 5.411
 REFLECTIONS = (
     ("111", 3), ("200", 4), ("220", 8), ("311", 11), ("222", 12),
@@ -259,7 +258,7 @@ def main():
         "schema_version": 1,
         "method": ("Paired Cu Kα doublet-aware Voigt fits on the measured angle grids. Subtract the annealed "
                    "reference Gaussian variance and Lorentzian half-width reflection by reflection."),
-        "size_definition": ("Apparent FWHM-based Scherrer coherent-domain size with K = 0.90, calculated from "
+        "size_definition": (f"Apparent FWHM-based Scherrer coherent-domain size with K = {SHAPE_FACTOR:.2f}, calculated from "
                             "the median corrected Voigt components scaled by cos θ. This size can include residual "
                             "strain broadening and differs from the publication's volume-weighted mean column length."),
         "reference": {"material": "Cubic CeO₂", "sample": "Broadened round-robin powder S1",

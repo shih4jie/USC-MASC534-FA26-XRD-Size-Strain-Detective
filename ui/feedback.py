@@ -5,7 +5,7 @@ import streamlit as st
 def show_problem(kind, detail=""):
     messages = {
         "missing_file": ("No file selected", "There is no measurement to load.",
-                         "Choose a CSV, TXT, XY or DAT file, then select Load uploaded data. "
+                         "Choose a CSV, TXT, XY or DAT file, then select Analyze. "
                          "To try an example, select it from Data source."),
         "file": ("This file could not be read", "The reader needs two numeric columns: 2theta and intensity.",
                  "Export a plain-text pattern with increasing angles and no missing values. For extra columns, open Choose file columns (optional) and select the angle and intensity columns."),

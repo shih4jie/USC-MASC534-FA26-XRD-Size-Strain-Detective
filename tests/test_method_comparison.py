@@ -40,7 +40,39 @@ def test_validation_dashboard_separates_experimental_and_synthetic_results():
     assert not app.exception
     assert any("Peak width measured" in message.value for message in app.warning)
     assert any("Size MAE and RMSE unavailable" in element.value for element in app.tabs[3].info)
+    fixed_k = next(section for section in app.tabs[3].expander
+                   if section.label == "Recorded comparison · two fixed Scherrer factors")
+    assert not fixed_k.proto.expanded
+    assert any("SRM 660b" in caption.value and "unavailable" in caption.value for caption in fixed_k.caption)
+    assert any("Fourier mean column lengths" in caption.value for caption in fixed_k.caption)
+    summary, peaks = (table.value for table in fixed_k.dataframe)
+    assert summary["K = 0.900 difference (nm)"].tolist() == [5.95, 18.30]
+    assert summary["K = 0.777 difference (nm)"].tolist() == [1.45, 1.81]
+    assert len(peaks) == 36 and peaks["Run"].nunique() == 9
+    assert set(peaks["Reflection"]) == {"010", "002", "110", "004"}
     app.selectbox(key="validation_dataset").select("Measured · Original Spinel patterns").run()
     assert not app.exception
     assert any("Size MAE and RMSE unavailable" in message.value and "no independent size labels" in message.value
                for message in app.tabs[3].warning)
+
+
+def test_validation_shows_published_pt_pairs_with_their_measurement_limits():
+    app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=90).run()
+    app.toggle(key="show_research_tools").set_value(True).run()
+    app.selectbox(key="validation_dataset").select("Measured · Pt/C XRD and STEM").run()
+    assert not app.exception
+
+    validation = app.tabs[3]
+    paired = validation.dataframe[0].value
+    assert paired.columns.tolist() == ["Laser speed (m/s)", "XRD domain (nm)", "STEM particle (nm)"]
+    assert list(paired.itertuples(index=False, name=None)) == [
+        (1.30, 1.6, 2.1), (1.08, 1.8, 2.1), (0.86, 2.2, 2.6), (0.65, 2.7, 3.6),
+        (0.43, 3.2, 3.9), (0.22, 4.2, 5.5), (0.11, 5.6, 6.0),
+    ]
+    assert any("Sauter mean particle diameter" in caption.value and "0.64 nm on average" in caption.value
+               and "no uncertainty" in caption.value
+               for caption in validation.caption)
+    assert any("raw XRD file" in message.value and "coherent-domain reference" in message.value
+               for message in validation.info)
+    assert any("Table S1" in element.value and "SMLL-22-e11035-s001.docx" in element.value
+               for element in validation.markdown)

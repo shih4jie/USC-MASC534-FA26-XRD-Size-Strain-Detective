@@ -1,0 +1,516 @@
+{
+  "beamline": "Brookhaven National Synchrotron Light Source X3B1",
+  "geometry": "Flat-plate parallel beam (analyzer detector)",
+  "wavelength_angstrom": 0.6998,
+  "source_url": "https://mysite.du.edu/~balzar/s-s_rr.htm",
+  "method_url": "https://doi.org/10.1107/S0021889804022551",
+  "beamline_optics_url": "https://mysite.du.edu/~balzar/Documents/AXRA_V40.PDF",
+  "sample_sha256": "e6ef89c8e52480ae709612396304af42e4896d8e9fcb3d4081a645be171dd41d",
+  "reference_sha256": "44c93fbbc069363bb863c1cd25f2077eb0f5a3754298bb8f896506258231b1c6",
+  "structure_sha256": "85bbb22414b3542647a683c144f3011e217fd49ec1edf0e82f4d1f3f7c515827",
+  "fit_limits_deg": [
+    12.0,
+    59.998
+  ],
+  "gsas_revision": "46b3d7b541d344f9506848c37b35737b1a87ddac",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "PyCifRW": "5.0.1"
+  },
+  "weighting": "Inverse square of the stated native counting standard deviation. Only acquired points inside each fit interval are used, with no resampling.",
+  "assumptions": [
+    "The GSAS-II Bragg-Brentano sample-parameter type is a flat-plate reflection carrier. The X3B1 beam is parallel. Parafocusing displacement, transparency and surface roughness are fixed at zero.",
+    "Source wavelength fixed, angular zero fitted separately for each scan, and polarization fixed to unity for horizontally polarized light in the vertical scattering geometry.",
+    "Cubic fluorite structure with fixed atom positions, occupancies and displacement factors.",
+    "Each scan has a refined scale, cubic lattice parameter and eight-term Chebyshev background.",
+    "The annealed S2 domain size is fixed at 10 \u00b5m to approximate negligible size broadening. The matched calibrated width terms are fixed in the S1 fit.",
+    "Microstrain is fixed to zero. Size-related broadening can absorb some unresolved microstrain or anisotropy."
+  ],
+  "size_definition": "GSAS-II isotropic profile size parameter in nm, with refined Gaussian\u2013Lorentzian mixing and microstrain fixed to zero.",
+  "status": "withheld",
+  "size_nm": null,
+  "review_reason": "The matched reference fit leaves large systematic residuals around the strongest low-angle peaks. The broadened fit also disagrees with the stated counting errors. A numerical size is available for research, but this evaluation does not establish a release-quality calibration.",
+  "next_step": "Verify the X3B1 reference profile with a converged fit constrained to physical widths. Check the low-angle residuals against the stated counting errors and document any scan-specific optics or intensity corrections before using the size.",
+  "calibration": {
+    "converged": true,
+    "svd_zero_count": 0,
+    "rwp_percent": 23.834813760584634,
+    "gof": 3.5142988381590943,
+    "points": 24000,
+    "weighted_residual_rms": 3.51312720990911,
+    "varied_parameters": [
+      "0::A0",
+      ":0:Back;0",
+      ":0:Back;1",
+      ":0:Back;2",
+      ":0:Back;3",
+      ":0:Back;4",
+      ":0:Back;5",
+      ":0:Back;6",
+      ":0:Back;7",
+      ":0:SH/L",
+      ":0:U",
+      ":0:W",
+      ":0:X",
+      ":0:Y",
+      ":0:Zero",
+      ":0:Scale"
+    ],
+    "absolute_correlation_at_least_0_90": [
+      {
+        "parameters": [
+          ":0:X",
+          ":0:Y"
+        ],
+        "correlation": -0.9052341466987228
+      }
+    ],
+    "cell_a_angstrom": 5.410877023100124,
+    "zero_deg": 0.0002558833594250632,
+    "low_angle_residual_half_window_deg": 0.04,
+    "first_four_reflection_residuals": [
+      {
+        "hkl": "111",
+        "center_deg": 12.862056840065726,
+        "points": 40,
+        "weighted_residual_rms": 37.87089955018691
+      },
+      {
+        "hkl": "200",
+        "center_deg": 14.862251290827313,
+        "points": 40,
+        "weighted_residual_rms": 13.982832106364535
+      },
+      {
+        "hkl": "220",
+        "center_deg": 21.078072094863167,
+        "points": 40,
+        "weighted_residual_rms": 12.216689844026712
+      },
+      {
+        "hkl": "311",
+        "center_deg": 24.769478025552665,
+        "points": 40,
+        "weighted_residual_rms": 9.607872155493013
+      }
+    ],
+    "instrument_parameters": {
+      "U": 6.530827363845157,
+      "V": 0.0,
+      "W": -0.06240224800653283,
+      "X": 0.44053040507479246,
+      "Y": -0.43359862921811354,
+      "Z": 0.0,
+      "SH/L": 0.022561092298237873,
+      "Polariz.": 1.0
+    },
+    "minimum_gaussian_variance_centideg_sq": 0.009743150567563093,
+    "minimum_lorentzian_fwhm_centideg": 0.2583473751346801
+  },
+  "sample_fit": {
+    "converged": true,
+    "svd_zero_count": 0,
+    "rwp_percent": 14.516949927804237,
+    "gof": 4.016776934788275,
+    "points": 4800,
+    "weighted_residual_rms": 4.011333861442788,
+    "varied_parameters": [
+      "0::A0",
+      "0:0:Size;mx",
+      "0:0:Size;i",
+      ":0:Back;0",
+      ":0:Back;1",
+      ":0:Back;2",
+      ":0:Back;3",
+      ":0:Back;4",
+      ":0:Back;5",
+      ":0:Back;6",
+      ":0:Back;7",
+      ":0:Zero",
+      ":0:Scale"
+    ],
+    "absolute_correlation_at_least_0_90": [],
+    "cell_a_angstrom": 5.413830946406965,
+    "zero_deg": 0.0193002684899659,
+    "low_angle_residual_half_window_deg": 0.35,
+    "first_four_reflection_residuals": [
+      {
+        "hkl": "111",
+        "center_deg": 12.87405390639821,
+        "points": 70,
+        "weighted_residual_rms": 16.10624204222494
+      },
+      {
+        "hkl": "200",
+        "center_deg": 14.873140857279788,
+        "points": 70,
+        "weighted_residual_rms": 8.239830786781049
+      },
+      {
+        "hkl": "220",
+        "center_deg": 21.08548451821449,
+        "points": 70,
+        "weighted_residual_rms": 3.188362302075526
+      },
+      {
+        "hkl": "311",
+        "center_deg": 24.77479338958663,
+        "points": 70,
+        "weighted_residual_rms": 3.630898077516623
+      }
+    ],
+    "exploratory_size_nm": 24.73316166186555,
+    "lorentzian_mixing": 0.4721817040607198
+  },
+  "sensitivity_fit": {
+    "fit_limits_deg": [
+      26.25,
+      59.998
+    ],
+    "purpose": "Exclude the five lowest-angle fluorite reflections and change the reference width model.",
+    "calibration": {
+      "converged": true,
+      "svd_zero_count": 0,
+      "rwp_percent": 22.161758802946075,
+      "gof": 2.882281947526929,
+      "points": 16875,
+      "weighted_residual_rms": 2.8810006485316157,
+      "varied_parameters": [
+        "0::A0",
+        ":0:Back;0",
+        ":0:Back;1",
+        ":0:Back;2",
+        ":0:Back;3",
+        ":0:Back;4",
+        ":0:Back;5",
+        ":0:Back;6",
+        ":0:Back;7",
+        ":0:SH/L",
+        ":0:W",
+        ":0:X",
+        ":0:Y",
+        ":0:Zero",
+        ":0:Scale"
+      ],
+      "absolute_correlation_at_least_0_90": [
+        {
+          "parameters": [
+            "0::A0",
+            ":0:Zero"
+          ],
+          "correlation": -0.9345448139997615
+        },
+        {
+          "parameters": [
+            ":0:SH/L",
+            ":0:Zero"
+          ],
+          "correlation": 0.9546806048093625
+        },
+        {
+          "parameters": [
+            ":0:X",
+            ":0:Y"
+          ],
+          "correlation": -0.9644968955503945
+        }
+      ],
+      "cell_a_angstrom": 5.410604092655796,
+      "zero_deg": -0.004162285427715448,
+      "low_angle_residual_half_window_deg": 0.04,
+      "first_four_reflection_residuals": [
+        {
+          "hkl": "400",
+          "center_deg": 29.979012226095087,
+          "points": 40,
+          "weighted_residual_rms": 15.914623938401684
+        },
+        {
+          "hkl": "331",
+          "center_deg": 32.74155115623297,
+          "points": 40,
+          "weighted_residual_rms": 15.274638288942477
+        },
+        {
+          "hkl": "420",
+          "center_deg": 33.61715958488295,
+          "points": 40,
+          "weighted_residual_rms": 10.080392539895703
+        },
+        {
+          "hkl": "422",
+          "center_deg": 36.936504734395776,
+          "points": 40,
+          "weighted_residual_rms": 9.734100817280863
+        }
+      ],
+      "instrument_parameters": {
+        "U": 0.0,
+        "V": 0.0,
+        "W": 0.8183228785130094,
+        "X": -0.8144068626100606,
+        "Y": 3.836581252068555,
+        "Z": 0.0,
+        "SH/L": 0.008232228391687234,
+        "Polariz.": 1.0
+      },
+      "minimum_gaussian_variance_centideg_sq": 0.8183228785130094,
+      "minimum_lorentzian_fwhm_centideg": 0.058312982179273276
+    },
+    "sample_fit": {
+      "converged": true,
+      "svd_zero_count": 0,
+      "rwp_percent": 10.359033750704254,
+      "gof": 2.2222430335439647,
+      "points": 3375,
+      "weighted_residual_rms": 2.217959028753791,
+      "varied_parameters": [
+        "0::A0",
+        "0:0:Size;mx",
+        "0:0:Size;i",
+        ":0:Back;0",
+        ":0:Back;1",
+        ":0:Back;2",
+        ":0:Back;3",
+        ":0:Back;4",
+        ":0:Back;5",
+        ":0:Back;6",
+        ":0:Back;7",
+        ":0:Zero",
+        ":0:Scale"
+      ],
+      "absolute_correlation_at_least_0_90": [
+        {
+          "parameters": [
+            "0::A0",
+            ":0:Zero"
+          ],
+          "correlation": -0.9582095399462046
+        }
+      ],
+      "cell_a_angstrom": 5.411870876749701,
+      "zero_deg": -0.0015877493287601964,
+      "low_angle_residual_half_window_deg": 0.35,
+      "first_four_reflection_residuals": [
+        {
+          "hkl": "400",
+          "center_deg": 29.97440383480176,
+          "points": 70,
+          "weighted_residual_rms": 4.798862482175534
+        },
+        {
+          "hkl": "331",
+          "center_deg": 32.73624513139806,
+          "points": 70,
+          "weighted_residual_rms": 4.437593117791616
+        },
+        {
+          "hkl": "420",
+          "center_deg": 33.61163041175167,
+          "points": 70,
+          "weighted_residual_rms": 2.818442874631107
+        },
+        {
+          "hkl": "422",
+          "center_deg": 36.930119968393406,
+          "points": 70,
+          "weighted_residual_rms": 2.8294222836444907
+        }
+      ],
+      "exploratory_size_nm": 24.825778855155896,
+      "lorentzian_mixing": 0.5088279047572087
+    }
+  },
+  "rejected_calibration": {
+    "converged": false,
+    "svd_zero_count": 0,
+    "rwp_percent": 23.726251171892574,
+    "gof": 3.4978958946603496,
+    "points": 24000,
+    "weighted_residual_rms": 3.497125650671297,
+    "varied_parameters": [
+      "0::A0",
+      ":0:Back;0",
+      ":0:Back;1",
+      ":0:Back;2",
+      ":0:Back;3",
+      ":0:Back;4",
+      ":0:Back;5",
+      ":0:Back;6",
+      ":0:Back;7",
+      ":0:SH/L",
+      ":0:U",
+      ":0:V",
+      ":0:W",
+      ":0:X",
+      ":0:Y",
+      ":0:Z",
+      ":0:Zero",
+      ":0:Scale"
+    ],
+    "absolute_correlation_at_least_0_90": [
+      {
+        "parameters": [
+          ":0:U",
+          ":0:V"
+        ],
+        "correlation": -0.9604025540838167
+      },
+      {
+        "parameters": [
+          ":0:U",
+          ":0:W"
+        ],
+        "correlation": 0.9095075319045482
+      },
+      {
+        "parameters": [
+          ":0:V",
+          ":0:W"
+        ],
+        "correlation": -0.9844203566797384
+      },
+      {
+        "parameters": [
+          ":0:X",
+          ":0:Y"
+        ],
+        "correlation": -0.970688636096922
+      },
+      {
+        "parameters": [
+          ":0:X",
+          ":0:Z"
+        ],
+        "correlation": -0.9999037435971587
+      },
+      {
+        "parameters": [
+          ":0:Y",
+          ":0:Z"
+        ],
+        "correlation": 0.9675931816695503
+      }
+    ],
+    "cell_a_angstrom": 5.410878595772373,
+    "zero_deg": 0.00031350369702010355,
+    "low_angle_residual_half_window_deg": 0.04,
+    "first_four_reflection_residuals": [
+      {
+        "hkl": "111",
+        "center_deg": 12.862112064386503,
+        "points": 40,
+        "weighted_residual_rms": 39.12782484950997
+      },
+      {
+        "hkl": "200",
+        "center_deg": 14.862305939479917,
+        "points": 40,
+        "weighted_residual_rms": 15.164430395937224
+      },
+      {
+        "hkl": "220",
+        "center_deg": 21.07812493611351,
+        "points": 40,
+        "weighted_residual_rms": 8.405034162879897
+      },
+      {
+        "hkl": "311",
+        "center_deg": 24.769529776747454,
+        "points": 40,
+        "weighted_residual_rms": 7.700805553431555
+      }
+    ],
+    "instrument_parameters": {
+      "U": 10.729166649643078,
+      "V": -1.4900106677152472,
+      "W": -0.002194727452417917,
+      "X": -6.404975242972906,
+      "Y": 0.9452897043314892,
+      "Z": 6.761489203758091,
+      "SH/L": 0.022598328206415313,
+      "Polariz.": 1.0
+    },
+    "minimum_gaussian_variance_centideg_sq": -0.04027712525311444,
+    "minimum_lorentzian_fwhm_centideg": -0.08852336662556315,
+    "rejection": "Nonconverged calibration with nonpositive Gaussian and Lorentzian width components."
+  },
+  "exploratory_lebail_reference": {
+    "converged": false,
+    "svd_zero_count": 0,
+    "rwp_percent": 13.200287891028756,
+    "gof": 1.9148171964945138,
+    "points": 24000,
+    "weighted_residual_rms": 1.9456535735679004,
+    "varied_parameters": [
+      "0::A0",
+      ":0:Back;0",
+      ":0:Back;1",
+      ":0:Back;2",
+      ":0:Back;3",
+      ":0:Back;4",
+      ":0:Back;5",
+      ":0:Back;6",
+      ":0:Back;7",
+      ":0:SH/L",
+      ":0:U",
+      ":0:W",
+      ":0:X",
+      ":0:Y",
+      ":0:Zero",
+      ":0:Scale"
+    ],
+    "absolute_correlation_at_least_0_90": [
+      {
+        "parameters": [
+          ":0:X",
+          ":0:Y"
+        ],
+        "correlation": -0.9007631801578267
+      }
+    ],
+    "cell_a_angstrom": 5.410849240733782,
+    "zero_deg": 0.00021209168182392905,
+    "low_angle_residual_half_window_deg": 0.04,
+    "first_four_reflection_residuals": [
+      {
+        "hkl": "111",
+        "center_deg": 12.862079366890761,
+        "points": 40,
+        "weighted_residual_rms": 8.851664957100418
+      },
+      {
+        "hkl": "200",
+        "center_deg": 14.862284239825252,
+        "points": 40,
+        "weighted_residual_rms": 4.890759993680355
+      },
+      {
+        "hkl": "220",
+        "center_deg": 21.078137765941957,
+        "points": 40,
+        "weighted_residual_rms": 11.684846068482445
+      },
+      {
+        "hkl": "311",
+        "center_deg": 24.769563431524567,
+        "points": 40,
+        "weighted_residual_rms": 8.976854434908173
+      }
+    ],
+    "instrument_parameters": {
+      "U": 5.868747545640315,
+      "V": 0.0,
+      "W": -0.04674872224709308,
+      "X": 0.27998820479457065,
+      "Y": 0.47693803995574346,
+      "Z": 0.0,
+      "SH/L": 0.02259390419665915,
+      "Polariz.": 1.0
+    },
+    "minimum_gaussian_variance_centideg_sq": 0.018082746603996037,
+    "minimum_lorentzian_fwhm_centideg": 0.3316586660597253,
+    "rejection": "Free reflection intensities reduce the residual but the solver does not converge."
+  }
+}

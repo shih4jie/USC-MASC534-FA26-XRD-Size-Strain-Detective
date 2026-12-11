@@ -4,7 +4,10 @@ import numpy as np
 import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
-from tests.workflow_helpers import button, checkbox, load_example, load_trial, confirm_example, detailed_mode
+from tests.workflow_helpers import (
+    assert_method_results, assert_no_method_results, button, checkbox, confirm_example,
+    detailed_mode, load_example, load_trial,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -20,9 +23,17 @@ def test_initial_form_has_at_most_eight_controls_and_one_primary(monkeypatch):
     count=sum(len(main.get(kind)) for kind in kinds)
     assert count<=8
     assert sum(b.proto.type=="primary" for b in main.get("button"))==1
+    assert [b.label for b in main.button] == ["Analyze"]
     assert not a.metric and not a.exception
-    assert any("XRD peak widths can estimate **coherent-domain size**" in item.value
-               and "One grain can contain several coherent domains" in item.value for item in main.caption)
+    assert_no_method_results(a)
+    source = a.selectbox(key="workflow_source")
+    assert source.label == "Data source"
+    assert source.options[0] == "Upload your own pattern"
+    assert "Synthetic Gaussian single peak · 40 nm" in source.options
+    nodes = list(main)
+    assert nodes.index(source) < nodes.index(main.button[0])
+    assert nodes.index(main.get("file_uploader")[0]) < nodes.index(main.button[0])
+    assert not any("One grain can contain several coherent domains" in item.value for item in main.caption)
     assert not main.expander
     upload = BytesIO((ROOT / "examples/synthetic_40nm_gaussian.csv").read_bytes())
     upload.name = "test_scan.csv"
@@ -34,17 +45,24 @@ def test_initial_form_has_at_most_eight_controls_and_one_primary(monkeypatch):
     assert expanded_count == loaded_count + 2 and expanded_count <= 8 and not a.exception
 
 
-def test_example_shortcut_loads_the_labeled_sample_and_reports_its_limits():
+def test_example_loads_only_after_analyze_and_reports_its_limits():
     a = app()
-    shortcut = button(a, "Try 40 nm example")
-    assert shortcut.proto.type == "secondary"
-    shortcut.click().run()
+    a.selectbox(key="workflow_source").select("Synthetic Gaussian single peak · 40 nm").run()
+    assert a.session_state["workflow_stage"] == 1
+    assert "workflow_data" not in a.session_state
+    assert [item.label for item in a.tabs[0].button] == ["Analyze"]
+    assert not a.tabs[0].get("file_uploader")
+    assert_no_method_results(a)
+    button(a, "Analyze").click().run()
     assert a.session_state["workflow_stage"] == 2
     assert not a.checkbox(key="demo_wavelength_verified").value
     assert "Synthetic 40 nm" in a.session_state["workflow_data"]["name"]
     button(a, "Confirm and analyze sample").click().run()
     assert not a.exception and not a.error
     assert a.metric[0].value == "40.05 nm"
+    methods = assert_method_results(a, {"Scherrer": "40.05 nm"})
+    assert any("K = 0.777 · **34.58 nm**" in item.value and "K = 0.900 · **40.05 nm**" in item.value
+               for item in methods["Scherrer"].markdown)
     assert any(item.value == "Preliminary estimate" for item in a.subheader)
     assert any("instrument width is an assumed constant" in item.value for item in a.warning)
     assert any(item.value == "**Peak width to size**" for item in a.markdown)
@@ -62,7 +80,7 @@ def test_example_shortcut_loads_the_labeled_sample_and_reports_its_limits():
 
 def test_missing_file_has_reason_and_next_action():
     a=app()
-    button(a,"Load uploaded data").click().run()
+    button(a,"Analyze").click().run()
     assert not a.exception
     assert any("No file selected" in e.value and "Next:" in e.value for e in a.error)
 
@@ -72,7 +90,7 @@ def test_malformed_file_has_actionable_recovery(monkeypatch):
     upload.name="bad.csv"
     monkeypatch.setattr(st,"file_uploader",lambda *args,**kwargs:upload)
     a=app()
-    button(a,"Load uploaded data").click().run()
+    button(a,"Analyze").click().run()
     assert not a.exception and not a.metric
     assert any("could not be read" in e.value and "Next:" in e.value for e in a.error)
 
@@ -89,7 +107,7 @@ def test_upload_reads_declared_radian_angles_and_selected_columns(monkeypatch):
     checkbox(a, "Choose columns explicitly").check().run()
     next(field for field in a.number_input if field.label.startswith("Intensity column")).set_value(2)
     next(field for field in a.number_input if field.label.startswith("Angle column")).set_value(1)
-    button(a, "Load uploaded data").click().run()
+    button(a, "Analyze").click().run()
     assert not a.exception and not a.error
     pattern = a.session_state["workflow_data"]["pattern"]
     np.testing.assert_allclose(pattern.two_theta_deg, angles)
@@ -116,6 +134,8 @@ def test_instrument_correction_failure_is_explained():
     button(a,"Analyze").click().run()
     assert not a.exception and not a.metric
     assert any("Instrument correction is not valid" in e.value and "Next:" in e.value for e in a.error)
+    cards = assert_method_results(a, {})
+    assert any("instrument reference width" in item.value for item in cards["Scherrer"].caption)
 
 
 def test_bad_peak_fit_has_next_steps(monkeypatch):
@@ -125,7 +145,7 @@ def test_bad_peak_fit_has_next_steps(monkeypatch):
     stream=BytesIO(("2theta,intensity\n"+"\n".join(f"{a},{b}" for a,b in zip(x,y))).encode())
     stream.name="overlap.csv"
     monkeypatch.setattr(st,"file_uploader",lambda *args,**kwargs:stream)
-    a=app();button(a,"Load uploaded data").click().run()
+    a=app();button(a,"Analyze").click().run()
     a.checkbox(key="upload_wavelength_verified").check()
     a.selectbox(key="upload_geometry").select("Powder θ–2θ scan")
     a.checkbox(key="instrument_reviewed").check()
@@ -137,16 +157,20 @@ def test_bad_peak_fit_has_next_steps(monkeypatch):
     assert not a.exception and not a.metric
     assert any("peak does not support" in e.value and "Next:" in e.value for e in a.error)
     assert any("No peaks contributed to a size estimate" in node.proto.imgs[0].alt for node in a.get("image"))
+    cards = assert_method_results(a, {})
+    assert any("peak" in caption.value.lower() for caption in cards["Scherrer"].caption)
 
 
 def test_results_invalidated_when_editing_conditions_or_changing_data():
     a=confirm_example(load_example(app()))
     button(a,"Analyze").click().run()
     assert a.metric and not a.exception
-    assert any("Method:" in m.value and "Scherrer" in m.value for m in a.markdown)
+    cards = assert_method_results(a, {"Scherrer": "40.05 nm"})
+    assert any("Gaussian FWHM" in item.value for item in cards["Scherrer"].caption)
     assert any("assumed constant" in w.value for w in a.warning)
     button(a,"Back to conditions").click().run()
     assert not a.metric and "workflow_result" not in a.session_state
+    assert_no_method_results(a)
     a.number_input(key="demo_wavelength").set_value(.15).run()
     button(a,"Continue to analysis").click().run()
     button(a,"Analyze").click().run()
@@ -155,6 +179,7 @@ def test_results_invalidated_when_editing_conditions_or_changing_data():
     assert float(a.metric[0].value.split()[0])<40
     button(a,"Change data").click().run()
     assert not a.metric and "workflow_data" not in a.session_state
+    assert_no_method_results(a)
     assert a.selectbox(key="workflow_source").value == "Upload your own pattern"
     assert any(widget.label == "Angle unit in your file (2θ)" and widget.value == "degrees"
                for widget in a.selectbox)
@@ -196,7 +221,7 @@ def test_example_conditions_never_transfer_to_new_upload(monkeypatch):
     button(a,"Analyze").click().run()
     assert a.metric
     button(a,"Change data").click().run()
-    button(a,"Load uploaded data").click().run()
+    button(a,"Analyze").click().run()
     assert not a.exception and not a.metric
     assert a.number_input(key="upload_wavelength").value==pytest.approx(1.5406)
     assert a.selectbox(key="upload_wavelength_unit").value=="angstrom"
@@ -215,7 +240,9 @@ def test_builtin_sample_default_path_and_back_buttons():
     identity = a.session_state["workflow_data"]["identity"]
     button(a, "Back to data").click().run()
     assert a.session_state["workflow_stage"] == 1
-    button(a, "Continue with loaded data").click().run()
+    assert a.selectbox(key="workflow_source").value == "Synthetic Gaussian single peak · 40 nm"
+    assert_no_method_results(a)
+    button(a, "Analyze").click().run()
     assert a.session_state["workflow_data"]["identity"] == identity
     assert a.checkbox(key="demo_wavelength_verified").value
 
@@ -231,6 +258,11 @@ def test_builtin_sample_default_path_and_back_buttons():
     assert a.session_state["workflow_stage"] == 2
     assert a.session_state["workflow_data"]["identity"] == identity
     assert not a.metric and "workflow_result" not in a.session_state
+    button(a, "Back to data").click().run()
+    a.selectbox(key="workflow_source").select("Synthetic Gaussian six peaks · 80 nm").run()
+    assert a.session_state["workflow_stage"] == 1
+    assert "workflow_data" not in a.session_state and "workflow_conditions" not in a.session_state
+    assert_no_method_results(a)
 
 
 def test_single_peak_trial_uses_documented_defaults_in_one_click():
@@ -265,8 +297,12 @@ def test_selecting_six_peak_example_uses_its_simulated_conditions(profile):
     if profile == "Gaussian":
         assert result["summary"]["median_nm"] == pytest.approx(80, rel=.002)
         assert not any("The simulated size is" in c.value for c in a.caption)
+        cards = assert_method_results(a, {"Scherrer": f"{result['summary']['median_nm']:.2f} nm"})
+        assert any("additive Lorentzian widths" in item.value for item in cards["Williamson–Hall"].caption)
     else:
         assert a.metric[0].value == "56.48 nm"
+        assert any(m.label == "Coherent-domain size · Williamson–Hall" for m in a.metric)
+        assert_method_results(a, {"Scherrer": "56.48 nm", "Williamson–Hall": "80.00 nm"})
         assert any(c.value == note for c in a.caption)
         assert result["wh"]["result"]["size_nm"] == pytest.approx(80, rel=.003)
         assert result["wh"]["result"]["microstrain"] == pytest.approx(.0004, rel=.003)
@@ -281,7 +317,8 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
     synthetic = ["Synthetic Gaussian single peak · 40 nm", "Synthetic Gaussian six peaks · 80 nm",
                  "Synthetic Lorentzian six peaks · 80 nm"]
     assert a.selectbox(key="workflow_source").options == [
-        "Upload your own pattern", "Measured ceria · ESRF BM16 · Physics + GSAS-II",
+        "Upload your own pattern",
+        "Measured ceria · ESRF BM16 · Physics + GSAS-II",
         "Measured ceria · Compare two Cu instruments", *synthetic]
     guide_label = "Download illustrated guide (EN / 繁體中文)"
     landing_downloads = a.get("download_button")
@@ -290,7 +327,8 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
     assert not a.get("link_button")
     load_example(a)
     downloads = [item.proto.label for item in a.get("download_button")]
-    assert downloads == [guide_label] + [
+    assert downloads.count(guide_label) == 1
+    assert [label for label in downloads if label != guide_label] == [
         label for sample in synthetic for label in (sample, "Conditions (JSON)")
     ]
     assert [item.proto.label for item in a.get("link_button")] == ["Download original measured ceria (.xy)"]

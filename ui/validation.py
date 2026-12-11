@@ -11,6 +11,18 @@ LORENTZIAN = "Simulated · Lorentzian peak fits"
 GAUSSIAN = "Simulated · Gaussian peak fits"
 NIST = "Measured · NIST zinc oxide"
 SPINEL = "Measured · Original Spinel patterns"
+PT_STEM = "Measured · Pt/C XRD and STEM"
+
+# Goßler et al., Table S1. The paper reports all seven pairs at 0.14 W.
+PT_STEM_PAIRS = (
+    (1.30, 1.6, 2.1),
+    (1.08, 1.8, 2.1),
+    (0.86, 2.2, 2.6),
+    (0.65, 2.7, 3.6),
+    (0.43, 3.2, 3.9),
+    (0.22, 4.2, 5.5),
+    (0.11, 5.6, 6.0),
+)
 
 
 def _explain_size_errors():
@@ -130,10 +142,82 @@ def _render_zirconia_benchmark(results):
                                file_name=sensitivity_trials.name, mime="text/csv")
 
 
+def _render_pt_stem_comparison():
+    st.write("**Seven measured Pt/C samples.** The paper reports both XRD and STEM measurements for each sample. "
+             "All samples were prepared at 0.14 W laser power.")
+    st.dataframe(
+        pd.DataFrame(PT_STEM_PAIRS, columns=["Laser speed (m/s)", "XRD domain (nm)", "STEM particle (nm)"]),
+        hide_index=True,
+        column_config={
+            "Laser speed (m/s)": st.column_config.NumberColumn(format="%.2f"),
+            "XRD domain (nm)": st.column_config.NumberColumn(format="%.1f"),
+            "STEM particle (nm)": st.column_config.NumberColumn(format="%.1f"),
+        },
+    )
+    mean_difference = sum(stem - xrd for _, xrd, stem in PT_STEM_PAIRS) / len(PT_STEM_PAIRS)
+    st.caption("XRD Rietveld estimates coherent-domain size. STEM reports the Sauter mean particle diameter. "
+               "A particle can contain multiple domains. "
+               f"The STEM values are larger in all seven samples, by {mean_difference:.2f} nm on average. "
+               "Table S1 gives no uncertainty values.")
+    st.info("**Published comparison.** A file-by-file comparison needs a link from each STEM specimen to its raw XRD file. "
+            "The public archive lacks that mapping. Testing Scherrer accuracy also requires a coherent-domain reference.")
+    st.markdown("[Paper and Figure 3](https://doi.org/10.1002/smll.202511035) · "
+                "[Supporting data, Table S1 (Word)](https://pmc-oa-opendata.s3.amazonaws.com/"
+                "PMC12910419.1/SMLL-22-e11035-s001.docx)")
+
+
+def _render_nist_fixed_k(results):
+    path = results / "fixed_k_transfer_nist.csv"
+    if not path.is_file():
+        return
+    columns = {
+        "lot_nominal_nm": "Powder lot label (nm)",
+        "run": "Run",
+        "hkl": "Reflection",
+        "k0900_nm": "Apparent K = 0.900 (nm)",
+        "k0777_nm": "Apparent K = 0.777 (nm)",
+        "certified_fourier_area_column_nm": "Fourier area (nm)",
+        "certified_fourier_volume_column_nm": "Fourier volume (nm)",
+    }
+    try:
+        rows = pd.read_csv(path, usecols=[*columns, "fit_status"], dtype={"hkl": str})
+    except (OSError, ValueError):
+        return
+    usable = rows.loc[rows["fit_status"] == "usable", list(columns)]
+    usable = usable.dropna(subset=["k0900_nm", "k0777_nm", "certified_fourier_volume_column_nm"])
+    if usable.empty:
+        return
+
+    with st.expander("Recorded comparison · two fixed Scherrer factors"):
+        st.write(f"**{len(usable)} usable peak fits across {usable['run'].nunique()} measured scans and "
+                 f"{usable['lot_nominal_nm'].nunique()} ZnO powder lots.**")
+        st.caption("The Scherrer columns show apparent sizes from observed peak widths. "
+                   "Matched SRM 660b instrument-broadening correction was unavailable.")
+        st.caption("The certified values are area- and volume-weighted Fourier mean column lengths. "
+                   "Runs from the same powder lot share the same directional references.")
+
+        mean_differences = (
+            usable[["k0900_nm", "k0777_nm"]]
+            .sub(usable["certified_fourier_volume_column_nm"], axis="index")
+            .abs()
+            .groupby(usable["lot_nominal_nm"])
+            .mean()
+            .reset_index()
+            .rename(columns={"lot_nominal_nm": columns["lot_nominal_nm"],
+                             "k0900_nm": "K = 0.900 difference (nm)", "k0777_nm": "K = 0.777 difference (nm)"})
+        )
+        st.caption("Mean absolute difference from the certified volume-weighted column length (nm). "
+                   "These differences compare two size definitions. An accuracy test needs matching quantities and instrument correction.")
+        st.dataframe(mean_differences.round(2), hide_index=True)
+        st.caption("Individual reflections · the nominal lot sizes identify the two powders.")
+        st.dataframe(usable.rename(columns=columns).round(2), hide_index=True)
+        st.markdown("[NIST certificate and reference definitions](https://tsapps.nist.gov/srmext/certificates/1979.pdf)")
+
+
 def render_validation(root, line_plot):
     results = root / "validation/results"
     st.subheader("What has been tested?")
-    dataset = st.selectbox("Validation dataset", [SVQART_SIZE, GSAS_SIZE, LORENTZIAN, GAUSSIAN, NIST, SPINEL],
+    dataset = st.selectbox("Validation dataset", [SVQART_SIZE, GSAS_SIZE, LORENTZIAN, GAUSSIAN, NIST, PT_STEM, SPINEL],
                            index=0 if (results / "lpa_nn_size_benchmark.json").is_file() else 1,
                            key="validation_dataset")
     if dataset == LORENTZIAN:
@@ -207,6 +291,9 @@ def render_validation(root, line_plot):
         else:
             st.warning("The saved NIST zinc oxide analysis is unavailable.")
         st.caption("Scherrer and Williamson–Hall need supported broadening assumptions and calibration. Spinel LPA-NN targets a different phase and instrument.")
+        _render_nist_fixed_k(results)
+    elif dataset == PT_STEM:
+        _render_pt_stem_comparison()
     elif dataset == SVQART_SIZE:
         _render_published_size_benchmark(results)
     else:

@@ -35,9 +35,10 @@ def sha256(content):
     return hashlib.sha256(content).hexdigest()
 
 
-def measured_block(text, corrected=True):
+def measured_block(text, corrected=True, *, run_id=5866):
     """Reject unexpected structure; preserve released numeric precision/weights."""
-    suffix = "proc_str_wppm_11bmb_5866_corrected_angles_meas" if corrected else "meas_str_wppm_11bmb_5866_meas"
+    suffix = (f"proc_str_wppm_11bmb_{run_id}_corrected_angles_meas" if corrected
+              else f"meas_str_wppm_11bmb_{run_id}_meas")
     marker = "data_data_pd_" + suffix + "\n"
     if text.count(marker) != 1:
         raise ValueError("Expected exactly one pinned measured CIF block.")

@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from xrd import ceria_cu
+from .method_availability import GSAS_II, SCHERRER, WILLIAMSON_HALL, MethodOutcome, render_method_results
 
 
 TRIAL_LABEL = "Measured ceria · Compare two Cu instruments"
@@ -91,11 +92,24 @@ def render_comparison(record, back_to_conditions, change_data):
     st.subheader("3 · Compare Cu ceria sizes", anchor="cu-ceria-results")
     st.caption("Recorded refinement · Same CeO₂ powder measured on two Cu instruments")
     datasets = record.report["datasets"]
-    for column, data in zip(st.columns(2), datasets):
-        size = data["size_nm"]
-        column.metric(ceria_cu.INSTRUMENTS[data["id"]], f"{size:.2f} nm" if size is not None else "Size withheld")
-        column.caption(f"{data['n_reflections']} fitted reflections · Microstrain {data['strain']['status']}")
-    st.markdown("**Method · Apparent Scherrer coherent-domain size from paired Voigt fits**")
+    measurements = tuple((ceria_cu.INSTRUMENTS[data["id"]], data["size_nm"]) for data in datasets)
+    scherrer = MethodOutcome(
+        SCHERRER, detail="Apparent coherent-domain sizes from recorded paired Voigt fits.",
+        measurements=measurements,
+    )
+    williamson_hall = MethodOutcome(
+        WILLIAMSON_HALL, detail="The two Cu scans were corrected with mixed Voigt profiles. "
+                                "The linear fit requires additive Lorentzian widths.",
+        next_step="Use a validated mixed-profile size–strain fit for these peaks.",
+    )
+    rietveld = MethodOutcome(
+        GSAS_II, detail="Neither Cu scan has a verified GSAS-II full-pattern result.",
+        next_step="Calibrate a full-pattern recipe for each instrument. The measured BM16 example shows a verified refinement.",
+    )
+    render_method_results(scherrer, williamson_hall, rietveld, scherrer_k=ceria_cu.RECORDED_SCHERRER_SHAPE_FACTOR)
+    for data in datasets:
+        instrument = ceria_cu.INSTRUMENTS[data["id"]]
+        st.caption(f"{instrument} · {data['n_reflections']} fitted reflections · Microstrain {data['strain']['status']}")
     sizes = [data["size_nm"] for data in datasets]
     if all(size is not None for size in sizes):
         st.markdown(f"**Absolute size difference {abs(sizes[0] - sizes[1]):.2f} nm**")

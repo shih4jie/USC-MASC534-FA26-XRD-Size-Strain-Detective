@@ -1,0 +1,174 @@
+{
+  "fixed_factors": {
+    "k0900_nm": 0.9,
+    "k0777_nm": 0.777
+  },
+  "refit_performed": false,
+  "metric_definition": "Descriptive absolute and RMS differences between different size definitions. These are not validated size-accuracy metrics.",
+  "ceria": {
+    "reference_url": "https://journals.iucr.org/j/issues/2004/06/00/ks0213/index.html#T4",
+    "source_url": "https://mysite.du.edu/~balzar/s-s_rr.htm",
+    "n_independent_specimens": 1,
+    "calibration": "Each instrument's own annealed S2 reference, whose finite breadth is included in the subtraction.",
+    "reference_volume_numerical_difference": {
+      "k0900_nm": {
+        "mean_absolute_difference_nm": 4.296286794710669,
+        "root_mean_square_difference_nm": 4.358254490587059
+      },
+      "k0777_nm": {
+        "mean_absolute_difference_nm": 0.6957052183194978,
+        "root_mean_square_difference_nm": 0.8998209517469542
+      }
+    },
+    "fixed_reference_strain_sensitivity": {
+      "k0900_nm": {
+        "mean_absolute_difference_nm": 4.971286794710671,
+        "root_mean_square_difference_nm": 4.978410147597815
+      },
+      "k0777_nm": {
+        "mean_absolute_difference_nm": 1.2373775994335459,
+        "root_mean_square_difference_nm": 1.262297957883874
+      }
+    },
+    "rows": [
+      {
+        "instrument": "ESRF BM16",
+        "sample": "CeO2 round-robin S1",
+        "wavelength_angstrom": 0.39982,
+        "reflections_used": 4,
+        "reflections_attempted": 4,
+        "hkl": "111, 200, 220, 311",
+        "estimated_quantity": "Reference-corrected FWHM Scherrer apparent length",
+        "peak_model": "Median of four paired Voigt FWHM estimates.",
+        "k0900_nm": 27.22501084629654,
+        "k0777_nm": 23.504259363969346,
+        "reference_quantity": "Table 4 Rietveld volume-weighted domain length D_R",
+        "rietveld_volume_length_nm": 22.3,
+        "rietveld_reported_esd_nm": 0.1,
+        "rietveld_reference_strain_nm": 21.9
+      },
+      {
+        "instrument": "NSLS X3B1",
+        "sample": "CeO2 round-robin S1",
+        "wavelength_angstrom": 0.6998,
+        "reflections_used": 3,
+        "reflections_attempted": 17,
+        "hkl": "422, 333/511, 440",
+        "estimated_quantity": "Reference-corrected FWHM Scherrer apparent length",
+        "peak_model": "Median of screened paired Voigt FWHM estimates.",
+        "k0900_nm": 27.035372137197218,
+        "k0777_nm": 23.3405379451136,
+        "reference_quantity": "Table 4 Rietveld volume-weighted domain length D_R",
+        "rietveld_volume_length_nm": 23.6,
+        "rietveld_reported_esd_nm": 0.2,
+        "rietveld_reference_strain_nm": 22.4
+      },
+      {
+        "instrument": "Le Mans Cu",
+        "sample": "CeO2 round-robin S1",
+        "wavelength_angstrom": 1.5406,
+        "reflections_used": 16,
+        "reflections_attempted": 16,
+        "hkl": "111, 200, 220, 311, 222, 400, 331, 420, 422, 511 / 333, 440, 531, 442 / 600, 620, 533, 622",
+        "estimated_quantity": "Reference-corrected FWHM Scherrer apparent length",
+        "peak_model": "FWHM from the pooled, paired Voigt width components with the Cu doublet modeled.",
+        "k0900_nm": 27.211745348009067,
+        "k0777_nm": 23.492806817114495,
+        "reference_quantity": "Table 4 Rietveld volume-weighted domain length D_R",
+        "rietveld_volume_length_nm": 23.5,
+        "rietveld_reported_esd_nm": 0.2,
+        "rietveld_reference_strain_nm": 22.4
+      },
+      {
+        "instrument": "Birmingham Cu",
+        "sample": "CeO2 round-robin S1",
+        "wavelength_angstrom": 1.5406,
+        "reflections_used": 16,
+        "reflections_attempted": 16,
+        "hkl": "111, 200, 220, 311, 222, 400, 331, 420, 422, 511 / 333, 440, 531, 442 / 600, 620, 533, 622",
+        "estimated_quantity": "Reference-corrected FWHM Scherrer apparent length",
+        "peak_model": "FWHM from the pooled, paired Voigt width components with the Cu doublet modeled.",
+        "k0900_nm": 27.81301884733985,
+        "k0777_nm": 24.011906271536738,
+        "reference_quantity": "Table 4 Rietveld volume-weighted domain length D_R",
+        "rietveld_volume_length_nm": 22.7,
+        "rietveld_reported_esd_nm": 0.3,
+        "rietveld_reference_strain_nm": 22.7
+      }
+    ]
+  },
+  "nist_zno": {
+    "reference_url": "https://tsapps.nist.gov/srmext/certificates/1979.pdf",
+    "paper": "https://doi.org/10.6028/jres.125.020",
+    "archive_sha256": "1642638f56c36d7fd77929762638b794f3d3684e9bdc69301fc09496881d9544",
+    "fit_half_window_deg": 0.25,
+    "reflections": [
+      "010",
+      "002",
+      "110",
+      "004"
+    ],
+    "calibration": "Released measured rows use angle correction from SRM 660c. The matched SRM 660b instrument-breadth profiles from the certification study are unavailable. Instrument broadening remains in the reported widths.",
+    "note": "Runs within each powder lot share the same directional certified references.",
+    "lots_nominal_nm": {
+      "15": {
+        "usable_run_reflections": 20,
+        "n_runs": 5,
+        "n_distinct_certified_reflections": 4,
+        "median_apparent_estimates_nm": {
+          "k0900_nm": 32.767753155414226,
+          "k0777_nm": 28.289493557507612
+        },
+        "area_column_numerical_difference": {
+          "k0900_nm": {
+            "mean_absolute_difference_nm": 14.102109739174097,
+            "root_mean_square_difference_nm": 14.178063911041525
+          },
+          "k0777_nm": {
+            "mean_absolute_difference_nm": 9.602071408153638,
+            "root_mean_square_difference_nm": 9.687141008652537
+          }
+        },
+        "volume_column_numerical_difference": {
+          "k0900_nm": {
+            "mean_absolute_difference_nm": 5.952109739174096,
+            "root_mean_square_difference_nm": 5.975388184723213
+          },
+          "k0777_nm": {
+            "mean_absolute_difference_nm": 1.4520714081536361,
+            "root_mean_square_difference_nm": 1.5000634529092387
+          }
+        }
+      },
+      "60": {
+        "usable_run_reflections": 16,
+        "n_runs": 4,
+        "n_distinct_certified_reflections": 4,
+        "median_apparent_estimates_nm": {
+          "k0900_nm": 123.31420013977967,
+          "k0777_nm": 106.46125945400979
+        },
+        "area_column_numerical_difference": {
+          "k0900_nm": {
+            "mean_absolute_difference_nm": 51.876352583525204,
+            "root_mean_square_difference_nm": 52.04283881561108
+          },
+          "k0777_nm": {
+            "mean_absolute_difference_nm": 34.9978343971101,
+            "root_mean_square_difference_nm": 35.16774729236796
+          }
+        },
+        "volume_column_numerical_difference": {
+          "k0900_nm": {
+            "mean_absolute_difference_nm": 18.301352583525198,
+            "root_mean_square_difference_nm": 18.455486004355816
+          },
+          "k0777_nm": {
+            "mean_absolute_difference_nm": 1.8059670144185143,
+            "root_mean_square_difference_nm": 2.2675363490689624
+          }
+        }
+      }
+    }
+  }
+}

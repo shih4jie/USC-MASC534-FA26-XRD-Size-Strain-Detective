@@ -12,6 +12,7 @@ DATASET_URL = SOURCE_URL + "s-s_rr.htm"
 PAPER_URL = "https://journals.iucr.org/j/issues/2004/06/00/ks0213/index.html#T2"
 ASSETS = Path(__file__).resolve().parents[1] / "examples" / "ceria_cu"
 WAVELENGTHS_ANGSTROM = (1.5406, 1.5444)
+RECORDED_SCHERRER_SHAPE_FACTOR = 0.9
 GEOMETRY = "Flat-plate Bragg–Brentano"
 INSTRUMENTS = {"le_mans": "Le Mans", "birmingham": "Birmingham"}
 DOUBLET_RATIOS = {"le_mans": .48, "birmingham": .016}

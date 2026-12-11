@@ -16,16 +16,7 @@ APP_TITLE = "XRD Crystallite Size Analyzer"
 st.set_page_config(page_title=APP_TITLE,page_icon="🔬",layout="wide",
                    initial_sidebar_state="collapsed")
 st.title(APP_TITLE, anchor=False)
-illustrated_guide = ROOT / "docs" / "XRD_Size_Strain_Detective_Visual_Guide_EN_ZH.pdf"
-st.download_button(
-    "Download illustrated guide (EN / 繁體中文)",
-    data=illustrated_guide.read_bytes(),
-    file_name=illustrated_guide.name,
-    mime="application/pdf",
-    on_click="ignore",
-)
-research = st.toggle("Show research tools", key="show_research_tools",
-                     help="Show the ML demo, method comparison, and validation results.")
+research = st.session_state.get("show_research_tools", False)
 if research:
     analyze, explorer, compare, validation = st.tabs(
         ["Analyze My XRD", "ML Demo", "ML vs. Physics", "Validation"])
@@ -83,3 +74,15 @@ if research:
 
     with validation:
         render_validation(ROOT, line_plot)
+
+with st.expander("Guide and research tools"):
+    illustrated_guide = ROOT / "docs" / "XRD_Size_Strain_Detective_Visual_Guide_EN_ZH.pdf"
+    st.download_button(
+        "Download illustrated guide (EN / 繁體中文)",
+        data=illustrated_guide.read_bytes(),
+        file_name=illustrated_guide.name,
+        mime="application/pdf",
+        on_click="ignore",
+    )
+    st.toggle("Show research tools", key="show_research_tools",
+              help="Show the ML demo, method comparison, validation results, and the Brookhaven calibration example.")
