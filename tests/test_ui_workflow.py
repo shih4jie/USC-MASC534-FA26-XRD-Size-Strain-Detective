@@ -318,6 +318,7 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
                  "Synthetic Lorentzian six peaks · 80 nm"]
     assert a.selectbox(key="workflow_source").options == [
         "Upload your own pattern",
+        "Practice upload · DEMO file.csv",
         "Measured ceria · ESRF BM16 · Physics + GSAS-II",
         "Measured ceria · Compare two Cu instruments", *synthetic]
     guide_label = "Download illustrated guide (EN / 繁體中文)"
@@ -332,6 +333,38 @@ def test_public_downloads_offer_the_guide_and_size_examples(monkeypatch, tmp_pat
         label for sample in synthetic for label in (sample, "Conditions (JSON)")
     ]
     assert [item.proto.label for item in a.get("link_button")] == ["Download original measured ceria (.xy)"]
+
+
+def test_practice_download_uses_regular_upload_workflow(monkeypatch):
+    sample = (ROOT / "examples/synthetic_40nm_gaussian.csv").read_bytes()
+    downloads = []
+    real_download = st.download_button
+
+    def capture_download(label, data, *args, **kwargs):
+        if label == "Download DEMO file.csv":
+            downloads.append((data, args, kwargs["on_click"]))
+        return real_download(label, data, *args, **kwargs)
+
+    monkeypatch.setattr(st, "download_button", capture_download)
+    a = app()
+    source = "Practice upload · DEMO file.csv"
+    a.selectbox(key="workflow_source").select(source).run()
+    assert downloads == [(sample, ("DEMO file.csv", "text/csv"), "ignore")]
+    assert not a.exception and "workflow_data" not in a.session_state
+    assert a.tabs[0].get("file_uploader") and a.tabs[0].get("download_button")
+
+    upload = BytesIO(sample)
+    upload.name = "DEMO file.csv"
+    monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: upload)
+    a.run()
+    button(a, "Analyze").click().run()
+    assert not a.exception and a.session_state["workflow_stage"] == 2
+    loaded = a.session_state["workflow_data"]
+    assert loaded["name"] == "DEMO file.csv"
+    assert loaded["source_label"] == source
+    assert loaded["example"] is None and not loaded["teaching"]
+    button(a, "Back to data").click().run()
+    assert a.selectbox(key="workflow_source").value == source
 
 
 def test_open_width_only_trial_returns_to_data_selection():
