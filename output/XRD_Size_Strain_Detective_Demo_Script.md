@@ -4,9 +4,8 @@
 
 **Before recording / 錄影前**
 
-- 在最新版網頁開啟新的 **Analyze My XRD** 工作階段。先確認 **Data source** 有 **DEMO file.csv · Built-in 40 nm example**，並在 **Validation** 確認 **Measured · Pt/C XRD and STEM**。錄影時直接選內建的 **40 nm** 合成圖譜。
-- 將 **Show research tools** 關閉，回到頁首，關閉個人分頁與通知。每行【中文操作】之後接要朗讀的英文。按提示操作，同時念下方英文；切換畫面後留一拍，讓觀眾讀到數字。
-- 錄影前試跑 **Measured ceria · Compare two Cu instruments**。若示範時載入失敗，切到同一流程的已驗證畫面，念「Here is the saved comparison for these same two published scans.」
+- 在公開網站開啟新的 **Analyze My XRD** 工作階段，回到頁首。開始時只看得到 **Analyze My XRD** 頁籤。錄影時直接選內建的 **40 nm** 合成圖譜。
+- 中文提示是操作，英文是照念旁白。每頁左上方是錄影時間。提前念完就停在該段結果，讓觀眾看清楚，到下一段的時間再切畫面。
 
 ## 00:00–00:40 · What can a broad XRD peak tell us?
 
@@ -22,7 +21,7 @@ Welcome to XRD Size–Strain Detective. I’m on **Analyze My XRD** in the **XRD
 
 The workflow has three steps, **1 Choose data**, **2 Confirm conditions**, and **3 Analyze**. We’ll start with a built-in scan under **Data source**. The result estimates the size of a coherent domain, a region of the lattice that diffracts together.
 
-## 00:40–01:30 · Load the built-in demonstration scan
+## 00:40–01:20 · Load the built-in demonstration scan
 
 **畫面操作**　在 **Data source** 選 **DEMO file.csv · Built-in 40 nm example**，指向 **Built-in synthetic scan with a 40 nm reference size**，再按 **Analyze**。等 **2 · Confirm conditions** 出現。
 
@@ -36,9 +35,9 @@ In **Data source**, I’ll select **DEMO file.csv · Built-in 40 nm example**. T
 
 I’ll click **Analyze** to load the built-in scan. When **2 · Confirm conditions** opens, I’ll check the demo settings before fitting the peak.
 
-## 01:30–02:50 · Confirm the conditions, select one peak, and analyze
+## 01:20–02:50 · Confirm the conditions, select one peak, and analyze
 
-**畫面操作**　確認預填的 **1.540600 angstrom**、**Powder θ–2θ scan**、**Gaussian**、**Declared simplified constant width** 和 **0.1000°**。勾選波長、儀器與尺寸主導的三項確認，保留預設 **K = 0.9**。按 **Continue to analysis**。在 **Review and choose peaks** 保留 **39.9925°** 的單一峰，捲到圖下方勾選峰分離，再按 **Analyze**。
+**畫面操作**　確認預填的 **1.540600 angstrom**、**Powder θ–2θ scan**、**Gaussian**、**Declared simplified constant width** 和 **0.1000°**。勾選三項確認。等 **Ready to continue**，按 **Continue to analysis**。在 **Review and choose peaks** 保留 **39.9925°**，捲到圖下方勾選峰分離。等 **Ready to analyze**，再按 **Analyze**。
 
 **English narration**
 
@@ -54,17 +53,17 @@ Under **Measurement geometry**, the demo uses **Powder θ–2θ scan**. I’ll k
 
 **Instrument broadening information** is set to **Declared simplified constant width**. The demo assumes **0.1000°** for **Instrument FWHM at this reflection (2theta degrees)**.
 
-**【勾兩項並繼續】確認峰形、儀器及尺寸主導；選填留空、K 保留預設。**
+**【勾兩項並繼續】確認峰形、儀器及尺寸主導。看到 Ready to continue 再按 Continue to analysis。**
 
-I’ll check **I reviewed the peak shape and instrument broadening above** and **Assume size is the main cause of sample peak broadening**. I’ll leave the optional details blank, keep **K = 0.9**, and click **Continue to analysis**.
+I’ll check **I reviewed the peak shape and instrument broadening above** and **Assume size is the main cause of sample peak broadening**. When I see **Ready to continue**, I’ll click **Continue to analysis**.
 
 **【選峰】保留 Automatic multi-peak，只留 39.9925° 的主峰。**
 
 I’ll keep **Automatic multi-peak**. In **Review and choose peaks**, I’ll keep only **39.9925°** under **Candidate peaks to include**. That’s the main peak near **40°**.
 
-**【捲到圖下方】勾選峰分離確認，再按 Analyze。**
+**【捲到圖下方】勾選峰分離確認。看到 Ready to analyze 再按 Analyze。**
 
-Below the graph, I’ll check **I checked that each selected peak is separate and has no unresolved doublet**, then click **Analyze**.
+Below the graph, I’ll check **I checked that each selected peak is separate and has no unresolved doublet**. Once I see **Ready to analyze**, I’ll click **Analyze**.
 
 ## 02:50–03:40 · Read the size and the corrected peak width
 
@@ -76,43 +75,35 @@ Below the graph, I’ll check **I checked that each selected peak is separate an
 
 In **Analysis results**, **Scherrer** gives **40.05 nm** at **K = 0.900**. The same peak gives **34.58 nm** at **K = 0.777**. The size is a **Preliminary estimate** because the instrument width is assumed.
 
-**【往下捲並指向】Peak width to size，指 Corrected 峰寬、公式和上方峰位。**
+**【往下捲並指向】先指圖上 40° 的峰，再指 Peak width to size 的 Corrected 0.21107° 和公式。**
 
-Under **Peak width to size**, the Gaussian correction subtracts the squared instrument width from the squared observed width, then takes the square root. Scherrer uses that corrected width in radians to estimate size. The peak’s position near **40°** tells us about the spacing between lattice planes through Bragg’s law.
+The peak at about **40°** tells us about lattice spacing through Bragg’s law. Under **Peak width to size**, Gaussian correction gives **0.21107°**. We subtract the squared instrument width from the squared observed width and take the square root. Scherrer uses the corrected width in radians to estimate coherent-domain size.
 
 ## 03:40–05:00 · See size, strain, and instrument broadening separately
 
-**畫面操作**　在頁底展開 **Guide and research tools**，開啟 **Show research tools**。回到頁首，點 **ML Demo** → **Physics simulator and synthetic parameter exploration**。選 **Size dominated**，保持 **Gaussian**、反射位置 **40°** 及波長 **0.15406 nm**。依序將 **Coherent domain size (nm)** 從 **20** 改為 **100**、**Microstrain (dimensionless)** 從 **0.0001** 改為 **0.0030**、**Instrument FWHM (2theta degrees)** 從 **0.03** 改為 **0.30**。每次只調一項，指表格 **Observed**。
+**畫面操作**　展開 **Guide and research tools**，開啟 **Show research tools**。回頁首點 **ML Demo**，展開 **Physics simulator and synthetic parameter exploration**。保留 **Size dominated**、**Gaussian**、**40°**、**0.15406 nm** 與噪聲 **0**。一次移動一個滑桿，放開後等表格更新。用 **Observed** 那列比較，滑桿接近目標即可，英文讀約值。
 
 **English narration**
 
-**【往頁底捲】展開 Guide and research tools，開啟 Show research tools。**
+**【展開】Guide and research tools → 開啟 Show research tools → 回頁首點 ML Demo。**
 
-At the bottom, I’ll expand **Guide and research tools** and turn on **Show research tools**.
+I’ll open **Guide and research tools**, turn on **Show research tools**, and go back to the top to click **ML Demo**.
 
-**【回頁首點擊】ML Demo，展開物理模擬器。**
+**【展開】Physics simulator and synthetic parameter exploration。保留 Size dominated 與 Gaussian，捲到第一張圖下方。**
 
-Back at the top, I’ll click **ML Demo** and expand **Physics simulator and synthetic parameter exploration**.
+I’ll open **Physics simulator and synthetic parameter exploration**. With **Size dominated** and **Gaussian**, the **Observed** row starts at about **0.424 degrees**.
 
-**【選擇與確認】Size dominated、Gaussian、0.15406 nm、40°；噪聲維持 0。**
+**【調尺寸】Coherent domain size (nm) 移到約 100。放開後看 Observed。試跑值 0.0901°。**
 
-I’ll select **Size dominated** under **Physical regime**. I’ll keep **Convolution profile** at **Gaussian**, **Explorer wavelength (nm)** at **0.15406 nm**, **Reflection position (2theta degrees)** at **40°**, and **Noise sigma / amplitude** at zero.
+I’ll raise the **Coherent domain size** from twenty to about a hundred nanometers. The peak narrows to about **0.09 degrees**.
 
-**【往下捲並指表格】Observed 起始峰寬 0.424°。**
+**【調微應變】Microstrain (dimensionless) 移到約 0.0030。放開後看 Observed。試跑值 0.2658°。**
 
-I’ll scroll to **Observed**. The starting width is **0.424°** on the two-theta axis.
+Next I’ll raise **Microstrain** to about **0.003**. Variation in lattice spacing broadens the peak to about **0.27 degrees**.
 
-**【回到滑桿並調整】尺寸 20 → 100 nm；回表格指 Observed 的 0.090°。**
+**【調儀器並指表】Instrument FWHM (2theta degrees) 移到約 0.30°。放開後看 Observed。試跑值 0.3997°。**
 
-Back at the sliders, I’ll move **Coherent domain size (nm)** from **20** to **100**. The **Observed** row now reads **0.090°**.
-
-**【調整微應變】0.0001 → 0.0030；回表格指 Observed 的 0.266°。**
-
-I’ll raise **Microstrain (dimensionless)** from **0.0001** to **0.0030**. Microstrain reflects variation in lattice spacing. Back in **Observed**, the width is **0.266°**.
-
-**【調整儀器峰寬】0.03° → 0.30°；回表格指 Observed 的 0.400°。**
-
-I’ll raise **Instrument FWHM (2theta degrees)** from **0.03°** to **0.30°**, then return to **Observed**. The width is **0.400°**. A single peak width can reflect several effects. The plot rescales, so I’m reading the table.
+I’ll raise **Instrument FWHM** to about **0.30 degrees**. The observed width is now about **0.40 degrees**. The table shows how size, strain, and the instrument can all affect one peak.
 
 ## 05:00–06:25 · Compare measured ceria on two Cu instruments
 
@@ -128,7 +119,7 @@ I’ll return to **Analyze My XRD**, scroll down, and click **Change data**. In 
 
 On **2 · Confirm conditions**, both scans use flat-plate Bragg–Brentano geometry. Here are the copper wavelengths, **1.5406 Å** and **1.5444 Å**. Le Mans has a second-line intensity ratio of **0.48**, while Birmingham has **0.016**. The fits account for both lines and use each instrument’s own annealed reference.
 
-**【勾選並點擊】確認量測條件與配對參考，按 Confirm and compare。**
+**【勾選並點擊】勾 I reviewed the published conditions and the matched reference scans。等 Confirm and compare 可按再點。**
 
 I’ll check **I reviewed the published conditions and the matched reference scans**, then click **Confirm and compare**.
 
@@ -146,7 +137,7 @@ On **3 · Compare Cu ceria sizes**, **Recorded refinement** marks the saved fits
 
 **Le Mans** and **Birmingham** measured the same powder. Their estimates, **27.21 nm** and **27.81 nm**, differ by **0.60 nm**. That shows how closely the instruments agree here.
 
-**【指向下方說明】自己的尖峰參考掃描、微應變未解析、初步估計。**
+**【指向差值上下】先指差值上方 Microstrain not resolved，再指下方黃色 Preliminary estimates 和參考掃描說明。**
 
 Each instrument used its own sharp reference scan to estimate its contribution to peak width. **Microstrain not resolved** is one reason the app says **Preliminary estimates**. Both estimates could still share a bias. To check their accuracy, we would need an independent coherent-domain size for this powder.
 
@@ -182,9 +173,9 @@ I’ll stay in **Validation** and change **Validation dataset** to **Simulated �
 
 Here is **LPA-NN Size · Official SVQART V1 test set**, with **7,997 held-out patterns**. The results are **MAE 1.284 nm** and **RMSE 1.977 nm**. RMSE gives larger errors more weight. The note reads **Simulation results only**.
 
-**【展開並指圖】預測值對照模擬參考值。**
+**【展開並指圖】點 Plots, training and error details，指左圖 Predicted size 對 Simulated size。**
 
-I’ll expand **Plots, training and error details** and point to the comparison of predicted sizes with the simulator’s reference sizes. To check measured zirconia, we would need compatible scans, documented conditions, and independent coherent-domain size references.
+I’ll expand **Plots, training and error details**. The left plot compares **Predicted size** with **Simulated size**. To check measured zirconia, we would need compatible scans, documented conditions, and independent coherent-domain size references.
 
 ## 09:25–10:00 · Close on the upload workflow
 
