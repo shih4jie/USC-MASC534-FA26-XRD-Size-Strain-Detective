@@ -1,0 +1,7 @@
+file,true_size_nm,Ka2,step_deg,unknown_nm,declared_0_06_deg_nm,signed_error_unknown_pct,signed_error_declared_pct,accepted_declared,detected
+calcite_synth_A_20nm_Ka12_step0.01.xy,20,True,0.01,19.239431,19.429185,-3.802843,-2.854074,4,7
+calcite_synth_B_50nm_Ka12_step0.01.xy,50,True,0.01,40.340301,42.147744,-19.319398,-15.704512,3,7
+calcite_synth_C_100nm_Ka12_step0.01.xy,100,True,0.01,59.336542,65.841846,-40.663458,-34.158154,1,7
+calcite_synth_D_50nm_Ka1only_step0.01.xy,50,False,0.01,47.400447,50.344921,-5.199106,+0.689842,3,7
+calcite_synth_E_50nm_Ka12_step0.02.xy,50,True,0.02,40.398873,42.200775,-19.202253,-15.598450,4,6
+calcite_synth_F_100nm_Ka1only_step0.01.xy,100,False,0.01,82.245052,101.379702,-17.754948,+1.379702,3,7

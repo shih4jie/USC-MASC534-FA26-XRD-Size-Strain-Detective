@@ -1,0 +1,7 @@
+file,true_size_nm,Ka2,step_deg,instrument_fwhm_deg,sample_fwhm_104_deg,observed_fwhm_104_deg
+calcite_synth_A_20nm_Ka12_step0.01.xy,20,True,0.01,0.06,0.4107,0.4151
+calcite_synth_B_50nm_Ka12_step0.01.xy,50,True,0.01,0.06,0.1643,0.1749
+calcite_synth_C_100nm_Ka12_step0.01.xy,100,True,0.01,0.06,0.0821,0.1017
+calcite_synth_D_50nm_Ka1only_step0.01.xy,50,False,0.01,0.06,0.1643,0.1749
+calcite_synth_E_50nm_Ka12_step0.02.xy,50,True,0.02,0.06,0.1643,0.1749
+calcite_synth_F_100nm_Ka1only_step0.01.xy,100,False,0.01,0.06,0.0821,0.1017

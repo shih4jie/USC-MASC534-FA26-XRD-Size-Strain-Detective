@@ -165,3 +165,23 @@ through the live browser upload control. See `example_workflow_status.md` and
 `validation/results/example_workflows.json`. This is not a result for the
 user's unprovided experimental scan. Original Spinel runtime and physics tests
 passed at that stage.
+
+## Independent testing and QA
+
+Van Phong Dong documented live-app checks with measured EICP calcite, an
+upload of synthetic case C, and a check of the stored LPA-NN predictions.
+The [reviewed QA report](Testing_QA_Report_XRD_Size_Strain_Detective_VPDong.pdf)
+identifies the observations from his original run. His measured scan lacks
+an independent domain-size reference.
+
+The December 13, 2026 rerun used all detected candidates from the
+[six simulated scans](../validation/independent_qa/). Run
+`python -m validation.independent_qa.reproduce` from the repository root.
+The script prints both uncorrected and declared-width estimates and checks
+that unconfirmed isolation withholds sizes. A separate stress test assumes
+isolation even for known doublets. With the declared 0.06° instrument width,
+the signed errors for single-line cases D and F were +0.69% and +1.38%.
+The blended case C gave −34.16%. Case E had four accepted peaks out of six
+detected (42.20 nm), versus five of seven in the earlier selection (41.0 nm).
+See the [rerun CSV](../validation/independent_qa/EXPECTED_app_results.csv)
+for the signed errors relative to each simulated size.

@@ -47,17 +47,17 @@ weights belong to the published LPA-NN work [1,2]; we claim no novel architectur
 
 Constructive interference of radiation scattered from lattice planes gives
 
-$$
-2d\sin\theta=n\lambda. \tag{1}
-$$
+```math
+2d\sin\theta = n\lambda \qquad (1)
+```
 
 Here d is interplanar spacing, θ is half the measured 2θ angle, λ is wavelength
 and n is integer diffraction order. Thus peak positions constrain lattice spacings.
 Finite coherent domains broaden diffraction lines approximately as
 
-$$
-D=\frac{K\lambda}{\beta_D\cos\theta}. \tag{2}
-$$
+```math
+D = \frac{K\lambda}{\beta_D\cos\theta} \qquad (2)
+```
 
 D and λ have the same length unit (nm here). β is **FWHM on the 2θ axis in
 radians**, not θ width or integral breadth. K=0.9 is an explicit illustrative
@@ -74,9 +74,9 @@ measured ceria workflow uses a separate reference-matched Voigt protocol.
 For additive Lorentzian size and strain breadths, the simplified isotropic
 uniform-deformation relation is
 
-$$
-\beta_{sample}\cos\theta=K\lambda/D+4\epsilon\sin\theta. \tag{3}
-$$
+```math
+\beta_{\mathrm{sample}}\cos\theta = \frac{K\lambda}{D} + 4\varepsilon\sin\theta \qquad (3)
+```
 
 The optional Williamson–Hall fit uses ≥3 identified, distinct same-phase
 reflections and rejects invalid intercepts/slopes. ε describes heterogeneous
@@ -473,6 +473,23 @@ independently characterized experimental samples is pending.
 [Structure entry](https://www.crystallography.net/cod/9016714.html) ·
 [GSAS-II simulation documentation](https://advancedphotonsource.github.io/GSAS-II-tutorials/Simulation/SimTutorial.htm)
 
+### Independent testing and QA
+
+Van Phong Dong tested the live app with a measured calcite scan and supplied
+six synthetic patterns with known domain sizes. The measured scan had no
+independent size reference. The following errors apply to the **simulations**.
+
+With a declared 0.06° Gaussian instrument width, the two Cu Kα₁ controls
+returned **50.34 nm** for 50 nm (**+0.69%**) and **101.38 nm** for 100 nm
+(**+1.38%**). The percentages use unrounded estimates. In case C, treating
+an unresolved Kα₁/Kα₂ doublet as one isolated peak gave **65.84 nm** for
+100 nm (**−34.16%**) despite R² = 0.9915. Leave peak isolation unconfirmed
+when a doublet is possible. The app can then report the width without
+assigning a size.
+
+[Reviewed QA report](docs/Testing_QA_Report_XRD_Size_Strain_Detective_VPDong.pdf) ·
+[Six patterns, results and rerun instructions](validation/independent_qa/)
+
 ## 5. Discussion: Limitations and Future Improvements
 
 The simplified pure-profile treatment deliberately excludes mixed profiles,
@@ -528,8 +545,8 @@ the completed published simulation benchmark.
 
 ### Team ownership and submission status
 
-The [team roster](#team-members) lists all four members. Individual contributions
-and supporting evidence still need confirmation.
+The [team roster](#team-members) lists all four members. The [contribution record](docs/team_contributions.md)
+documents Van Phong Dong’s QA work. The other three entries await confirmation.
 
 - **Proposal, November 30, 2026.** [Current Word draft](docs/XRD_Size_Strain_Detective_Proposal.docx)
 - **Final, December 14, 2026.** Provide the repository URL and final commit
@@ -537,7 +554,8 @@ and supporting evidence still need confirmation.
   [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
 
 AI-use acknowledgment: OpenAI Codex assisted with repository inspection, code,
-numerical experiments, debugging and documentation. Students must critically
+numerical experiments, debugging and documentation. Claude (Anthropic) assisted
+Van Phong Dong with live-app testing, analysis and the QA report. Students must critically
 verify the physics, references, assumptions and results and be able to explain
 them. No student verification or authorship is implied by AI-generated artifacts.
 
