@@ -11,7 +11,7 @@ Extract the ZIP and open the MOV file to watch the walkthrough.
 | Name | GitHub username |
 | --- | --- |
 | Shih-Chieh Lin | [shih4jie](https://github.com/shih4jie) |
-| Qingshuang Kou | `Coco_Kou_Coder` (display name) |
+| Qingshuang Kou | [cocokou0306-coder](https://github.com/cocokou0306-coder) |
 | Yijia Wang | [yijiaw-maker](https://github.com/yijiaw-maker) |
 | Van Phong Dong | [phongdongusc](https://github.com/phongdongusc) |
 
@@ -548,8 +548,9 @@ the completed published simulation benchmark.
 [Shih-Chieh Lin](docs/team_contributions.md#shih-chieh-lin) developed and deployed
 the Streamlit app, implemented the XRD analysis algorithms, validated LPA-NN Size
 on simulated patterns and produced the final walkthrough video. Qingshuang Kou
-reviewed the proposal’s terminology and formatting. Yijia Wang checked the
-repository against the submission requirements. Van Phong Dong contributed
+reviewed the proposal’s terminology and formatting. Yijia Wang tested Scherrer and
+Williamson–Hall estimates on [simulated FCC aluminum patterns](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/pull/3)
+and reviewed the submission requirements. Van Phong Dong contributed
 independent testing and QA. See the [contribution record](docs/team_contributions.md)
 for details on all four [team members](#team-members).
 
