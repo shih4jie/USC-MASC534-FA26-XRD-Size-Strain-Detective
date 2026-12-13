@@ -1,0 +1,384 @@
+import numpy as np
+import pandas as pd
+import zipfile
+from google.colab import files
+
+# FCC aluminum simulation settings
+wavelength_A = 1.5406       # Cu Kα1 wavelength, in Å
+lattice_A = 4.0495          # FCC Al lattice parameter, in Å
+K = 0.9                     # Scherrer shape factor
+instrument_fwhm_deg = 0.050 # Instrument FWHM, in degrees of 2θ
+
+# FCC reflections and illustrative relative peak intensities
+reflections = [
+    ((1, 1, 1), 1000),
+    ((2, 0, 0), 550),
+    ((2, 2, 0), 350),
+    ((3, 1, 1), 250),
+    ((2, 2, 2), 150),
+]
+
+rng = np.random.default_rng(534)
+all_data = {}
+
+for size_nm in [40, 100]:
+    two_theta = np.arange(30.0, 90.001, 0.01)
+    intensity = 20 + 0.05 * (two_theta - 30)  # small background slope
+    peak_info = []
+
+    for (h, k, l), peak_height in reflections:
+        hkl_sq = h**2 + k**2 + l**2
+        d_A = lattice_A / np.sqrt(hkl_sq)
+
+        # Bragg's law: calculate the peak center in 2θ
+        sin_theta = wavelength_A / (2 * d_A)
+        theta_rad = np.arcsin(sin_theta)
+        center_deg = np.degrees(2 * theta_rad)
+
+        # Scherrer size broadening; convert wavelength to nm
+        wavelength_nm = wavelength_A / 10
+        beta_size_rad = K * wavelength_nm / (
+            size_nm * np.cos(theta_rad)
+        )
+        beta_size_deg = np.degrees(beta_size_rad)
+
+        # Lorentzian FWHMs add linearly
+        observed_fwhm_deg = beta_size_deg + instrument_fwhm_deg
+        gamma = observed_fwhm_deg / 2
+
+        # Lorentzian peak
+        intensity += peak_height * (
+            gamma**2 / ((two_theta - center_deg)**2 + gamma**2)
+        )
+
+        peak_info.append({
+            "Reflection": f"({h}{k}{l})",
+            "2θ center (degrees)": center_deg,
+            "Size FWHM (degrees)": beta_size_deg,
+            "Observed FWHM (degrees)": observed_fwhm_deg,
+        })
+
+    # Add modest random noise and keep intensities positive
+    intensity += rng.normal(0, 1.5, size=len(two_theta))
+    intensity = np.clip(intensity, 0, None)
+
+    filename = f"al_fcc_{size_nm}nm_true_inst_0p050deg.csv"
+    df = pd.DataFrame({
+        "2theta": two_theta,
+        "intensity": intensity
+    })
+    df.to_csv(filename, index=False)
+    all_data[filename] = df
+
+    print(f"\nGenerated: {filename}")
+    display(pd.DataFrame(peak_info).round(4))
+
+# Package both CSV files into one ZIP file
+zip_name = "independent_al_calibration_test_data.zip"
+with zipfile.ZipFile(zip_name, "w") as zf:
+    for filename in all_data:
+        zf.write(filename)
+
+files.download(zip_name)
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from google.colab import files
+
+# Enter the six results from the XRD app
+results = pd.DataFrame({
+    "True size (nm)": [40, 40, 40, 100, 100, 100],
+    "Instrument FWHM (°)": [0.040, 0.050, 0.060, 0.040, 0.050, 0.060],
+    "Estimated size (nm)": [38.20, 40.02, 42.02, 89.25, 99.84, 113.28],
+})
+
+results["Error (nm)"] = results["Estimated size (nm)"] - results["True size (nm)"]
+results["Relative error (%)"] = (
+    results["Error (nm)"] / results["True size (nm)"] * 100
+)
+
+display(results.round(2))
+
+# Plot estimated size against the assumed instrument FWHM
+fig, ax = plt.subplots(figsize=(7, 5))
+
+for true_size, group in results.groupby("True size (nm)"):
+    group = group.sort_values("Instrument FWHM (°)")
+    ax.plot(
+        group["Instrument FWHM (°)"],
+        group["Estimated size (nm)"],
+        marker="o",
+        label=f"True size = {true_size} nm"
+    )
+    ax.axhline(true_size, linestyle="--", linewidth=1)
+
+ax.set_xlabel("Assumed instrument FWHM (degrees 2θ)")
+ax.set_ylabel("Estimated coherent-domain size (nm)")
+ax.set_title("Instrument FWHM Sensitivity: Synthetic FCC Aluminum")
+ax.grid(True, alpha=0.3)
+ax.legend()
+plt.show()
+
+# Save the table as a CSV file and download it
+output_file = "al_instrument_sensitivity_results.csv"
+results.to_csv(output_file, index=False)
+files.download(output_file)
+
+import numpy as np
+import pandas as pd
+import zipfile
+from google.colab import files
+
+# Simulation conditions
+wavelength_A = 1.5406
+wavelength_nm = wavelength_A / 10
+lattice_A = 4.0495
+K = 0.9
+instrument_fwhm_deg = 0.050
+
+# Test matrix: 3 sizes × 3 microstrain levels
+sizes_nm = [40, 70, 100]
+strains_percent = [0.1, 0.2, 0.3]
+
+# FCC reflections and illustrative relative peak intensities
+reflections = [
+    ((1, 1, 1), 1000),
+    ((2, 0, 0), 550),
+    ((2, 2, 0), 350),
+    ((3, 1, 1), 250),
+    ((2, 2, 2), 150),
+]
+
+two_theta = np.arange(30.0, 90.001, 0.01)
+manifest = []
+csv_files = []
+
+for size_nm in sizes_nm:
+    for strain_percent in strains_percent:
+
+        # Convert percent to dimensionless strain:
+        # 0.1% -> 0.001
+        microstrain = strain_percent / 100
+
+        intensity = 20 + 0.05 * (two_theta - 30)
+        peak_records = []
+
+        for (h, k, l), peak_height in reflections:
+            d_A = lattice_A / np.sqrt(h**2 + k**2 + l**2)
+            theta_rad = np.arcsin(wavelength_A / (2 * d_A))
+            center_deg = np.degrees(2 * theta_rad)
+
+            # Size broadening from the Scherrer relation
+            beta_size_rad = (
+                K * wavelength_nm / (size_nm * np.cos(theta_rad))
+            )
+
+            # Strain broadening from the Williamson–Hall relation
+            beta_strain_rad = 4 * microstrain * np.tan(theta_rad)
+
+            # Convert both contributions to degrees of 2θ.
+            # Lorentzian FWHM contributions add linearly.
+            beta_size_deg = np.degrees(beta_size_rad)
+            beta_strain_deg = np.degrees(beta_strain_rad)
+            sample_fwhm_deg = beta_size_deg + beta_strain_deg
+            observed_fwhm_deg = sample_fwhm_deg + instrument_fwhm_deg
+
+            gamma = observed_fwhm_deg / 2
+            intensity += peak_height * (
+                gamma**2 / ((two_theta - center_deg)**2 + gamma**2)
+            )
+
+            peak_records.append({
+                "Reflection": f"({h}{k}{l})",
+                "2theta_center_deg": center_deg,
+                "size_fwhm_deg": beta_size_deg,
+                "strain_fwhm_deg": beta_strain_deg,
+                "instrument_fwhm_deg": instrument_fwhm_deg,
+                "observed_fwhm_deg": observed_fwhm_deg,
+            })
+
+        # Add reproducible, modest noise
+        seed = 53400 + size_nm * 100 + int(round(strain_percent * 100))
+        rng = np.random.default_rng(seed)
+        intensity += rng.normal(0, 1.5, size=len(two_theta))
+        intensity = np.clip(intensity, 0, None)
+
+        strain_tag = f"{strain_percent:.1f}".replace(".", "p")
+        filename = (
+            f"al_fcc_D{size_nm}nm_eps{strain_tag}pct_"
+            f"inst0p050deg.csv"
+        )
+
+        # CSV contains the 2θ and intensity columns for the app
+        pd.DataFrame({
+            "2theta": two_theta,
+            "intensity": intensity
+        }).to_csv(filename, index=False)
+
+        csv_files.append(filename)
+
+        manifest.append({
+            "filename": filename,
+            "true_size_nm": size_nm,
+            "true_microstrain_percent": strain_percent,
+            "true_instrument_fwhm_deg": instrument_fwhm_deg,
+            "wavelength_A": wavelength_A,
+            "peak_profile": "Lorentzian",
+            "reflection_count": len(reflections),
+        })
+
+        print(f"Generated: {filename}")
+
+        # Show the peak-width components for this pattern
+        display(pd.DataFrame(peak_records).round(4))
+
+# Save the target values and simulation settings
+manifest_file = "simulation_manifest.csv"
+manifest_df = pd.DataFrame(manifest)
+manifest_df.to_csv(manifest_file, index=False)
+
+print("Simulation manifest:")
+display(manifest_df)
+
+# Put all 9 patterns and the manifest into one ZIP file
+zip_name = "fcc_al_williamson_hall_test_matrix.zip"
+with zipfile.ZipFile(zip_name, "w") as zip_file:
+    for filename in csv_files:
+        zip_file.write(filename)
+    zip_file.write(manifest_file)
+
+files.download(zip_name)
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import zipfile
+from google.colab import files
+
+# Enter the measured results from the XRD analyzer
+results = pd.DataFrame([
+    [40,  0.1, 24.61, 39.43, 0.0970034],
+    [40,  0.2, 17.80, 39.00, 0.1942100],
+    [40,  0.3, 13.96, 37.12, 0.2820010],
+    [70,  0.1, 33.64, 69.88, 0.0995555],
+    [70,  0.2, 22.09, 66.41, 0.1931130],
+    [70,  0.3, 16.44, 65.50, 0.2906340],
+    [100, 0.1, 39.37, 99.37, 0.0994928],
+    [100, 0.2, 24.46, 95.58, 0.1957510],
+    [100, 0.3, 17.67, 91.15, 0.2914240],
+], columns=[
+    "True size (nm)",
+    "True microstrain (%)",
+    "Scherrer size (nm)",
+    "Williamson-Hall size (nm)",
+    "Williamson-Hall microstrain (%)"
+])
+
+# Calculate relative errors
+results["Scherrer size error (%)"] = (
+    (results["Scherrer size (nm)"] - results["True size (nm)"])
+    / results["True size (nm)"] * 100
+)
+
+results["W-H size error (%)"] = (
+    (results["Williamson-Hall size (nm)"] - results["True size (nm)"])
+    / results["True size (nm)"] * 100
+)
+
+results["Microstrain error (%)"] = (
+    (results["Williamson-Hall microstrain (%)"]
+     - results["True microstrain (%)"])
+    / results["True microstrain (%)"] * 100
+)
+
+# Display the results table
+display(results.round(3))
+
+# Plot 1: Estimated size versus true size
+fig, ax = plt.subplots(figsize=(7, 6))
+
+scatter_scherrer = ax.scatter(
+    results["True size (nm)"],
+    results["Scherrer size (nm)"],
+    c=results["True microstrain (%)"],
+    cmap="viridis",
+    marker="o",
+    s=85,
+    label="Scherrer"
+)
+
+ax.scatter(
+    results["True size (nm)"],
+    results["Williamson-Hall size (nm)"],
+    c=results["True microstrain (%)"],
+    cmap="viridis",
+    marker="^",
+    s=85,
+    edgecolors="black",
+    label="Williamson-Hall"
+)
+
+min_size = results["True size (nm)"].min()
+max_size = results["True size (nm)"].max()
+ax.plot(
+    [min_size, max_size],
+    [min_size, max_size],
+    "k--",
+    label="Exact agreement"
+)
+
+ax.set_xlabel("True crystallite size (nm)")
+ax.set_ylabel("Estimated crystallite size (nm)")
+ax.set_title("Estimated Size vs. True Size")
+ax.grid(True, alpha=0.3)
+ax.legend()
+
+fig.colorbar(
+    scatter_scherrer,
+    ax=ax,
+    label="True microstrain (%)"
+)
+
+fig.savefig("size_estimates_vs_reference.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+# Plot 2: Williamson-Hall microstrain recovery
+fig, ax = plt.subplots(figsize=(7, 6))
+
+for true_size, group in results.groupby("True size (nm)"):
+    group = group.sort_values("True microstrain (%)")
+    ax.plot(
+        group["True microstrain (%)"],
+        group["Williamson-Hall microstrain (%)"],
+        marker="o",
+        label=f"True size = {true_size} nm"
+    )
+
+min_strain = results["True microstrain (%)"].min()
+max_strain = results["True microstrain (%)"].max()
+ax.plot(
+    [min_strain, max_strain],
+    [min_strain, max_strain],
+    "k--",
+    label="Exact agreement"
+)
+
+ax.set_xlabel("True microstrain (%)")
+ax.set_ylabel("Williamson-Hall estimated microstrain (%)")
+ax.set_title("Williamson-Hall Microstrain Recovery")
+ax.grid(True, alpha=0.3)
+ax.legend()
+
+fig.savefig("microstrain_recovery.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+# Save the table and plots
+csv_file = "williamson_hall_test_results.csv"
+results.to_csv(csv_file, index=False)
+
+zip_file = "williamson_hall_results_bundle.zip"
+with zipfile.ZipFile(zip_file, "w") as archive:
+    archive.write(csv_file)
+    archive.write("size_estimates_vs_reference.png")
+    archive.write("microstrain_recovery.png")
+
+files.download(zip_file)
