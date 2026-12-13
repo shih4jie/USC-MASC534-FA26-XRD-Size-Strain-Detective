@@ -2,11 +2,12 @@
 
 **A Physics-Guided Machine Learning Tool for Crystallite Size Estimation and Reliability Assessment**  
 **USC MASC 534 — Materials Characterization, Fall 2026**  
-[Public GitHub repository](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective)
+**[Open the live app](https://xrd-size-strain-detective.streamlit.app/)** · **[Download the walkthrough video (ZIP, 52.3 MB)](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/releases/download/walkthrough-2026-12-11/2026-12-11.22-21-24.mov.zip)** · [Public GitHub repository](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective)
+
+Extract the ZIP and open the MOV file to watch the walkthrough.
 
 Proposal contact: **Shih-Chieh Lin**. Final team roster, GitHub usernames and
-actual contributions: **pending confirmation**.  
-The recorded walkthrough link is pending.
+actual contributions: **pending confirmation**.
 
 [10-minute walkthrough plan](docs/video_script.md) · [Full narration and screen cues](output/XRD_Size_Strain_Detective_Demo_Script.md) · [Screen-synced recording script (PDF)](output/pdf/XRD_Size_Strain_Detective_Final_Demo_Script.pdf)
 
@@ -524,8 +525,8 @@ completed technical work and evidence. Confirm this record before submission.
 
 - **Proposal, November 30, 2026.** [Current Word draft](docs/XRD_Size_Strain_Detective_Proposal.docx)
 - **Final, December 14, 2026.** Provide the repository URL and final commit
-  identifier. The recorded 10-minute walkthrough and contribution record are
-  pending. [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
+  identifier. The [recorded walkthrough](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/releases/tag/walkthrough-2026-12-11) is available on GitHub Releases.
+  The contribution record is pending. [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
 
 AI-use acknowledgment: OpenAI Codex assisted with repository inspection, code,
 numerical experiments, debugging and documentation. Students must critically
