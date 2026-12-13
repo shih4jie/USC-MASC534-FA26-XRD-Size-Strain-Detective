@@ -1,13 +1,13 @@
 # Team contributions
 
 The [project README](../README.md#team-members) lists all four members.
-The table records confirmed work by Shih-Chieh Lin and Van Phong Dong.
+The table summarizes each member’s work on the proposal, software, validation and final submission.
 
 | Team member | GitHub username | Completed work and evidence |
 | --- | --- | --- |
 | Shih-Chieh Lin | [shih4jie](https://github.com/shih4jie) | Developed and deployed the web app, implemented the XRD analysis algorithms, reproduced and validated LPA-NN Size on simulated patterns, and produced the final walkthrough video. [Work and evidence](#shih-chieh-lin) |
-| Qingshuang Kou | `Coco_Kou_Coder` (display name) | Pending confirmation |
-| Yijia Wang | [yijiaw-maker](https://github.com/yijiaw-maker) | Pending confirmation |
+| Qingshuang Kou | `Coco_Kou_Coder` (display name) | Reviewed the project proposal, formatted the text and team responsibilities table, and recommended spelling out LPA-NN when introducing the research question. |
+| Yijia Wang | [yijiaw-maker](https://github.com/yijiaw-maker) | Reviewed the GitHub repository against the course submission requirements. Identified the live app link, walkthrough video link and README sections the team needed to verify. Clarified the PDF submission requirements for Gradescope. |
 | Van Phong Dong | [phongdongusc](https://github.com/phongdongusc) | Planned and ran live-app tests using his measured EICP calcite scan and synthetic case C. Contributed six simulated patterns, documented the effect of an unresolved Cu doublet on Scherrer size, checked error metrics from 7,997 saved LPA-NN predictions, reported interface issues and improved README equation formatting. [QA report](Testing_QA_Report_XRD_Size_Strain_Detective_VPDong.pdf) · [Test data](../validation/independent_qa/) · [PR #1](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/pull/1) |
 
 All members should contribute to scientific interpretation, literature review,
