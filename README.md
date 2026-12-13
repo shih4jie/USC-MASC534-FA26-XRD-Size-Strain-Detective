@@ -545,8 +545,11 @@ the completed published simulation benchmark.
 
 ### Team ownership and submission status
 
-The [team roster](#team-members) lists all four members. The [contribution record](docs/team_contributions.md)
-documents Van Phong Dong’s QA work. The other three entries await confirmation.
+[Shih-Chieh Lin](docs/team_contributions.md#shih-chieh-lin) developed and deployed
+the Streamlit app, implemented the XRD analysis algorithms, validated LPA-NN Size
+on simulated patterns and produced the final walkthrough video. Van Phong Dong
+contributed independent testing and QA. The [contribution record](docs/team_contributions.md)
+lists all four [team members](#team-members) and links to their documented work.
 
 - **Proposal, November 30, 2026.** [Current Word draft](docs/XRD_Size_Strain_Detective_Proposal.docx)
 - **Final, December 14, 2026.** Provide the repository URL and final commit
