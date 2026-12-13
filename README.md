@@ -490,6 +490,18 @@ assigning a size.
 [Reviewed QA report](docs/Testing_QA_Report_XRD_Size_Strain_Detective_VPDong.pdf) ·
 [Six patterns, results and rerun instructions](validation/independent_qa/)
 
+### Synthetic FCC Aluminum XRD Analysis
+
+Yijia Wang tested the live app using synthetic FCC aluminum patterns  with known crystallite sizes, microstrains, and instrumental broadening. The reported errors apply to the simulated patterns.
+
+#### The Effect of Instrumental Broadening Errors on the Scherrer Equation
+
+Patterns with true crystallite sizes of 40 and 100 nm were generated using a true instrument FWHM of 0.050° 2θ. The assumed instrument width was set to 0.040°, 0.050°, and 0.060°. For the 40 nm case, the app returned **38.20 nm (−4.50%)**, **40.02 nm (+0.05%)**, and **42.02 nm (+5.05%)**, respectively. For the 100 nm case, it returned **89.25 nm (−10.75%)**, **99.84 nm (−0.16%)**, and **113.28 nm (+13.28%)**. Underestimating the instrument width lowered the estimated size, while overestimating it raised the estimate. The effect was larger for the 100 nm case.
+
+#### Williamson–Hall Size–Strain Separation Analysis
+
+Nine synthetic patterns covered crystallite sizes of 40, 70, and 100 nm and microstrains of 0.1%, 0.2%, and 0.3%. Williamson–Hall estimates ranged from **37.12 to 99.37 nm** for size and from **0.0970% to 0.2914%** for microstrain. Across the nine cases, the size error ranged from **−0.17% to −8.85%**, and the microstrain error ranged from **−0.44% to −6.00%**. Scherrer estimates were lower in all nine strained cases, with size errors from **−38.48% to −82.33%**. These simulations show how accounting for microstrain can affect crystallite-size estimates.
+
 ## 5. Discussion: Limitations and Future Improvements
 
 The simplified pure-profile treatment deliberately excludes mixed profiles,
