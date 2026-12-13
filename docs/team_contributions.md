@@ -1,13 +1,14 @@
 # Team contributions
 
-The current proposal names Shih-Chieh Lin. Confirm the complete roster, GitHub
-usernames and each member's completed work before using this record for submission.
+The [project README](../README.md#team-members) lists all four members.
+Each member’s completed work and supporting evidence still need confirmation.
 
-| Member | Proposed primary technical work | Actual completed work / commits |
-|---|---|---|
-| Shih-Chieh Lin — GitHub username pending | Pending team confirmation | Pending student confirmation |
-| Student B — pending name/user | Original model audit/reproduction, held-out benchmark and robustness | Pending student record |
-| Student C — pending name/user | Streamlit, parsing, integration, setup and end-to-end verification | Pending student record |
+| Team member | GitHub username | Completed work and evidence |
+| --- | --- | --- |
+| Shih-Chieh Lin | [shih4jie](https://github.com/shih4jie) | Pending confirmation |
+| Qingshuang Kou | `Coco_Kou_Coder` (display name) | Pending confirmation |
+| Yijia Wang | [yijiaw-maker](https://github.com/yijiaw-maker) | Pending confirmation |
+| Van Phong Dong | [phongdongusc](https://github.com/phongdongusc) | Pending confirmation |
 
 All members should contribute to scientific interpretation, literature review,
 final verification and the walkthrough. No member is assigned only administration.

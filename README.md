@@ -6,8 +6,16 @@
 
 Extract the ZIP and open the MOV file to watch the walkthrough.
 
-Proposal contact: **Shih-Chieh Lin**. Final team roster, GitHub usernames and
-actual contributions: **pending confirmation**.
+## Team members
+
+| Name | GitHub username |
+| --- | --- |
+| Shih-Chieh Lin | [shih4jie](https://github.com/shih4jie) |
+| Qingshuang Kou | `Coco_Kou_Coder` (display name) |
+| Yijia Wang | [yijiaw-maker](https://github.com/yijiaw-maker) |
+| Van Phong Dong | [phongdongusc](https://github.com/phongdongusc) |
+
+Shih-Chieh Lin is the proposal contact. See the [team contribution record](docs/team_contributions.md).
 
 [10-minute walkthrough plan](docs/video_script.md) · [Full narration and screen cues](output/XRD_Size_Strain_Detective_Demo_Script.md) · [Screen-synced recording script (PDF)](output/pdf/XRD_Size_Strain_Detective_Final_Demo_Script.pdf)
 
@@ -520,13 +528,13 @@ the completed published simulation benchmark.
 
 ### Team ownership and submission status
 
-The final contribution record will list each member's name, GitHub username,
-completed technical work and evidence. Confirm this record before submission.
+The [team roster](#team-members) lists all four members. Individual contributions
+and supporting evidence still need confirmation.
 
 - **Proposal, November 30, 2026.** [Current Word draft](docs/XRD_Size_Strain_Detective_Proposal.docx)
 - **Final, December 14, 2026.** Provide the repository URL and final commit
   identifier. The [recorded walkthrough](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/releases/tag/walkthrough-2026-12-11) is available on GitHub Releases.
-  The contribution record is pending. [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
+  [Walkthrough plan](docs/video_script.md) · [Contribution record](docs/team_contributions.md) · [Course checklist](docs/submission_checklist.md)
 
 AI-use acknowledgment: OpenAI Codex assisted with repository inspection, code,
 numerical experiments, debugging and documentation. Students must critically
