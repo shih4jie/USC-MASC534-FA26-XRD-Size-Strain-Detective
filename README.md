@@ -490,6 +490,37 @@ assigning a size.
 [Reviewed QA report](docs/Testing_QA_Report_XRD_Size_Strain_Detective_VPDong.pdf) ·
 [Six patterns, results and rerun instructions](validation/independent_qa/)
 
+### Synthetic FCC aluminum XRD analysis
+
+Yijia Wang tested how instrument width and microstrain affect the size inferred
+from simulated aluminum peaks. We reproduced all 15 analyses with the app’s
+fitting code. Two unstrained scans each support three instrument settings.
+Nine more scans combine three domain sizes with three microstrains.
+
+**Instrument broadening.** The simulated instrument FWHM was 0.050° in 2θ.
+Fitting the (111) line with a larger assumed instrument width removes more
+broadening and increases the apparent Scherrer size. The 100 nm case is more
+sensitive because its sample peak is narrower.
+
+| Input domain size | Assumed 0.040° | Assumed 0.050° | Assumed 0.060° |
+|---|---:|---:|---:|
+| 40 nm | 38.20 nm | 40.02 nm | 42.02 nm |
+| 100 nm | 89.25 nm | 99.84 nm | 113.28 nm |
+
+**Size and strain.** At 100 nm and 0.3% microstrain, the median Scherrer
+estimate was **17.67 nm**. With the same five peaks, Williamson–Hall gave
+**91.15 nm and 0.2914% microstrain**. Across the nine strained cases, the
+signed size errors ranged from −82.33% to −38.49% for Scherrer and from
+−8.85% to −0.17% for Williamson–Hall. Relative strain errors ranged from
+−6.00% to −0.44%. The simulations share the fit’s isotropic Lorentzian
+assumptions. Accuracy on measured aluminum remains untested by these cases.
+
+![Instrument width sensitivity and size and strain estimates for synthetic FCC aluminum](validation/fcc_aluminum/comparison.png)
+
+[Download the 11 scans (ZIP)](validation/fcc_aluminum/patterns.zip) ·
+[All 15 results (CSV)](validation/fcc_aluminum/results.csv) ·
+[Upload settings, limits and reproduction steps](validation/fcc_aluminum/)
+
 ## 5. Discussion: Limitations and Future Improvements
 
 The simplified pure-profile treatment deliberately excludes mixed profiles,
@@ -549,7 +580,7 @@ the completed published simulation benchmark.
 the Streamlit app, implemented the XRD analysis algorithms, validated LPA-NN Size
 on simulated patterns and produced the final walkthrough video. Qingshuang Kou
 reviewed the proposal’s terminology and formatting. Yijia Wang tested Scherrer and
-Williamson–Hall estimates on [simulated FCC aluminum patterns](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/pull/3)
+Williamson–Hall estimates on [simulated FCC aluminum patterns](validation/fcc_aluminum/)
 and reviewed the submission requirements. Van Phong Dong contributed
 independent testing and QA. See the [contribution record](docs/team_contributions.md)
 for details on all four [team members](#team-members).

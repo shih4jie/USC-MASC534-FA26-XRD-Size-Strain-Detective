@@ -185,3 +185,22 @@ The blended case C gave −34.16%. Case E had four accepted peaks out of six
 detected (42.20 nm), versus five of seven in the earlier selection (41.0 nm).
 See the [rerun CSV](../validation/independent_qa/EXPECTED_app_results.csv)
 for the signed errors relative to each simulated size.
+
+## Synthetic FCC aluminum
+
+[The aluminum study](../validation/fcc_aluminum/) reproduces Yijia Wang’s
+[PR #3 tables](https://github.com/shih4jie/USC-MASC534-FA26-XRD-Size-Strain-Detective/pull/3)
+from simulated intensities. The first six fits use the strongest peak and a
+fixed ±1.2° window. The nine strained scans use all five peaks and automatic
+fit windows. All fits use a declared Lorentzian instrument width. Error
+percentages use unrounded estimates. The reference lengths and strains are
+simulation inputs, so these checks cannot establish experimental accuracy.
+
+Run the following commands from the repository root with the test dependencies
+installed. The first command generates a download package, results table and
+figure. The second checks the uploaded-format CSV data and all 15 analyses.
+
+```sh
+python -m validation.fcc_aluminum.reproduce --out tmp/fcc_al
+python -m pytest -q tests/test_fcc_aluminum.py
+```
